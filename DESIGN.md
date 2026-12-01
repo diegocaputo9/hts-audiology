@@ -300,12 +300,10 @@ Contact uses a two column introduction above 800px, with the map on the right; a
 
 Validation passed at 320, 390, 1168 and 1440px: overlapping final-line/body timing, upward Our People motion, shared contact-section delay, a single unobstructed map, responsive stacking, contact dialog, Spanish layout and static accessibility checks. WebKit phone/desktop map checks and production export/TypeScript passed.
 
-## Large screens, section choreography and scroll depth, December 2026
+## Large screens and asset weight, December 2026
 
-Laptops below 1800px keep the approved scale. From 1800px the shared page width becomes 1440px and type, image heights and spacing step up by 1.1; from 2300px the width is 1600px and the step is 1.22 (`--page-max`, `--xl`). Header, hero copy, hero bottom bar and every `.container` now share one left edge at every desktop width. Tailwind's own `.container` cap is overridden.
+Laptops below 1800px keep the approved scale. From 1800px the shared page width becomes 1440px and type, image heights and spacing step up by 1.1; from 2300px the width is 1600px and the step is 1.22 (`--page-max`, `--xl`). Header, hero copy, hero bottom bar and every `.container` share one left edge at every desktop width. Tailwind's own `.container` cap is overridden. Four service families form a two by two grid, and the iPhone hero location keeps one line when the slideshow control leaves room.
 
-Section titles outside the five masked headings now rise once (900ms), with their supporting items following from 380ms in 80ms steps (700ms each). Photographs unveil once with a bottom to top mask (1200ms); the image itself never moves or scales. Scopes use `RevealScope` with `data-reveal="title|item|media"`, share the in-memory heading playback history, and start only after the section has stayed on screen for 140ms, so a fast scroll never spends an animation out of sight. Scrolling is never slowed or captured.
+The header logo, credential badge and care page photographs are WebP (317KB, 197KB and about 1MB of JPEG removed). The 2MB hero video is still shared with phones; a portrait phone encode is pending because no H.264 encoder is installed on this Mac.
 
-Scroll position drives depth on non-photographic layers only: the hero copy and bottom bar lift and soften as the hero leaves, the tinnitus band's light drifts, the sound sculpture and the "Care made personal" label float. Diego confirmed in December 2026 that photographs stay still. Browsers without scroll timelines, reduced motion, print and JavaScript disabled show the finished layout. The compact header and buttons gained a lit top edge, and service cards lift slightly on pointer hover.
-
-The header logo, credential badge and care page photographs are now WebP (317KB, 197KB and about 1MB of JPEG removed). The 2MB hero video is still shared with phones; a portrait phone encode is pending because no H.264 encoder is installed on this Mac.
+Motion experiments in the same session (section title choreography, photo mask reveals, scroll depth, glass hover lift and pinned desktop scenes) were reviewed by Diego and fully reverted. Motion remains exactly as described in the earlier sections: the five masked headings, their coordinated content, and the approved phone portrait story. Photographs stay still.

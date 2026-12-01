@@ -139,7 +139,7 @@ The full portrait and its name card appear on entry. Dr. Melton's face pins belo
 | Our People first title | “Real people.” then a 160ms pause after completion, then “Personal care.” Lower description and first team section fade upward 16px after the heading |
 | Contact first title | “We’re here” then a 160ms pause after completion, then “to hear you.” Intro content, map and the next visit section reveal together after the heading |
 | Book first title | Existing primary mask remains; description and planner follow it |
-| Other section titles | Since December 2026: expertise, primary service cards, location, closing CTA, care page heroes and rows, page CTAs, About secondary sections and resources rise once through `RevealScope`, then their items follow; photographs unveil with a mask. Hero, privacy and accessibility remain static. See the latest DESIGN.md section |
+| Other titles | Hero, expertise, primary service cards introduction, location, closing CTA, care-page main titles, resources, privacy and accessibility remain static. Broader section reveals, scroll depth and pinned scenes were tried in December 2026 and rejected by Diego; do not reintroduce them |
 
 Contact and Our People use 700ms phrase reveals, so the second phrase starts at 860ms. The home tinnitus final phrase starts at 1140ms on phone and 1180ms on desktop. Content fades use 700ms. `supportAt="last-phrase"` is the tinnitus-specific overlap; other scopes derive supporting delay from the actual heading completion.
 

@@ -7,7 +7,6 @@ import { Plus, ArrowUpRight } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
 import { ServiceSymbol } from './service-symbol';
 import { Reveal } from './motion-parts';
-import { RevealScope } from './reveal-scope';
 import { motionTiming } from '@/lib/motion';
 
 export const primaryServices = [
@@ -131,7 +130,7 @@ function ServiceDisclosure({ service }: { service: Service }) {
     }).catch(() => {});
   }
 
-  return <details ref={details} id={`service-${service.id}`} className="service-disclosure" data-reveal="item" data-expanded={expanded} onToggle={() => {
+  return <details ref={details} id={`service-${service.id}`} className="service-disclosure" data-expanded={expanded} onToggle={() => {
     if (!animation.current && details.current) {
       desiredOpen.current = details.current.open;
       setExpanded(details.current.open);
@@ -153,10 +152,10 @@ function ServiceDisclosure({ service }: { service: Service }) {
 
 export function ServiceDetails({ hearingOnly = false }: { hearingOnly?: boolean }) {
   return <section className="service-details-section section-space" aria-labelledby="primary-services-heading">
-    <RevealScope name="care-families" className="container">
-      <Reveal className="section-intro" still><h2 data-reveal="title" id="primary-services-heading"><T>The care you need.</T><br /><T>Clearly explained.</T></h2><p data-reveal="item"><T>Hearing exams, hearing aids, ear cleaning, and more.</T><br /><T>Select a service to explore what’s involved.</T></p></Reveal>
-      <p className="service-visit-formats" data-reveal="item"><T>Clinic, home visits, and telecare are available. Ask the team which format suits your needs.</T></p>
+    <div className="container">
+      <Reveal className="section-intro" still><h2 id="primary-services-heading"><T>The care you need.</T><br /><T>Clearly explained.</T></h2><p><T>Hearing exams, hearing aids, ear cleaning, and more.</T><br /><T>Select a service to explore what’s involved.</T></p></Reveal>
+      <p className="service-visit-formats"><T>Clinic, home visits, and telecare are available. Ask the team which format suits your needs.</T></p>
       <Reveal className="service-disclosures">{primaryServices.filter(service => !hearingOnly || service.id !== 'tinnitus-treatment').map(service => <ServiceDisclosure key={service.id} service={service} />)}</Reveal>
-    </RevealScope>
+    </div>
   </section>;
 }

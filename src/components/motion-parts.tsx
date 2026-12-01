@@ -37,7 +37,7 @@ export function Hero() {
 }
 
 export function MapPanel() {
-  return <div className="map-panel map-panel-live" data-reveal="item">
+  return <div className="map-panel map-panel-live">
     <LocalizedElement as="iframe" title="Map of Hearing and Tinnitus Solutions in Pagosa Springs" src="https://maps.google.com/maps?q=2343A%20Eagle%20Drive%20Pagosa%20Springs%20CO%2081147&output=embed" loading="eager" referrerPolicy="no-referrer" />
     <a className="map-directions" href={clinic.directions} target="_blank" rel="noopener noreferrer"><T>Open directions in Google Maps </T><ArrowUpRight size={16} /></a>
   </div>;
