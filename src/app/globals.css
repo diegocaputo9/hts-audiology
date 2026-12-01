@@ -791,3 +791,178 @@ html[lang=es] .desktop-nav { gap:12px; }
   .contact-visit-reveal .visit-section { padding-block-start:44px; }
 }
 @media(max-width:600px) { .contact-visit-faq h3 { font-size:28px; } }
+
+/* Large displays: one shared content edge, then a proportional step up for 20 to 32 inch screens.
+   Laptops below 1800px keep the approved scale. */
+:root { --page-max:1280px; --xl:1; }
+@media (min-width:1800px) { :root { --page-max:1440px; --xl:1.1; } }
+@media (min-width:2300px) { :root { --page-max:1600px; --xl:1.22; } }
+@media (min-width:1201px) {
+  /* Tailwind's own .container caps at 1536px; the shared page width governs instead. */
+  .container { width:min(var(--page-max),calc(100% - 128px)); max-width:none; }
+  .care-shortcuts-band .care-shortcuts { width:min(var(--page-max),calc(100% - 64px)); }
+  .header-inner { width:min(var(--page-max),calc(100% - 128px)); max-width:none; }
+  .hero-content { width:min(var(--page-max),calc(100% - 128px)); max-width:none; padding-inline:0; }
+  .hero-bottom { left:calc((100% - min(var(--page-max),100% - 128px)) / 2); right:calc((100% - min(var(--page-max),100% - 128px)) / 2); }
+}
+@media (min-width:1800px) {
+  .hero { height:min(calc(820px * var(--xl)),calc(100svh - 104px)); }
+  .hero h1 { font-size:calc(5.5rem * var(--xl)); max-width:calc(800px * var(--xl)); }
+  .hero-content p { font-size:calc(17px * var(--xl)); }
+  .brand { width:calc(230px * var(--xl)); }
+  .is-compact .brand { width:calc(197px * var(--xl)); }
+  .desktop-nav { font-size:calc(14px * var(--xl)); }
+  .button,.text-link,.hero-secondary { font-size:calc(13px * var(--xl)); }
+  .button { min-height:calc(52px * var(--xl)); }
+  .header-cta { min-height:45px; }
+  .section-space { padding-block:calc(116px * var(--xl)); }
+  .services-section,.service-details-section,.visit-section { padding-top:calc(84px * var(--xl)); }
+  .section-intro h2,.home-faq h3 { font-size:calc(3.75rem * var(--xl)); }
+  .home-faq h3 { font-size:calc(32px * var(--xl)); }
+  .section-intro>p { font-size:calc(15px * var(--xl)); }
+  .provider-copy h2 { font-size:calc(3.4rem * var(--xl)); }
+  .provider-copy .large-copy { font-size:calc(21px * var(--xl)); }
+  .provider-copy>p,.service-panel-copy>p,.connection-copy p,.tinnitus-feature p,.service-row p,.legal-content p,.legal-content li,.resource-item p,.booking-info p,.service-disclosure-content p,.faq-list details>div,.page-heading p,.history p { font-size:calc(16px * var(--xl)); }
+  .provider-portrait { min-height:calc(600px * var(--xl)); }
+  .provider-portrait>img { height:calc(570px * var(--xl)); }
+  .care-shortcuts h2 { font-size:calc(23px * var(--xl)); }
+  .care-shortcuts p,.service-panel-copy li { font-size:calc(14px * var(--xl)); }
+  .service-tabs button { font-size:calc(17px * var(--xl)); }
+  .service-panel-copy h3 { font-size:calc(36px * var(--xl)); }
+  .service-panel-inner { min-height:calc(370px * var(--xl)); }
+  .service-image { height:calc(380px * var(--xl)); }
+  .service-disclosure summary strong { font-size:calc(22px * var(--xl)); }
+  .service-subtitle,.service-visit-formats { font-size:calc(14px * var(--xl)); }
+  .tinnitus-feature { padding-block:calc(100px * var(--xl)); }
+  .tinnitus-feature h2 { font-size:calc(3.6rem * var(--xl)); }
+  .liquid-sound { height:calc(350px * var(--xl)); }
+  .visit-details h3 { font-size:calc(27px * var(--xl)); }
+  .address,.visit-email { font-size:calc(16px * var(--xl)); }
+  .visit-phone { font-size:calc(22px * var(--xl)); }
+  .map-panel-live iframe { height:calc(390px * var(--xl)); }
+  .faq-list summary { font-size:calc(15px * var(--xl)); }
+  .closing-cta { padding-block:calc(80px * var(--xl)); }
+  .closing-cta h2 { font-size:calc(3.4rem * var(--xl)); }
+  .closing-cta p { font-size:calc(14px * var(--xl)); }
+  .page-heading h1 { font-size:calc(5rem * var(--xl)); }
+  .service-page-grid h1 { font-size:calc(4.4rem * var(--xl)); }
+  .service-page-photo { height:calc(500px * var(--xl)); }
+  .service-row h2 { font-size:calc(29px * var(--xl)); }
+  .page-cta h2 { font-size:calc(30px * var(--xl)); }
+  .team-intro .provider-copy h2 { font-size:calc(40px * var(--xl)); }
+  .team-secondary .provider-copy h2 { font-size:calc(36px * var(--xl)); }
+  .team-secondary img { max-height:calc(440px * var(--xl)); }
+  .resource-grid h2,.booking-info h2 { font-size:calc(32px * var(--xl)); }
+  .resource-item h3 { font-size:calc(21px * var(--xl)); }
+  .footer-brand { font-size:calc(27px * var(--xl)); }
+  .footer-top>div>a:not(.footer-brand),.footer-top p,.footer-top h2 { font-size:calc(14px * var(--xl)); }
+  .contact-intro-map .map-panel { min-block-size:calc(440px * var(--xl)); }
+}
+
+/* Four service families form a balanced two by two grid instead of leaving one card alone. */
+@media (min-width:1101px) {
+  .service-disclosures:has(> .service-disclosure:nth-child(4):last-child) > .service-disclosure { grid-column:span 3; }
+}
+@media (max-width:1100px) and (min-width:601px) {
+  .service-disclosures:has(> .service-disclosure:nth-child(4):last-child) > .service-disclosure:last-child { grid-column:span 1; }
+}
+/* Phone hero: the location keeps one line whenever the slideshow control leaves room. */
+@media (max-width:600px) {
+  .hero-bottom>span { max-width:none; flex:1 1 auto; min-width:0; }
+  .hero-bottom>div { flex:none; }
+}
+
+/* Section choreography: a title rises, its supporting items follow, photographs unveil in place.
+   Photographs never move or scale; only a mask opens over them. */
+@media (prefers-reduced-motion:no-preference) {
+  [data-reveal-state=wait] [data-reveal=title],[data-reveal-state=wait] [data-reveal=item] { opacity:0; }
+  [data-reveal-state=wait] [data-reveal=media] { clip-path:inset(100% 0 0 0); }
+  [data-reveal-state=play] [data-reveal=title] { animation:reveal-title 900ms var(--ease) both; }
+  [data-reveal-state=play] [data-reveal=item] { animation:reveal-item var(--reveal-duration) var(--ease) both; animation-delay:var(--reveal-at,380ms); }
+  [data-reveal-state=play] [data-reveal=media] { animation:reveal-media var(--scene-duration) var(--ease) both; animation-delay:160ms; }
+  /* Keyboard users never wait for a fade. */
+  [data-reveal-scope]:focus-within [data-reveal] { animation:none !important; opacity:1 !important; clip-path:none !important; transform:none !important; }
+}
+@keyframes reveal-title {
+  from { opacity:0; transform:translateY(.55em); clip-path:inset(0 -.1em 100% -.1em); }
+  to { opacity:1; transform:translateY(0); clip-path:inset(-.2em -.1em -.3em -.1em); }
+}
+@keyframes reveal-item { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+@keyframes reveal-media { from { clip-path:inset(100% 0 0 0); } to { clip-path:inset(0 0 0 0); } }
+@media print {
+  [data-reveal] { animation:none !important; opacity:1 !important; clip-path:none !important; transform:none !important; }
+}
+
+/* Depth on scroll, tied to scroll position so it can never be missed. Only text, shapes and
+   light move; photographs stay still. Browsers without scroll timelines show the still layout. */
+@supports ((animation-timeline:view()) and (animation-range:entry)) {
+  @media (prefers-reduced-motion:no-preference) {
+    .hero-content,.hero-bottom { animation:hero-depth linear both; animation-timeline:scroll(root block); animation-range:0 85svh; }
+    .tinnitus-feature { position:relative; isolation:isolate; view-timeline:--tinnitus-band block; }
+    .tinnitus-feature::before { content:''; position:absolute; inset:-25% -10%; z-index:-1; pointer-events:none; background:radial-gradient(38% 46% at 72% 42%,rgb(122 178 168 / .2),transparent 70%),radial-gradient(28% 36% at 12% 85%,rgb(180 213 205 / .08),transparent 70%); animation:glow-drift linear both; animation-timeline:--tinnitus-band; animation-range:cover; }
+    .sound-sculpture { animation:depth-float linear both; animation-timeline:view(); animation-range:cover; --depth:48px; }
+    .service-image-chip { animation:depth-float linear both; animation-timeline:view(); animation-range:cover; --depth:22px; }
+    @media (max-width:600px) {
+      .sound-sculpture { --depth:24px; }
+    }
+  }
+}
+@keyframes hero-depth { to { transform:translateY(-14svh); opacity:.15; } }
+@keyframes depth-float { from { transform:translateY(var(--depth)); } to { transform:translateY(calc(var(--depth) * -1)); } }
+@keyframes glow-drift { from { transform:translateY(-10%); } to { transform:translateY(10%); } }
+
+/* Liquid glass details, carried over to the web: a lit top edge, soft depth and spring lift. */
+.site-header { transition:background-color var(--reveal-duration) var(--ease),border-color var(--reveal-duration) var(--ease),box-shadow var(--reveal-duration) var(--ease); }
+.is-compact { box-shadow:inset 0 1px 0 rgb(255 255 255 / .95),0 10px 32px rgb(18 44 52 / .06); }
+.button { box-shadow:inset 0 1px 0 rgb(255 255 255 / .16); }
+.button-light { box-shadow:inset 0 1px 0 white,0 1px 2px rgb(18 44 52 / .06); }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .service-disclosure { transition:background-color var(--press-duration) var(--ease),translate 500ms linear(0,.45 15%,1.06 35%,.98 55%,1),box-shadow 500ms var(--ease),border-color var(--press-duration) var(--ease); }
+  .service-disclosure:not([data-expanded=true]):hover { translate:0 -3px; border-color:#c3d3cf; box-shadow:inset 0 1px 0 white,0 16px 40px rgb(18 44 52 / .08); }
+  .service-panel .service-image { transition:box-shadow 500ms var(--ease); }
+}
+
+/* Pinned scenes, in the manner of apple.com: on roomy desktop screens a section holds below the
+   header for a short stretch while scroll position drives its reveal, so it cannot be skipped.
+   Scrolling is never captured, and the next section follows with no gap. Phones, short windows,
+   reduced motion and browsers without scroll timelines keep the ordinary layout. */
+.pin-spacer { display:none; }
+@supports ((animation-timeline:view()) and (animation-range:contain 0% contain 100%) and (view-timeline-inset:10px 0px)) {
+  @media (prefers-reduced-motion:no-preference) and (min-width:1001px) and (min-height:740px) {
+    .pin-scene { --pin-length:70svh; view-timeline-inset:var(--site-header-height) 0px; }
+    .pin-scene>.pin-spacer { display:block; height:var(--pin-length); pointer-events:none; }
+    .pin-scene>.container { position:sticky; top:var(--site-header-height); min-height:calc(100svh - var(--site-header-height)); align-content:center; }
+
+    /* Dr. Melton: the arch opens, then a mask unveils the portrait, then his name card settles. */
+    .provider-pin { view-timeline-name:--provider-pin; }
+    .provider-pin .provider-grid { align-items:center; }
+    .provider-pin .provider-portrait { align-self:center; }
+    .provider-pin .portrait-arch { animation:pin-arch linear both; animation-timeline:--provider-pin; animation-range:contain 0% contain 42%; }
+    .provider-pin .provider-portrait>img { animation:pin-unveil linear both; animation-timeline:--provider-pin; animation-range:contain 12% contain 58%; }
+    .provider-pin .portrait-caption { animation:pin-rise linear both; animation-timeline:--provider-pin; animation-range:contain 50% contain 72%; }
+
+    /* The care you need: the five families arrive one after another. */
+    .care-pin { view-timeline-name:--care-pin; }
+    .care-pin .service-disclosure[data-reveal] { animation:pin-card linear both; animation-timeline:--care-pin; }
+    .care-pin .service-disclosure[data-reveal]:nth-child(1) { animation-range:contain 0% contain 26%; }
+    .care-pin .service-disclosure[data-reveal]:nth-child(2) { animation-range:contain 10% contain 36%; }
+    .care-pin .service-disclosure[data-reveal]:nth-child(3) { animation-range:contain 20% contain 46%; }
+    .care-pin .service-disclosure[data-reveal]:nth-child(4) { animation-range:contain 30% contain 56%; }
+    .care-pin .service-disclosure[data-reveal]:nth-child(5) { animation-range:contain 40% contain 66%; }
+
+    /* Tinnitus: the band fills the screen, its light travels and the sound sculpture tunes in. */
+    .tinnitus-pin { overflow:clip; view-timeline-name:--tinnitus-band; }
+    .tinnitus-pin::before { animation-range:contain 0% contain 100%; }
+    .tinnitus-pin .sound-sculpture { animation:none; }
+    .tinnitus-pin .liquid-sound { transform-origin:50% 60%; animation:pin-tune linear both; animation-timeline:--tinnitus-band; animation-range:contain 0% contain 60%; }
+
+    /* Keyboard focus inside a scene always shows the finished state. */
+    .pin-scene :focus-within>.service-disclosure,.care-pin .service-disclosure:focus-within { animation:none; }
+  }
+}
+@keyframes pin-arch { from { clip-path:inset(38% 22% 0 22% round 48% 48% 3px 3px); } to { clip-path:inset(0 0 0 0 round 48% 48% 3px 3px); } }
+@keyframes pin-unveil { from { clip-path:inset(100% 0 0 0); } to { clip-path:inset(0 0 0 0); } }
+@keyframes pin-rise { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes pin-card { from { opacity:0; transform:translateY(56px); } to { opacity:1; transform:translateY(0); } }
+@keyframes pin-tune { from { opacity:.2; transform:scale(.84); } to { opacity:1; transform:scale(1); } }
+@media print { .pin-spacer { display:none !important; } .pin-scene * { animation:none !important; clip-path:none !important; } }

@@ -49,7 +49,7 @@ export function Header() {
     <div id="header-sentinel" aria-hidden="true" />
     <header ref={headerRef} className={`site-header ${scrolled ? 'is-compact' : ''}`}>
       <div className="header-inner">
-        <Link href="/" className="brand" aria-label="Hearing and Tinnitus Solutions home"><LocalizedElement as="img" src={publicAsset("/images/original-logo.png")} width="2560" height="820" alt="Hearing & Tinnitus Solutions" /></Link>
+        <Link href="/" className="brand" aria-label="Hearing and Tinnitus Solutions home"><LocalizedElement as="img" src={publicAsset("/images/original-logo.webp")} width="640" height="205" alt="Hearing & Tinnitus Solutions" /></Link>
         <LocalizedElement as="nav" className="desktop-nav" aria-label="Main navigation">
           <Link className={`nav-link ${path === '/' ? 'active' : ''}`} href="/" aria-current={path === '/' ? 'page' : undefined}><T>Home</T></Link>
           <Link className={`nav-link ${path === '/about/' ? 'active' : ''}`} href="/about/" aria-current={path === '/about/' ? 'page' : undefined}><T>Our people</T></Link>
@@ -82,7 +82,7 @@ export function Footer() {
       <div><h2><T>Your visit</T></h2><Link href="/book/"><T>Book an appointment</T></Link><Link href="/resources/"><T>Patient resources</T></Link><Link href="/assessment/"><T>Tinnitus check in</T></Link><Link href="/contact/"><T>Find our clinic</T></Link></div>
       <div className="footer-contact"><h2><T>Let’s talk</T></h2><a href={clinic.phoneHref}><T>{clinic.phone}</T></a><a href={`mailto:${clinic.email}`}><T>{clinic.email.split('@')[0]}</T>@<wbr /><T>{clinic.email.split('@')[1]}</T></a><p><T>{clinic.address}</T><br /><T>{clinic.city}</T></p></div>
     <LocalizedElement as="section" className="footer-badges" aria-label="Professional credentials">
-      <LocalizedElement as="a" className="credential-badge credential-badge-aba" aria-label="American Board of Audiology: Dr. Melton’s Certificate in Tinnitus Management" href="https://www.audiology.org/american-board-of-audiology/aba-certificate-programs/" target="_blank" rel="noopener noreferrer"><LocalizedElement as="img" src={publicAsset('/images/credentials/american-board-of-audiology.png')} alt="American Board of Audiology" width="1200" height="620" loading="lazy" /></LocalizedElement>
+      <LocalizedElement as="a" className="credential-badge credential-badge-aba" aria-label="American Board of Audiology: Dr. Melton’s Certificate in Tinnitus Management" href="https://www.audiology.org/american-board-of-audiology/aba-certificate-programs/" target="_blank" rel="noopener noreferrer"><LocalizedElement as="img" src={publicAsset("/images/credentials/american-board-of-audiology.webp")} alt="American Board of Audiology" width="400" height="207" loading="lazy" /></LocalizedElement>
     </LocalizedElement>
     </div>
     <div className="footer-social-row"><div className="footer-social-language"><SocialLinks /><LanguageSwitcher compact /></div><GoogleReviews /></div>
