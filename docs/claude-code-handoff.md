@@ -85,7 +85,7 @@ Then open http://localhost:3001/hts-audiology/. Stop your own preview server whe
 | `src/components/motion-heading.tsx` | Heading line masks, phrase pauses and coordinated content timing |
 | `src/lib/heading-memory.ts` | In-memory heading playback history and 30-minute absence reset |
 | `src/lib/motion.ts` | Shared timing and easing tokens |
-| `src/components/provider-story.tsx` | Approved phone portrait pinning, background morph, bio clipping and release |
+| `src/components/provider-story.tsx` | Plain wrapper for the home portrait and introduction; nothing pins |
 | `src/components/home-content.tsx` | Care tabs, location section, FAQs and closing CTA |
 | `src/components/service-details.tsx` | Five service families, detailed lists and smooth native disclosures |
 | `src/components/liquid-sound.tsx` | Silent interactive sound sculpture with pause and reduced-motion behavior |
@@ -126,9 +126,9 @@ No patient accounts, database, medical uploads, automatic clinical result delive
 - Footer stays compact, with the small ABA badge in the desktop row. The written provider-qualifications footer block was explicitly removed.
 - Same-page brand/navigation links return to the top. New page navigation also arrives at the top, and the phone drawer closes. Preserve the hash-link, reduced-motion, keyboard and user-interruption handling in `SiteMotion`.
 
-### Approved phone provider story
+### Phone provider section
 
-The full portrait and its name card appear on entry. Dr. Melton's face pins below the header while the arch background flattens; the bio moves over the lower photo. The portrait releases when the final credentials enter view, then the next section follows without a transparent spacer. The name card stays tied to the portrait. A later experiment pinning the text/name separately was rejected and reverted. Do not reintroduce it. Reduced motion uses normal stacked content.
+The full portrait and its name card appear on entry, then scroll up with the page while the bio follows below in normal stacked flow. In December 2026 Diego removed the earlier pinned portrait story (face pinned under the header, arch flattening, bio clipping). Do not reintroduce pinning of the portrait, the name card or the text.
 
 ### Current heading and content sequence
 
@@ -209,7 +209,7 @@ Use the installed Playwright and axe packages, or equivalent available browser t
 
 1. Test 320px, 390px, 1168px and 1440px widths, plus touch and keyboard use. Check horizontal overflow, 13px minimum text, content wrapping and usable controls.
 2. Watch the hero with video deliberately delayed. Still photo and immediate title must remain visible; video must appear only when a frame is ready, loop while scrolling, and obey pause/play and reduced motion.
-3. Check the phone portrait on entry, pinning, arch flattening, bio clipping, release and immediate next section. Check English and Spanish, including longer bio height.
+3. Check the phone portrait on entry: it scrolls away normally with the page, the name card stays with it and the bio follows without overlap. Check English and Spanish, including longer bio height.
 4. Measure title phrase and content timing. In particular, tinnitus supporting content starts during the last phrase; Contact's following section is not already visible during its title.
 5. Navigate with real header links and return to a visited page. Heading and content should stay finished. Refresh should replay. Simulate short and over-30-minute tab absences. Preserve the scrolled reading area.
 6. Verify the Contact map is right of the intro on desktop, stacked on phone, loaded without a click, and not duplicated. Its directions bar must not overlap the map. Check the dialog, validation, Escape and focus return without sending an email.
@@ -250,7 +250,7 @@ Work in /Users/DiegoCaputo_1/Desktop/Dr. Melton Website/hts-audiology.
 Read CLAUDE.md, AGENTS.md, docs/claude-code-handoff.md, PRODUCT.md, and the latest
 sections of DESIGN.md. Inspect git status and the current source before editing.
 Treat the handoff as the conversation context and preserve the approved design,
-selective animation timing and memory, phone portrait behavior, bilingual UI,
+selective animation timing and memory, normal scrolling phone portrait, bilingual UI,
 and patient-data boundaries. Do not rebuild the site from scratch or invent
 booking integrations, clinical claims, credentials, testimonials or TFI results.
 First give me a brief confirmation of the current state and any genuine blockers.

@@ -16,7 +16,7 @@ Critical boundaries:
 - No live booking or patient-record backend. Contact prepares a visitor email-app draft.
 - The questionnaire is an original browser-only reflection, not the validated TFI.
 - English defaults; Spanish covers the whole site. Preserve input/answer state on language changes.
-- Preserve stationary photos, immediate hero text, selective heading masks, coordinated fades, navigation memory and the approved phone portrait story.
+- Preserve stationary photos, immediate hero text, selective heading masks, coordinated fades and navigation memory. The phone portrait scrolls normally; do not pin it.
 - Do not invent clinical services, certifications, staff identities, reviews or patient outcomes.
 - `main` pushes trigger live review-site deployment. Documentation handoff alone does not require publication.
 

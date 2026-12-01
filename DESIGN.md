@@ -307,3 +307,7 @@ Laptops below 1800px keep the approved scale. From 1800px the shared page width 
 The header logo, credential badge and care page photographs are WebP (317KB, 197KB and about 1MB of JPEG removed). The 2MB hero video is still shared with phones; a portrait phone encode is pending because no H.264 encoder is installed on this Mac.
 
 Motion experiments in the same session (section title choreography, photo mask reveals, scroll depth, glass hover lift and pinned desktop scenes) were reviewed by Diego and fully reverted. Motion remains exactly as described in the earlier sections: the five masked headings, their coordinated content, and the approved phone portrait story. Photographs stay still.
+
+### Phone portrait scrolls normally
+
+At Diego's request the iPhone provider story no longer pins Dr. Melton's face, flattens the arch or clips the bio. The full portrait and name card appear, then scroll up with the page like the rest of the content, and the bio follows below. This supersedes the earlier phone portrait story notes above.
