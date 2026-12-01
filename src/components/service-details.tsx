@@ -152,12 +152,11 @@ function ServiceDisclosure({ service }: { service: Service }) {
 }
 
 export function ServiceDetails({ hearingOnly = false }: { hearingOnly?: boolean }) {
-  return <section className="service-details-section section-space pin-scene care-pin" aria-labelledby="primary-services-heading">
+  return <section className="service-details-section section-space" aria-labelledby="primary-services-heading">
     <RevealScope name="care-families" className="container">
       <Reveal className="section-intro" still><h2 data-reveal="title" id="primary-services-heading"><T>The care you need.</T><br /><T>Clearly explained.</T></h2><p data-reveal="item"><T>Hearing exams, hearing aids, ear cleaning, and more.</T><br /><T>Select a service to explore what’s involved.</T></p></Reveal>
       <p className="service-visit-formats" data-reveal="item"><T>Clinic, home visits, and telecare are available. Ask the team which format suits your needs.</T></p>
       <Reveal className="service-disclosures">{primaryServices.filter(service => !hearingOnly || service.id !== 'tinnitus-treatment').map(service => <ServiceDisclosure key={service.id} service={service} />)}</Reveal>
     </RevealScope>
-    <div className="pin-spacer" aria-hidden="true" />
   </section>;
 }
