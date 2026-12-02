@@ -854,3 +854,82 @@ html[lang=es] .desktop-nav { gap:12px; }
   .hero-bottom>span { max-width:none; flex:1 1 auto; min-width:0; }
   .hero-bottom>div { flex:none; }
 }
+
+/* iPhone dedicated layout, December 2026: a lighter header, thumb reach actions and less repetition.
+   Desktop and tablet are untouched. Photos stay still and nothing pins. */
+.phone-action-bar,.carousel-dots { display:none; }
+@media (max-width:600px) {
+  :root { --action-bar-space:calc(84px + env(safe-area-inset-bottom)); }
+  .section-space { padding-block:56px; }
+  .header-inner { min-height:64px; gap:12px; }
+  .brand,.is-compact .brand { width:146px; }
+  .site-header .header-cta { display:none; }
+  .mobile-toggle { min-width:44px; min-height:44px; }
+
+  .phone-action-bar { position:fixed; z-index:40; left:12px; right:12px; bottom:calc(10px + env(safe-area-inset-bottom)); display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); gap:6px; padding:6px; border:1px solid rgb(255 255 255 / .6); border-radius:10px; background:rgb(255 255 255 / .74); -webkit-backdrop-filter:blur(20px) saturate(170%); backdrop-filter:blur(20px) saturate(170%); box-shadow:inset 0 1px 0 rgb(255 255 255 / .95),inset 0 -1px 0 rgb(23 46 59 / .05),0 0 0 1px rgb(23 46 59 / .07),0 10px 30px rgb(15 35 45 / .16); transform:translateY(0); opacity:1; transition:transform var(--reveal-duration) var(--ease),opacity var(--press-duration) var(--ease),visibility 0s; }
+  .phone-action-bar[data-visible=false] { transform:translateY(calc(100% + 24px)); opacity:0; visibility:hidden; transition:transform var(--reveal-duration) var(--ease),opacity var(--reveal-duration) var(--ease),visibility 0s var(--reveal-duration); }
+  .phone-action { display:flex; align-items:center; justify-content:center; gap:9px; min-height:48px; padding:0 12px; border-radius:6px; font-size:14px; font-weight:600; white-space:nowrap; transition:scale var(--press-duration) var(--ease),background-color var(--press-duration) var(--ease); }
+  .phone-action:active { scale:.97; }
+  .phone-action-call { color:var(--teal); background:rgb(255 255 255 / .55); box-shadow:inset 0 0 0 1px rgb(49 95 92 / .22); }
+  .phone-action-book { color:#fff; background:var(--teal); box-shadow:inset 0 1px 0 rgb(255 255 255 / .18); }
+  .phone-action:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
+  .site-footer { padding-bottom:var(--action-bar-space); }
+
+  /* Hero: one message, one action. The slideshow control becomes a compact glass icon. */
+  .hero .hero-secondary { display:none; }
+  .hero-content { padding-bottom:104px; }
+  .hero .film-control { width:44px; height:44px; padding:0; justify-content:center; border-radius:50%; border-color:rgb(255 255 255 / .4); background:rgb(255 255 255 / .14); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); box-shadow:inset 0 1px 0 rgb(255 255 255 / .35); }
+  .hero .film-control span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+  /* Provider: the portrait, title and core introduction. Language choice lives in the menu and footer. */
+  .provider-grid { gap:30px; }
+  .provider-portrait { min-height:430px; }
+  .provider-portrait>img { height:430px; }
+  .provider-copy .provider-language-note,.provider-copy .provider-mobile-detail,.provider-copy .provider-closing-line { display:none; }
+  .provider-credentials { margin-top:24px; gap:28px; }
+
+  /* Care: a shorter expertise panel, then the five care cards as a swipeable row. */
+  .services-section .section-intro p { display:none; }
+  .service-image { height:210px; }
+  .service-carousel .service-visit-formats { margin-top:-14px; margin-bottom:22px; }
+  .service-carousel .service-disclosures { display:flex; align-items:flex-start; gap:12px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-inline:24px; margin-inline:-24px; padding:2px 24px 4px; scrollbar-width:none; }
+  .service-carousel .service-disclosures::-webkit-scrollbar { display:none; }
+  .service-carousel .service-disclosure { flex:0 0 84%; scroll-snap-align:start; scroll-margin-top:0; }
+  .carousel-dots { display:flex; justify-content:center; gap:8px; margin-top:18px; }
+  .carousel-dots span { width:6px; height:6px; border-radius:3px; background:#bfcccb; transition:width var(--press-duration) var(--ease),background-color var(--press-duration) var(--ease); }
+  .carousel-dots span[data-active=true] { width:18px; background:var(--teal); }
+
+  /* Tinnitus: a smaller sculpture so the check in leads. */
+  .tinnitus-feature { padding:56px 0 8px; }
+  .sound-sculpture { margin-top:8px; }
+  .liquid-sound { height:150px; }
+  .sound-control { position:absolute; right:0; bottom:8px; width:44px; height:44px; margin:0; padding:0; justify-content:center; border:1px solid #6c9290; border-radius:50%; }
+  .sound-control span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+  /* Visit: one directions link (on the map) and a shorter map. */
+  .home-visit-section .visit-details>.text-link { display:none; }
+  .home-visit-section .map-panel,.home-visit-section .map-panel iframe { min-height:280px; }
+  .closing-cta { padding:48px 0; }
+  .closing-cta>.container { gap:22px; }
+
+  /* Footer: link lists, contact and credentials, then social, language and rating together. */
+  .site-footer { padding-top:44px; }
+  .footer-top { padding-bottom:28px; gap:20px 16px; }
+  .footer-top>div:first-child { display:none; }
+  .footer-top h2 { margin-bottom:6px; }
+  .footer-top>div>a:not(.footer-brand) { display:flex; align-items:center; min-height:40px; }
+  body:has(.home-visit-section) .footer-contact p { display:none; }
+  .footer-social-row { flex-wrap:wrap; align-items:center; gap:12px 16px; }
+  .footer-social-language { flex-direction:row; align-items:center; gap:10px; }
+  .footer-bottom { gap:12px; }
+  .footer-bottom>div { gap:0 20px; }
+  .footer-bottom>div>a { display:inline-flex; align-items:center; min-height:40px; }
+}
+@media (max-width:600px) and (prefers-reduced-motion:reduce) {
+  .phone-action-bar,.phone-action-bar[data-visible=false],.phone-action,.carousel-dots span { transition:none; }
+  .service-carousel .service-disclosures { scroll-behavior:auto; }
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .phone-action-bar { background:rgb(255 255 255 / .97); }
+}
+@media print { .phone-action-bar { display:none !important; } }

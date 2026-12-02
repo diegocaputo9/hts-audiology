@@ -311,3 +311,17 @@ Motion experiments in the same session (section title choreography, photo mask r
 ### Phone portrait scrolls normally
 
 At Diego's request the iPhone provider story no longer pins Dr. Melton's face, flattens the arch or clips the bio. The full portrait and name card appear, then scroll up with the page like the rest of the content, and the bio follows below. This supersedes the earlier phone portrait story notes above.
+
+### iPhone dedicated layout, December 2026
+
+At 600px and below the landing page was tightened for one handed phone use (Diego approved all items):
+
+- Header is 64px with a smaller logo and the menu; the header "Book a visit" button is hidden on phones.
+- A frosted glass bottom bar (`PhoneActionBar` in `site-shell.tsx`) holds Call us and Book a visit. On home it appears only after the hero's own button scrolls away; on other pages it shows immediately. It hides while the phone menu is open, is inert when hidden, respects the home indicator safe area, is hidden in print and above 600px. The footer reserves its height.
+- Hero: one action. "Get to know your care team" is hidden; the slideshow control is a 44px round glass icon with the same accessible name.
+- Provider: portrait 430px; the language note, phone only detail paragraph and closing line are hidden. Language remains in the menu and footer.
+- Expertise intro paragraph hidden and image 210px. The five care cards on home (`ServiceDetails carousel`) become a horizontal snap row with decorative position dots; care pages keep the stacked cards.
+- Sound sculpture 150px with an icon only control.
+- Home visit section keeps one directions link (on the map); map 280px.
+- Footer hides the repeated brand block, and on home the repeated address; links keep 40px rows.
+- Section spacing 56px. Phone page length went from about 8.8 to 7.1 iPhone screens.

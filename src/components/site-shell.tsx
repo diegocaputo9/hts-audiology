@@ -7,7 +7,7 @@ import { LocalizedLink as Link } from '@/components/language';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
-import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, Phone, X } from 'lucide-react';
 import { clinic } from '@/lib/clinic';
 import { SocialLinks, GoogleReviews } from './social-proof';
 import { motionTiming, motionEase } from '@/lib/motion';
@@ -72,7 +72,27 @@ export function Header() {
         <a href={clinic.phoneHref}><T>Call {clinic.phone}</T><ArrowUpRight size={18} /></a>
       </motion.nav>}</AnimatePresence>
     </header>
+    <PhoneActionBar hidden={mobile} />
   </>;
+}
+
+/** iPhone only: Call and Book within thumb reach. On the home page it waits until the hero's own button has scrolled away. */
+function PhoneActionBar({ hidden }: { hidden: boolean }) {
+  const path = usePathname();
+  const [pastHero, setPastHero] = useState(false);
+  useEffect(() => {
+    const heroCta = document.querySelector('.hero-content .button');
+    if (!heroCta) { setPastHero(true); return; }
+    setPastHero(false);
+    const observer = new IntersectionObserver(([entry]) => setPastHero(!entry.isIntersecting && entry.boundingClientRect.top < 0));
+    observer.observe(heroCta);
+    return () => observer.disconnect();
+  }, [path]);
+  const visible = pastHero && !hidden;
+  return <LocalizedElement as="nav" className="phone-action-bar" aria-label="Quick actions" data-visible={visible} inert={!visible}>
+    <a className="phone-action phone-action-call" href={clinic.phoneHref}><Phone size={17} aria-hidden="true" /><T>Call us</T></a>
+    <Link className="phone-action phone-action-book" href="/book/"><T>Book a visit</T><ArrowUpRight size={16} aria-hidden="true" /></Link>
+  </LocalizedElement>;
 }
 
 export function Footer() {

@@ -150,12 +150,39 @@ function ServiceDisclosure({ service }: { service: Service }) {
   </details>;
 }
 
-export function ServiceDetails({ hearingOnly = false }: { hearingOnly?: boolean }) {
-  return <section className="service-details-section section-space" aria-labelledby="primary-services-heading">
+/** Phone carousel position, shown as quiet dots. Decorative: every card stays reachable by swipe and keyboard. */
+function CarouselDots({ count }: { count: number }) {
+  const dots = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    const track = dots.current?.previousElementSibling as HTMLElement | null;
+    if (!track) return;
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const cards = Array.from(track.children) as HTMLElement[];
+        const left = track.getBoundingClientRect().left + parseFloat(getComputedStyle(track).scrollPaddingInlineStart || '0');
+        let best = 0;
+        cards.forEach((card, i) => { if (Math.abs(card.getBoundingClientRect().left - left) < Math.abs(cards[best].getBoundingClientRect().left - left)) best = i; });
+        setActive(best);
+      });
+    };
+    track.addEventListener('scroll', update, { passive: true });
+    update();
+    return () => { cancelAnimationFrame(frame); track.removeEventListener('scroll', update); };
+  }, []);
+  return <div ref={dots} className="carousel-dots" aria-hidden="true">{Array.from({ length: count }, (_, i) => <span key={i} data-active={i === active} />)}</div>;
+}
+
+export function ServiceDetails({ hearingOnly = false, carousel = false }: { hearingOnly?: boolean; carousel?: boolean }) {
+  const services = primaryServices.filter(service => !hearingOnly || service.id !== 'tinnitus-treatment');
+  return <section className={`service-details-section section-space${carousel ? ' service-carousel' : ''}`} aria-labelledby="primary-services-heading">
     <div className="container">
       <Reveal className="section-intro" still><h2 id="primary-services-heading"><T>The care you need.</T><br /><T>Clearly explained.</T></h2><p><T>Hearing exams, hearing aids, ear cleaning, and more.</T><br /><T>Select a service to explore what’s involved.</T></p></Reveal>
       <p className="service-visit-formats"><T>Clinic, home visits, and telecare are available. Ask the team which format suits your needs.</T></p>
-      <Reveal className="service-disclosures">{primaryServices.filter(service => !hearingOnly || service.id !== 'tinnitus-treatment').map(service => <ServiceDisclosure key={service.id} service={service} />)}</Reveal>
+      <Reveal className="service-disclosures">{services.map(service => <ServiceDisclosure key={service.id} service={service} />)}</Reveal>
+      {carousel && <CarouselDots count={services.length} />}
     </div>
   </section>;
 }

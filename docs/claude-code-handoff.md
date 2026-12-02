@@ -123,6 +123,7 @@ No patient accounts, database, medical uploads, automatic clinical result delive
 - Hero uses responsive WebP stills while video is loading; show the video only after a presented frame, with a readyState fallback. Preserve the existing three images and the fast initial poster.
 - Five care cards explain hearing exams, hearing aids, ear cleaning, tinnitus treatment and custom protection, with granular services inside their appropriate family. Native details retain smooth measured opening/closing, interruption handling and keyboard access.
 - Phone shortcut links immediately after the hero are hidden. The Hearing/Tinnitus/Cognition care tabs remain in a single row and stick only within their own section.
+- iPhone (600px and below) has a dedicated layout: slim header without the Book button, a frosted bottom Call/Book bar that appears after the hero on home, a single hero action, a shorter provider section, the home care cards as a swipe row with dots, a smaller sound sculpture and a compact footer. See the latest `DESIGN.md` section before changing phone layout.
 - Footer stays compact, with the small ABA badge in the desktop row. The written provider-qualifications footer block was explicitly removed.
 - Same-page brand/navigation links return to the top. New page navigation also arrives at the top, and the phone drawer closes. Preserve the hash-link, reduced-motion, keyboard and user-interruption handling in `SiteMotion`.
 
