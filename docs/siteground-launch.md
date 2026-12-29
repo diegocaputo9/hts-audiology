@@ -26,7 +26,7 @@ The test address is password protected through Protected URLs. SiteGround keeps 
 2. SiteGround keeps automatic daily backups but shows no manual slots. Confirm a same day backup exists and also download the WordPress files and database.
 3. Move, do not delete, the WordPress files out of `public_html`. Leave DNS alone: clinic email runs through Google.
 4. Set `SITEGROUND_TARGET` to `live`, run the workflow, then clear the SiteGround cache.
-5. Test pages, redirects, phone links, maps, booking, HTTPS and clinic email. Submit the sitemap in Google Search Console.
+5. Test pages, redirects, phone links, maps, booking, HTTPS and clinic email. Submit the sitemap in Google Search Console (the domain property was verified December 29, 2026 under Diego's account; keep both `google-site-verification` DNS records).
 6. To undo: set `SITEGROUND_TARGET` to `test`, move the new files out, put the WordPress files back, clear the cache.
 
 ## Differences from the current live site

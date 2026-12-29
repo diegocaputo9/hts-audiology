@@ -49,7 +49,7 @@ export function PrivacyNotice() {
     <p><T>For privacy questions, requests, SMS support, or a copy of the clinical Notice of Privacy Practices, contact Hearing & Tinnitus Solutions at </T><a href={`mailto:${clinic.email}`}><T>{clinic.email}</T></a>, <a href={clinic.phoneHref}><T>{clinic.phone}</T></a><T>, or {clinic.address}</T>, <T>{clinic.city}</T>.</p>
 
     <h2 id="website-content-credits"><T>Website content and imagery</T></h2>
-    <p><T>Website information is educational and does not replace an individual medical evaluation. Clinic scenes are AI generated illustrations; named provider portraits are adapted from the practice’s existing photographs. The service illustration of Dr. Melton is AI generated using his portrait as a reference and does not depict a real patient visit. The tinnitus check in is an original reflection tool and is not the validated Tinnitus Functional Index.</T></p>
+    <p><T>Website information is educational and does not replace an individual medical evaluation. Clinic scenes are AI generated illustrations. The tinnitus check in is an original reflection tool and is not the validated Tinnitus Functional Index.</T></p>
     <p><T>Hearing aid product images are from Oticon. Product names are trademarks of their owners.</T></p>
   </article>;
 }
