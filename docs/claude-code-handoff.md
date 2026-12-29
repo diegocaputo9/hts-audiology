@@ -119,7 +119,7 @@ No patient accounts, database, medical uploads, automatic clinical result delive
 - New pages: `/services/` and `/terms-and-conditions/`. The SMS terms and the "do not share" sentence in the privacy policy are the clinic's own wording for its texting carrier. Do not reword them. The quoted carrier replies stay in English.
 - Texting is not active yet. The site says call or email, not text, until the clinic confirms texting is on.
 - The TFI is copyrighted by Oregon Health & Science University. Dr. Melton has asked for permission. Keep the original reflection until written permission arrives.
-- Clinic email shown on the site is `howdy@htsaudiology.com` (Diego's choice). Portrait names were confirmed by Diego. Vikki Johnston and Brandye Kiker show initials until photos arrive.
+- Clinic email shown on the site is `vikkij@htsaudiology.com` (Diego, December 29, 2026). Do not bring back the former general address. Portrait names were confirmed by Diego. Brandye Kiker shows initials until a photo arrives. Jack, the clinic dog, uses the title and wording from the clinic's own flyer; do not call him a certified therapy dog unless the clinic confirms it.
 - Home visits are limited to the 81147 area as needed. Coverage: Medicare, Medicaid, VA Community Care Network; most commercial plans are out of network.
 - Never put patient records or completed questionnaires in this public repository.
 
@@ -179,7 +179,7 @@ Website prose should avoid hyphens and dash punctuation, per Diego's preference.
 Authoritative shared values are in `src/lib/clinic.ts`:
 
 - Phone: `(970) 444 2314`; URI `tel:+19704442314` everywhere.
-- Email: `howdy@htsaudiology.com`; do not use the old conflicting `hursthearing.com` mailto from the pasted brief.
+- Email: `vikkij@htsaudiology.com`; do not use the old conflicting `hursthearing.com` mailto from the pasted brief.
 - Address: 2343A Eagle Drive, Pagosa Springs, CO 81147.
 - Usual hours: Monday–Thursday 8:30–12 and 1–4:30; Friday 8–12; Mountain Time (Dr. Melton, December 29, 2026).
 - Facebook: https://www.facebook.com/htsaudiology/

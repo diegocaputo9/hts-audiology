@@ -48,7 +48,7 @@ export function TeamSection() {
   return <section className="team-section section-space" aria-labelledby="team-heading"><div className="container">
     <Reveal className="section-intro" still><h2 id="team-heading"><T>The people behind</T><br /><T>your care.</T></h2><p><T>You may meet them at the clinic or hear from them by phone.</T></p></Reveal>
     <div className="team-grid">{content.team.map(person => <article key={person.name}>
-      {person.image ? <img src={publicAsset(person.image)} alt={person.name} width="800" height="920" loading="lazy" /> : <div className="team-initials" aria-hidden="true">{person.name.split(' ').map(part => part[0]).join('')}</div>}
+      {person.image ? <LocalizedElement as="img" src={publicAsset(person.image)} alt={person.alt ?? person.name} width="800" height="920" loading="lazy" /> : <div className="team-initials" aria-hidden="true">{person.name.split(' ').map(part => part[0]).join('')}</div>}
       <h3>{person.name}</h3><p className="team-role"><T>{person.role}</T></p>{person.bio.map(text => <p key={text}><T>{text}</T></p>)}
     </article>)}</div>
   </div></section>;

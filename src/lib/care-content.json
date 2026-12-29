@@ -369,7 +369,7 @@
   {
    "name": "Vikki Johnston",
    "role": "Patient Care Coordinator",
-   "image": null,
+   "image": "/images/team/vikki-johnston.webp",
    "bio": [
     "Vikki oversees daily office operations, scheduling, care coordination, and community engagement, so every visit feels welcoming and organized from the first call.",
     "She earned her bachelor’s degree in Sociology from Auburn University."
@@ -381,6 +381,16 @@
    "image": null,
    "bio": [
     "Brandye helps with benefit verification, claims, and billing questions, so patients have a clear understanding of their coverage and costs."
+   ]
+  },
+  {
+   "name": "Jack",
+   "role": "Clinic Companion & Chief Morale Officer",
+   "image": "/images/team/jack.webp",
+   "alt": "Jack, the clinic’s miniature schnauzer",
+   "bio": [
+    "Jack is our friendly miniature schnauzer and the official Clinic Companion at Hearing and Tinnitus Solutions. He keeps the team smiling, enjoys greeting visitors, and can often be found supervising the day’s activities from a cozy spot in the office.",
+    "His calm and welcoming attitude helps create a warm, relaxed environment for our patients."
    ]
   }
  ],

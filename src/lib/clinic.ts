@@ -4,7 +4,7 @@ export const clinic = {
   name: 'Hearing & Tinnitus Solutions',
   phone: '(970) 444 2314',
   phoneHref: 'tel:+19704442314',
-  email: 'howdy@htsaudiology.com',
+  email: 'vikkij@htsaudiology.com',
   address: '2343A Eagle Drive',
   city: 'Pagosa Springs, CO 81147',
   directions: 'https://www.google.com/maps/dir/?api=1&destination=2343A+Eagle+Drive+Pagosa+Springs+CO+81147',
