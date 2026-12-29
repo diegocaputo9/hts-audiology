@@ -74,18 +74,30 @@ export const faqs = [
 ] as const;
 
 /**
- * Short, exact excerpts from the clinic's public Google reviews, read December 29, 2026.
- * An ellipsis marks a cut. Reviewer names and health details are left out on purpose:
- * naming a patient on the clinic's own website needs that patient's written permission.
+ * The clinic's own public 5 star Google reviews, read December 29, 2026: exact words, names and
+ * profile pictures as posted (an initial stands in where the picture is missing or unsuitable). An ellipsis marks a cut; details about anyone's care are left out.
+ * Diego asked for names and pictures. To honor a removal request, delete the entry and its picture.
  */
-export const googleReviewExcerpts = [
-  "He is an excellent audiologist and I’m very glad he is in our community…",
-  "I was very satisfied with the whole experience.",
-  "…answers every question and explains everything thoroughly.",
-  "Amazing staff. Dr. Melton was awesome…",
-  "I genuinely felt that he cared…",
-  "Dr. Melton is fantastic and very patient.",
-  "The staff was friendly and accommodating.",
-  "I cannot recommend Dr. Robert Melton and his team highly enough.",
-  "I highly recommend Dr Robert Melton and his practice.",
+export type GoogleReview = { name: string; photo?: string; text: string };
+export const googleReviews: GoogleReview[] = [
+  { name: "Michael Rowan Heraty", photo: 'michael-rowan-heraty', text: "Knowledgeable, helpful, patient and thorough. Best Audiologist in SW Colorado, and a great staff!" },
+  { name: "Ingrid Knoll", text: "Dr. Melton is kind, competent and accommodating. He has all the qualities that you want in a healthcare provider. I trust him completely." },
+  { name: "Terri Pritchard", text: "Dr. Melton is a phenomenal Breath of fresh air! So personable, Yet professional…" },
+  { name: "Mark C (mcgreys)", text: "…He is an excellent audiologist and I’m very glad he is in our community of Pagosa Springs…" },
+  { name: "Peter Roukema", photo: 'peter-roukema', text: "I cannot recommend Dr. Robert Melton and his team highly enough…" },
+  { name: "Gary Schmidt", text: "Excellent professional service with a hometown feel. Great people!" },
+  { name: "Amy Dischler", photo: 'amy-dischler', text: "Dr Melton is extremely thorough, patiently explains every assessment and results, answering all questions. Highly recommended." },
+  { name: "Kate Gazenko", text: "Dr. Melton is fantastic and very patient…" },
+  { name: "Fabie van Cappel", text: "Dr. Melton Rob is very attentive to the need of his patients. He also really loves his professional field. Robert does not take shortcuts in his assessments." },
+  { name: "Nancy Crouse", text: "Robert is very professional. He listens well, is kind…" },
+  { name: "Dave Zappone", text: "…I appreciated his professionalism, approach, & one on one connection…" },
+  { name: "Sandra Paradis", text: "I highly recommend Dr. Melton. He is very thorough and explains everything you need to know." },
+  { name: "Robert Ashworth", photo: 'robert-ashworth', text: "Fantastic people to work with. They treat you like you want to be treated." },
+  { name: "Jane DeBry", text: "I have met with Dr Melton several times, and he is great to work with…" },
+  { name: "Gregg Hayward", photo: 'gregg-hayward', text: "Dr. Melton and staff are thorough and professional. Highly recommend." },
+  { name: "Doug Rasmussen", text: "Great service & very knowledgeable. He looks for the right fit for you." },
+  { name: "Jini Wimmer", photo: 'jini-wimmer', text: "Dr Melton is very patient, kind, and very knowledgeable about all aspects of hearing. Highly recommend" },
+  { name: "Craig Edwards", text: "Dr. Melton is very thorough. He genuinely cares about your hearing health. Great guy!…" },
+  { name: "Annie May Stone", text: "Dr. Melton is a true professional, respects the patients time…" },
+  { name: "Bill Noel", text: "Friendly, competent and efficient provider." },
 ];
