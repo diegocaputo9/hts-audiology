@@ -8,17 +8,17 @@ Every push to `main` updates the GitHub review site. `.github/workflows/sitegrou
 
 | Value | Result |
 | --- | --- |
-| not set | Nothing is sent to SiteGround (current state) |
-| `test` | https://new.htsaudiology.com, hidden from search |
+| not set | Nothing is sent to SiteGround |
+| `test` | https://new.htsaudiology.com, password protected and hidden from search (current state) |
 | `live` | https://htsaudiology.com, open to search |
 
-`scripts/deploy-siteground.sh` stops without changing anything if the destination contains WordPress or files it did not put there. `hosting/siteground/.htaccess` holds redirects, security headers and caching. It was tested on local Apache, not yet on SiteGround. `src/lib/site.ts` sets the address and search visibility.
+`scripts/deploy-siteground.sh` stops without changing anything if the destination contains WordPress or files it did not put there. `hosting/siteground/.htaccess` holds redirects, security headers and caching. It was tested on local Apache; recheck the redirects on SiteGround at launch. `src/lib/site.ts` sets the address and search visibility.
 
 ## One time connection
 
 Done December 28, 2026: `new.htsaudiology.com` created (covered by the existing wildcard certificate), an upload key imported in SSH Keys Manager, and four GitHub secrets set. SSH login was confirmed.
 
-Remaining: password protect `new.htsaudiology.com` (Security, Protected URLs), check whether SiteGround stores that protection in the folder's `.htaccess` so uploads do not remove it, then set the variable `SITEGROUND_TARGET` to `test`.
+The test address is password protected through Protected URLs. SiteGround keeps that outside the website folder, so uploads do not remove it. Publishing to `test` was turned on and the first upload succeeded. To stop it, delete the variable `SITEGROUND_TARGET`.
 
 ## Launch day
 

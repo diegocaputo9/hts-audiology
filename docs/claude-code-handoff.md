@@ -206,7 +206,7 @@ This remains a review build: `src/lib/site.ts` keeps indexing off, in page metad
 
 ### SiteGround launch
 
-The clinic domain is hosted on SiteGround and still serves WordPress. The new site's SiteGround build, redirects and workflow are ready but switched off. Read `docs/siteground-launch.md` before any launch work, including how the current site differs (it has CounselEAR online appointment requests). Never set `SITEGROUND_TARGET` to `live` without Diego's explicit instruction.
+The clinic domain is hosted on SiteGround and still serves WordPress. Every push to `main` also publishes to the password protected test address https://new.htsaudiology.com (`SITEGROUND_TARGET` is `test`). Read `docs/siteground-launch.md` before any launch work, including how the current site differs (it has CounselEAR online appointment requests). Never set `SITEGROUND_TARGET` to `live` without Diego's explicit instruction.
 
 ## Verification to repeat after relevant changes
 
