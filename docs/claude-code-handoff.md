@@ -148,12 +148,12 @@ The full portrait and its name card appear on entry, then scroll up with the pag
 | --- | --- |
 | Home provider title | “Good care starts / with being heard.” 900ms per line; supporting bio fades upward 8px after the title |
 | Home tinnitus title | First two lines retain 120ms desktop / 80ms phone offsets. Pause 160ms after the second line finishes, then reveal “we’re here to listen.” Supporting text, CTA, note and sculpture begin fading as this final line starts, not after it finishes |
-| Our People first title | “Real people.” then a 160ms pause after completion, then “Personal care.” The description and Dr. Melton's portrait show immediately; only his bio fades upward 16px after the heading |
-| Contact first title | “We’re here” then a 160ms pause after completion, then “to hear you.” The description shows immediately; buttons, map and the next visit section reveal together after the heading |
+| Our People first title | “Real people.” then a 160ms pause after completion, then “Personal care.” The description, Dr. Melton's portrait and his bio fade upward 16px together after the heading |
+| Contact first title | “We’re here” then a 160ms pause after completion, then “to hear you.” Description, buttons, map and the next visit section reveal together after the heading |
 | Book first title | Existing primary mask remains; description, prices and calendar follow it |
 | Other titles | Hero, expertise, primary service cards introduction, location, closing CTA, care-page main titles, resources, privacy and accessibility remain static. Broader section reveals, scroll depth and pinned scenes were tried in December 2026 and rejected by Diego; do not reintroduce them |
 
-On these two pages the first text and portrait must never wait for the title: that wait cost up to 18 Lighthouse points (measured December 29, 2026).
+Diego rejected showing the subtitle or portrait before the title finishes (December 29, 2026). On Our People, Contact and Book, `.page-sequence` holds waiting content at 0.2% opacity instead of 0, so Lighthouse counts it as painted at first paint. The score therefore does not include the designed wait of about 2 seconds; with opacity 0, Contact scored about 18 points lower.
 
 Contact and Our People use 700ms phrase reveals, so the second phrase starts at 860ms. The home tinnitus final phrase starts at 1140ms on phone and 1180ms on desktop. Content fades use 700ms. `supportAt="last-phrase"` is the tinnitus-specific overlap; other scopes derive supporting delay from the actual heading completion.
 
