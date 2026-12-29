@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: { default: 'Hearing & Tinnitus Solutions | Dr. Robert Melton | Pagosa Springs', template: '%s | Hearing & Tinnitus Solutions' },
   description: 'Personal hearing and tinnitus care with Dr. Robert Melton, AuD in Pagosa Springs, Colorado. Hearing evaluations, hearing aids, ear cleaning, and tinnitus management.',
   robots: { index: allowIndexing, follow: allowIndexing },
-  icons: { icon: publicAsset('/icon.svg') },
+  icons: { icon: publicAsset('/icon.png'), apple: publicAsset('/apple-touch-icon.png') },
   openGraph: { title: 'Hearing & Tinnitus Solutions', description: 'Personal hearing and tinnitus care in Pagosa Springs, Colorado.', siteName: 'Hearing & Tinnitus Solutions', url: pageUrl('/'), images: [{ url: pageUrl('/images/hts-melton-share-v2.png'), width:1200, height:630, type:'image/png', alt:'Dr. Robert Melton on a light background with Hearing & Tinnitus Solutions' }], type: 'website' },
   twitter: { card:'summary_large_image', title:'Hearing & Tinnitus Solutions', description:'Personal hearing and tinnitus care in Pagosa Springs, Colorado.', images:[pageUrl('/images/hts-melton-share-v2.png')] },
 };

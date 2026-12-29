@@ -45,7 +45,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = language;
     const slug = path.split('/').filter(Boolean).at(-1) || '';
-    const titles: Record<string, string> = { about:'Our people', hearing:'Hearing care', tinnitus:'Tinnitus care', cognition:'Hearing & cognition', resources:'Patient resources', contact:'Find our clinic', book:'Book your visit', privacy:'Website privacy', accessibility:'Accessibility', assessment:'Private tinnitus check in' };
+    const titles: Record<string, string> = { about:'Our people', hearing:'Hearing care', tinnitus:'Tinnitus care', cognition:'Hearing & cognition', resources:'Patient resources', contact:'Find our clinic', book:'Book your visit', privacy:'Privacy policy', services:'All services', 'terms-and-conditions':'Terms and conditions', accessibility:'Accessibility', assessment:'Private tinnitus check in' };
     if (titles[slug]) document.title = `${t(titles[slug])} | Hearing & Tinnitus Solutions`;
   }, [language, path]);
   return <LanguageContext.Provider value={{ language, setLanguage, t }}>{children}</LanguageContext.Provider>;

@@ -18,10 +18,11 @@ export const clinic = {
   googleReviewSnapshot: { rating: '5.0', count: 237, asOf: 'Nov 2026' },
 };
 
-// Prices and coverage as published on the clinic's CounselEAR page, December 28, 2026. Update both together.
+// Prices match the clinic's CounselEAR page. Coverage wording is from Dr. Melton's answers, December 29, 2026.
 export const visitTypes = [
   { title: 'Hearing evaluation', price: '$160', summary: 'A comprehensive hearing evaluation.', details: [
-    'In network with Medicare and Medicaid only. All other insurance is out of network.',
+    'We are a Medicare and Medicaid provider and part of the VA Community Care Network.',
+    'Most commercial plans are out of network. We give you an itemized statement to submit for possible reimbursement.',
     'If more testing is needed, we discuss any added cost with you first.',
   ] },
   { title: 'Hearing and tinnitus evaluation', price: '$250', summary: 'A comprehensive evaluation when ringing or other sounds are your main concern.', details: [
@@ -39,7 +40,7 @@ export const services = {
     items: [
       ['A clearer picture of your hearing', 'A comprehensive evaluation looks beyond a basic hearing check. Tone and speech testing, along with measures of ear health, help Dr. Melton understand your hearing and explain the next steps.'],
       ['Hearing aids that fit your everyday', 'The right technology is personal. Hearing aids are selected and programmed around your hearing, comfort, listening environments, and goals, with ongoing adjustments and support.'],
-      ['Care for the details', 'Professional ear cleaning, device cleanings and repairs, and custom hearing protection help you care for your ears and keep your hearing technology performing well.'],
+      ['Care for the details', 'Professional earwax removal, device cleanings and repairs, and custom hearing protection help you care for your ears and keep your hearing technology performing well.'],
     ],
   },
   tinnitus: {
@@ -66,8 +67,8 @@ export const services = {
 
 export const faqs = [
   ['What can I expect at my first appointment?', 'You will discuss your hearing concerns and listening goals, have your hearing and ear health evaluated as appropriate, and review the findings with your provider. Bring a list of medications, any previous hearing tests, and your current hearing aids if you use them.'],
-  ['Do I need a referral?', 'Referral and coverage requirements depend on your insurance plan. We are in network with Medicare and Medicaid only; all other insurance is out of network. Call the clinic before your visit so the team can help you understand what to check with your insurer.'],
+  ['Do I need a referral?', 'Referral and coverage requirements depend on your insurance plan. We are a Medicare and Medicaid provider and part of the VA Community Care Network. For most commercial plans we are out of network and give you an itemized statement to submit for possible reimbursement. Call us with any questions.'],
   ['Can you help with ringing in my ears?', 'Yes. Dr. Melton offers tinnitus evaluation and management, including sound therapy, hearing technology, and other options when appropriate. An appointment is the best way to explore what may suit your needs.'],
-  ['Do you offer home visits or telecare?', 'Clinic appointments, home visits, and telecare are available. Call the team to discuss your location, care needs, and which visit format is appropriate.'],
-  ['Can I bring someone with me?', 'A partner, family member, or friend can share useful observations and help you remember the information discussed. You are welcome to ask the team about bringing someone to your appointment.'],
+  ['Do you offer home visits or telehealth?', 'Yes. Telehealth is available for many services when clinically appropriate, and home visits can be arranged as needed in the 81147 area. Call the team to discuss which format suits you.'],
+  ['Can I bring someone with me?', 'Yes, please do. A familiar voice can help during your hearing evaluation, and a partner, family member, friend, or caregiver can share useful observations and support you as you make decisions.'],
 ] as const;

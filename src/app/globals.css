@@ -948,3 +948,85 @@ html[lang=es] .desktop-nav { gap:12px; }
   .scheduler-footer,.scheduler .scheduler-note { padding-inline:20px; }
 }
 @media print { .scheduler { display:none; } }
+
+/* Content from Dr. Melton's December 2026 answers: tinnitus guide, hearing aids, services, team, terms */
+.tinnitus-guide { padding-block:70px 90px; display:grid; gap:76px; }
+.tinnitus-guide>*,.guide-split>* { min-width:0; }
+.tinnitus-guide h2 { font-size:calc(32px * var(--xl)); letter-spacing:-.03em; }
+.tinnitus-guide p,.tinnitus-guide dd,.plain-list,.directory-grid p,.team-grid p,.featured-aids p,.guide-lead,.guide-note { font-size:calc(16px * var(--xl)); line-height:1.75; color:var(--muted); }
+.guide-split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:8%; align-items:start; }
+.guide-split h2+p { margin-top:16px; }
+.guide-split .button { margin-top:24px; }
+.guide-lead { max-width:680px; margin-top:14px; }
+.tinnitus-guide .guide-note,.guide-note { font-size:14px; margin-top:14px; }
+.plain-list { list-style:none; padding:0; margin:0; display:grid; gap:9px; align-content:start; }
+.plain-list li { position:relative; padding-left:18px; }
+.plain-list li::before { content:''; position:absolute; left:0; top:.72em; width:5px; height:5px; border-radius:50%; background:#8ba9a2; }
+.urgent-care { padding:38px 42px; border:1px solid #dcc9b6; border-radius:4px; background:#fdf9f5; }
+.urgent-care h2 { display:flex; align-items:center; gap:14px; font-size:calc(28px * var(--xl)); }
+.urgent-care h2 svg { color:#a65a2a; flex:none; }
+.urgent-care dl { margin:22px 0 28px; }
+.urgent-care dl>div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:6px 32px; padding:16px 0; border-top:1px solid #eaddd0; }
+.urgent-care dt { font-weight:600; font-size:calc(16px * var(--xl)); line-height:1.6; }
+.tinnitus-guide .urgent-care dd,.tinnitus-guide .urgent-care p,.urgent-care .plain-list { color:#43545b; }
+.urgent-care h3 { font-size:18px; font-weight:600; margin-bottom:14px; }
+.urgent-care .plain-list+p { margin-top:16px; }
+.treatment-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin-top:32px; }
+.treatment-grid article { padding:28px; background:var(--mist); border-radius:4px; }
+.treatment-grid h3,.featured-aids h3,.aid-details h3,.team-grid h3 { font-size:calc(20px * var(--xl)); font-weight:600; letter-spacing:-.02em; }
+.treatment-grid p { margin-top:12px; }
+.support-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 56px; margin-top:36px; }
+.support-grid dt { font-weight:600; font-size:calc(17px * var(--xl)); margin-bottom:6px; }
+.faq-list details>div>p+p,.faq-list details>div>p+ul { margin-top:12px; }
+.resource-links { list-style:none; padding:0; margin:0; }
+.resource-links li { padding:16px 0; border-top:1px solid var(--line); }
+.resource-links a { display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:28px; }
+.resource-links strong { font-weight:600; }
+.resource-links span { display:block; font-size:15px; color:var(--muted); }
+.featured-aids { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.featured-aids article { border:1px solid var(--line); border-radius:4px; overflow:hidden; background:#fff; }
+.featured-aids img { display:block; width:100%; height:300px; object-fit:contain; background:#fff; }
+.featured-aids article:first-child img { object-fit:cover; }
+.featured-aids article>div { padding:28px; border-top:1px solid var(--line); }
+.featured-aids .featured-style { font-size:14px; margin-bottom:4px; }
+.featured-aids h3+p { margin-top:10px; }
+.aid-details { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px; margin-top:48px; }
+.aid-details h3 { margin-bottom:14px; }
+.hearing-technology .button { margin-top:28px; }
+.service-directory { padding-bottom:80px; }
+.directory-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 64px; margin-top:40px; }
+.directory-grid section { padding:34px 0 38px; border-top:1px solid var(--line); }
+.directory-grid h2 { font-size:calc(24px * var(--xl)); letter-spacing:-.02em; margin-bottom:10px; }
+.directory-grid p+ul { margin-top:14px; }
+.directory-grid .text-link { margin-top:20px; }
+.team-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:48px 32px; }
+.team-grid img,.team-initials { display:block; width:100%; height:auto; aspect-ratio:800/920; object-fit:cover; border-radius:4px; margin-bottom:20px; }
+.team-initials { display:grid; place-items:center; background:linear-gradient(160deg,var(--mist),#dfeae7); color:var(--teal); font-size:calc(64px * var(--xl)); font-weight:500; letter-spacing:-.03em; }
+.team-grid .team-role { color:var(--teal); font-weight:600; font-size:15px; margin:2px 0 12px; }
+.team-grid p+p { margin-top:10px; }
+.google-highlight { padding:56px 0; border-top:1px solid var(--line); }
+.google-highlight .container { display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; }
+.google-highlight h2 { font-size:calc(32px * var(--xl)); letter-spacing:-.03em; }
+.google-highlight .google-review-score strong { font-size:44px; }
+.google-highlight .google-review-stars svg { width:22px; height:22px; }
+.legal-content ul { list-style:disc; padding-left:22px; margin:14px 0; }
+.legal-content blockquote { margin:16px 0; padding:18px 22px; background:var(--mist); border-radius:4px; font-size:16px; line-height:1.7; }
+@media (max-width:1000px) { .treatment-grid,.aid-details { grid-template-columns:minmax(0,1fr); } .team-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .aid-details { gap:28px; } }
+@media (max-width:800px) { .guide-split,.directory-grid,.support-grid { grid-template-columns:minmax(0,1fr); gap:20px; } .directory-grid { gap:0; } }
+@media (max-width:600px) {
+  .tinnitus-guide { padding-block:44px 56px; gap:52px; }
+  .tinnitus-guide h2,.google-highlight h2 { font-size:26px; }
+  .urgent-care { padding:26px 20px; }
+  .urgent-care h2 { font-size:23px; align-items:flex-start; }
+  .urgent-care dl>div,.featured-aids { grid-template-columns:minmax(0,1fr); }
+  .featured-aids img { height:240px; }
+  .treatment-grid article,.featured-aids article>div { padding:22px; }
+  .directory-grid section { padding:26px 0 28px; }
+  .team-grid { grid-template-columns:minmax(0,1fr); gap:36px; }
+  .google-highlight { padding:40px 0; }
+  .google-highlight .container { display:grid; gap:18px; justify-content:start; }
+}
+.service-rows:has(+.hearing-technology) { padding-bottom:0; }
+@media (max-width:600px) { .team-initials { width:72px; height:72px; aspect-ratio:auto; font-size:24px; margin-bottom:14px; } }
+.resource-item p+p { margin-top:12px; }
+.legal-content p+section { margin-top:20px; }

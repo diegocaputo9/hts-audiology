@@ -24,8 +24,16 @@
       "origin": "https://htsaudiology.com/wp-content/uploads/2021/12/DSC_9895-a_700.png"
     },
     {
-      "path": "public/images/original-logo.png",
-      "origin": "https://htsaudiology.com/wp-content/uploads/2025/12/HTS-website-logo-scaled.png"
+      "path": "public/images/logo.webp, public/icon.png, public/apple-touch-icon.png",
+      "origin": "Supplied by Dr. Melton, December 29, 2026 (original logo files)"
+    },
+    {
+      "path": "public/images/team/",
+      "origin": "Supplied by Dr. Melton, December 29, 2026 (office portraits, cropped only)"
+    },
+    {
+      "path": "public/images/hearing-aids/",
+      "origin": "Supplied by Dr. Melton, December 29, 2026 (Oticon product images in his services document)"
     }
   ]
 }

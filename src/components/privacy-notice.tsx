@@ -1,9 +1,9 @@
-import { T } from '@/components/language';
+import { T, LocalizedLink as Link } from '@/components/language';
 import { clinic } from '@/lib/clinic';
 
 export function PrivacyNotice() {
   return <article className="legal-content privacy-notice">
-    <p><T>Last updated December 28, 2026.</T></p>
+    <p><T>Last updated December 29, 2026.</T></p>
     <p><T>Hearing & Tinnitus Solutions, P.C. respects your privacy. This notice explains information associated with this website, your inquiries, and our customer care text messages. The practice’s separate Notice of Privacy Practices explains how protected health information is handled in clinical care. Contact us to request a copy.</T></p>
 
     <h2><T>Information you choose to provide</T></h2>
@@ -20,16 +20,17 @@ export function PrivacyNotice() {
 
     <h2><T>Your tinnitus check in and appointment requests</T></h2>
     <p><T>Tinnitus check in answers are calculated in this page’s temporary browser memory. They are not saved or transmitted to the practice. Refreshing or leaving the page clears them. If you print or save a reflection, you control that copy.</T></p>
-    <p><T>The appointment calendar on our booking page is provided by CounselEAR, the clinic’s scheduling service, and loads automatically on that page. CounselEAR may receive technical information such as your IP address and device details. What you enter in the calendar goes to CounselEAR and the clinic; this website does not receive or store it. You can call or text us instead.</T></p>
+    <p><T>The appointment calendar on our booking page is provided by CounselEAR, the clinic’s scheduling service, and loads automatically on that page. CounselEAR may receive technical information such as your IP address and device details. What you enter in the calendar goes to CounselEAR and the clinic; this website does not receive or store it. You can call us instead.</T></p>
 
     <h2><T>SMS terms and your choices</T></h2>
     <p><T>By opting into SMS from a web form or other medium, you are agreeing to receive SMS messages from Hearing & Tinnitus Solutions. This includes SMS messages for customer care. Message frequency varies. Message and data rates may apply.</T></p>
     <p><T>Reply </T><strong><T>HELP</T></strong> <T>for help. Reply </T><strong><T>STOP</T></strong> <T>to any message to opt out. You can also call </T><a href={clinic.phoneHref}><T>{clinic.phone}</T></a> <T>for assistance. Visiting this website does not opt you into text messages.</T></p>
-    <p><strong><T>SMS consent is not shared with third parties.</T></strong> <T>Mobile opt in information is not sold or shared for third party marketing. Information needed to deliver customer care messages is handled through service providers acting for the practice.</T></p>
+    <p><strong><T>SMS consent is not shared with third parties.</T></strong> <T>Read our</T> <Link href="/terms-and-conditions/"><T>SMS Terms and Conditions</T></Link>.</p>
 
     <h2><T>How information is used and shared</T></h2>
     <p><T>We use information to answer inquiries, provide requested services, send relevant administrative or customer care communications, maintain security, enforce applicable terms, and comply with legal obligations. Where applicable, processing relies on your consent, providing requested services, legitimate operational interests, or legal requirements.</T></p>
-    <p><T>Information may be shared with service providers as needed to operate those services, with your consent, where legally required, to protect rights or safety, or as part of a business transfer subject to applicable privacy obligations. SMS consent remains subject to the specific restrictions above.</T></p>
+    <p><T>Information may be shared with service providers as needed to operate those services, with your consent, where legally required, to protect rights or safety, or as part of a business transfer subject to applicable privacy obligations.</T></p>
+    <p><strong><T>No mobile or messaging consent information will be shared with third parties/affiliates for marketing/promotional purposes. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.</T></strong></p>
 
     <h2><T>Retention and international processing</T></h2>
     <p><T>We retain routine website related inquiry information only as long as needed for the purposes described in this notice, generally no longer than two years unless a longer period is required or permitted by law. Information that is no longer needed is deleted, anonymized, or securely isolated where immediate deletion is not possible. Clinical records follow separate medical record retention requirements.</T></p>
@@ -49,5 +50,6 @@ export function PrivacyNotice() {
 
     <h2 id="website-content-credits"><T>Website content and imagery</T></h2>
     <p><T>Website information is educational and does not replace an individual medical evaluation. Clinic scenes are AI generated illustrations; named provider portraits are adapted from the practice’s existing photographs. The service illustration of Dr. Melton is AI generated using his portrait as a reference and does not depict a real patient visit. The tinnitus check in is an original reflection tool and is not the validated Tinnitus Functional Index.</T></p>
+    <p><T>Hearing aid product images are from Oticon. Product names are trademarks of their owners.</T></p>
   </article>;
 }

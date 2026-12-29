@@ -8,4 +8,4 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || `https://diegocaputo
 export const allowIndexing = process.env.ALLOW_INDEXING === 'true';
 export const pageUrl = (path = '/') => `${siteUrl}${path}`;
 /** Pages worth listing in search results. */
-export const publicPaths = ['/', '/about/', '/hearing/', '/tinnitus/', '/cognition/', '/resources/', '/contact/', '/book/', '/assessment/', '/privacy/', '/accessibility/'];
+export const publicPaths = ['/', '/about/', '/hearing/', '/tinnitus/', '/cognition/', '/services/', '/resources/', '/contact/', '/book/', '/assessment/', '/privacy/', '/terms-and-conditions/', '/accessibility/'];

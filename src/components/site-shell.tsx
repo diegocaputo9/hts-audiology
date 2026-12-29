@@ -49,14 +49,14 @@ export function Header() {
     <div id="header-sentinel" aria-hidden="true" />
     <header ref={headerRef} className={`site-header ${scrolled ? 'is-compact' : ''}`}>
       <div className="header-inner">
-        <Link href="/" className="brand" aria-label="Hearing and Tinnitus Solutions home"><LocalizedElement as="img" src={publicAsset("/images/original-logo.webp")} width="640" height="205" alt="Hearing & Tinnitus Solutions" /></Link>
+        <Link href="/" className="brand" aria-label="Hearing and Tinnitus Solutions home"><LocalizedElement as="img" src={publicAsset("/images/logo.webp")} width="960" height="308" alt="Hearing & Tinnitus Solutions" /></Link>
         <LocalizedElement as="nav" className="desktop-nav" aria-label="Main navigation">
           <Link className={`nav-link ${path === '/' ? 'active' : ''}`} href="/" aria-current={path === '/' ? 'page' : undefined}><T>Home</T></Link>
           <Link className={`nav-link ${path === '/about/' ? 'active' : ''}`} href="/about/" aria-current={path === '/about/' ? 'page' : undefined}><T>Our people</T></Link>
           <div className="nav-dropdown" ref={menuRef} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setDropdown(false); }}>
-            <button className={`nav-link ${['/hearing/', '/tinnitus/', '/cognition/'].includes(path) ? 'active' : ''}`} onClick={() => setDropdown(!dropdown)} aria-expanded={dropdown} aria-controls="care-menu"><T>Our care </T><ChevronDown size={13} className={dropdown ? 'rotate' : ''} /></button>
+            <button className={`nav-link ${['/hearing/', '/tinnitus/', '/cognition/', '/services/'].includes(path) ? 'active' : ''}`} onClick={() => setDropdown(!dropdown)} aria-expanded={dropdown} aria-controls="care-menu"><T>Our care </T><ChevronDown size={13} className={dropdown ? 'rotate' : ''} /></button>
             <AnimatePresence>{dropdown && <motion.div className="care-menu" id="care-menu" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 4 }} transition={{ type: 'tween', duration: motionTiming.press, ease: motionEase }}>
-              {[['Hearing', 'A clearer connection', '/hearing/'], ['Tinnitus', 'Find a way forward', '/tinnitus/'], ['Cognition', 'The bigger picture', '/cognition/']].map(([title, desc, href]) => <Link key={href} href={href}><span><T>{title}</T><small><T>{desc}</T></small></span><ArrowUpRight size={17} /></Link>)}
+              {[['Hearing', 'A clearer connection', '/hearing/'], ['Tinnitus', 'Find a way forward', '/tinnitus/'], ['Cognition', 'The bigger picture', '/cognition/'], ['All services', 'Everything we offer', '/services/']].map(([title, desc, href]) => <Link key={href} href={href}><span><T>{title}</T><small><T>{desc}</T></small></span><ArrowUpRight size={17} /></Link>)}
             </motion.div>}</AnimatePresence>
           </div>
           <Link className={`nav-link ${path === '/resources/' ? 'active' : ''}`} href="/resources/" aria-current={path === '/resources/' ? 'page' : undefined}><T>Patient resources</T></Link>
@@ -68,7 +68,7 @@ export function Header() {
       </div>
       <AnimatePresence>{mobile && <motion.nav id="mobile-nav" className="mobile-nav" aria-label={t('Mobile navigation')} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ type: 'tween', duration: motionTiming.press, ease: motionEase }}>
         <LanguageSwitcher />
-        {[['Home', '/'], ['Our people', '/about/'], ['Hearing', '/hearing/'], ['Tinnitus', '/tinnitus/'], ['Cognition', '/cognition/'], ['Patient resources', '/resources/'], ['Contact', '/contact/']].map(([label, href]) => <Link onClick={() => setMobile(false)} key={href} href={href}><T>{label}</T><ArrowUpRight size={18} /></Link>)}
+        {[['Home', '/'], ['Our people', '/about/'], ['Hearing', '/hearing/'], ['Tinnitus', '/tinnitus/'], ['Cognition', '/cognition/'], ['All services', '/services/'], ['Patient resources', '/resources/'], ['Contact', '/contact/']].map(([label, href]) => <Link onClick={() => setMobile(false)} key={href} href={href}><T>{label}</T><ArrowUpRight size={18} /></Link>)}
         <a href={clinic.phoneHref}><T>Call {clinic.phone}</T><ArrowUpRight size={18} /></a>
       </motion.nav>}</AnimatePresence>
     </header>
@@ -98,7 +98,7 @@ function PhoneActionBar({ hidden }: { hidden: boolean }) {
 export function Footer() {
   return <footer className="site-footer"><div className="container">
     <div className="footer-top"><div><Link href="/" className="footer-brand"><T>Hearing &</T><br /><T>Tinnitus Solutions</T><span><T>Personal care. A clearer connection.</T></span></Link><p className="footer-spanish" lang="es">También hablamos español.</p></div>
-      <div><h2><T>Explore</T></h2><Link href="/about/"><T>Our people</T></Link><Link href="/hearing/"><T>Hearing care</T></Link><Link href="/tinnitus/"><T>Tinnitus care</T></Link><Link href="/cognition/"><T>Hearing & cognition</T></Link></div>
+      <div><h2><T>Explore</T></h2><Link href="/about/"><T>Our people</T></Link><Link href="/hearing/"><T>Hearing care</T></Link><Link href="/tinnitus/"><T>Tinnitus care</T></Link><Link href="/cognition/"><T>Hearing & cognition</T></Link><Link href="/services/"><T>All services</T></Link></div>
       <div><h2><T>Your visit</T></h2><Link href="/book/"><T>Book an appointment</T></Link><Link href="/resources/"><T>Patient resources</T></Link><Link href="/assessment/"><T>Tinnitus check in</T></Link><Link href="/contact/"><T>Find our clinic</T></Link></div>
       <div className="footer-contact"><h2><T>Let’s talk</T></h2><a href={clinic.phoneHref}><T>{clinic.phone}</T></a><a href={`mailto:${clinic.email}`}><T>{clinic.email.split('@')[0]}</T>@<wbr /><T>{clinic.email.split('@')[1]}</T></a><p><T>{clinic.address}</T><br /><T>{clinic.city}</T></p></div>
     <LocalizedElement as="section" className="footer-badges" aria-label="Professional credentials">
@@ -106,7 +106,7 @@ export function Footer() {
     </LocalizedElement>
     </div>
     <div className="footer-social-row"><div className="footer-social-language"><SocialLinks /><LanguageSwitcher compact /></div><GoogleReviews /></div>
-    <div className="footer-bottom"><span>© <T>{new Date().getFullYear()}</T> <T>Hearing & Tinnitus Solutions, P.C.</T></span><div><Link href="/privacy/"><T>Privacy</T></Link><Link href="/accessibility/"><T>Accessibility</T></Link><Link href="/privacy/#website-content-credits"><T>Image credits</T></Link><a href="https://diegocaputo.com" target="_blank" rel="noopener noreferrer"><T>Website by diegocaputo.com</T></a></div></div>
+    <div className="footer-bottom"><span>© <T>{new Date().getFullYear()}</T> <T>Hearing & Tinnitus Solutions, P.C.</T></span><div><Link href="/privacy/"><T>Privacy policy</T></Link><Link href="/terms-and-conditions/"><T>Terms and conditions</T></Link><Link href="/accessibility/"><T>Accessibility</T></Link><Link href="/privacy/#website-content-credits"><T>Image credits</T></Link><a href="https://diegocaputo.com" target="_blank" rel="noopener noreferrer"><T>Website by diegocaputo.com</T></a></div></div>
   </div></footer>;
 }
 

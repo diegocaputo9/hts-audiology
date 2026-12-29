@@ -16,7 +16,7 @@ RewriteRule ^(.*)$ https://htsaudiology.com/$1 [R=301,L]
 
 # Pages from the previous WordPress site.
 RewriteRule ^hearing-aids/?$ /hearing/ [R=301,L]
-RewriteRule ^services/?$ /#our-care [R=301,NE,L]
+RewriteRule ^(sms-terms|terms)/?$ /terms-and-conditions/ [R=301,L]
 RewriteRule ^landing/?$ / [R=301,L]
 RewriteRule ^privacy-policy/?$ /privacy/ [R=301,L]
 RewriteRule ^index\.php$ / [R=301,L]

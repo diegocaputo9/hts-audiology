@@ -113,6 +113,16 @@ The five-question tinnitus check-in is an original wellness reflection, not the 
 
 No patient accounts, database, medical uploads, automatic clinical result delivery, analytics or ad pixels exist. No Supabase service is required. The automatically loaded Google map is an external service disclosed in the website notice. Website privacy copy does not substitute for the practice's approved Notice of Privacy Practices. Any future collection or delivery of identifiable clinical information requires a separately approved architecture and vendor review; do not label the site HIPAA certified or treat anonymity alone as a compliance determination.
 
+### Dr. Melton's answers, December 29, 2026
+
+- Longer content (tinnitus guide, hearing aids, service directory, team, insurance, SMS terms) lives in `src/lib/care-content.json` and renders from `src/components/care-content.tsx`. Every English string needs an entry in `es.json`.
+- New pages: `/services/` and `/terms-and-conditions/`. The SMS terms and the "do not share" sentence in the privacy policy are the clinic's own wording for its texting carrier. Do not reword them. The quoted carrier replies stay in English.
+- Texting is not active yet. The site says call or email, not text, until the clinic confirms texting is on.
+- The TFI is copyrighted by Oregon Health & Science University. Dr. Melton has asked for permission. Keep the original reflection until written permission arrives.
+- Clinic email shown on the site is `howdy@htsaudiology.com` (Diego's choice). Portrait names were confirmed by Diego. Vikki Johnston and Brandye Kiker show initials until photos arrive.
+- Home visits are limited to the 81147 area as needed. Coverage: Medicare, Medicaid, VA Community Care Network; most commercial plans are out of network.
+- Never put patient records or completed questionnaires in this public repository.
+
 ## Design decisions to preserve
 
 - Clinically clean white, navy and muted teal; locally hosted Manrope; restrained corners, strong spacing, understated borders and professional line symbols.
@@ -121,7 +131,7 @@ No patient accounts, database, medical uploads, automatic clinical result delive
 - Press 160ms, ordinary reveal 700ms, scene/crossfade 1200ms. Deliberate home heading lines use 900ms. Reuse the existing tokens and easing.
 - Hero headline appears immediately. No typing or loading animation on the hero text. Photographs have no zoom, pan or drifting effects. The slideshow loops and does not pause because the user scrolls away. Preserve manual pause, reduced motion and data-saving handling.
 - Hero uses responsive WebP stills while video is loading; show the video only after a presented frame, with a readyState fallback. Preserve the existing three images and the fast initial poster.
-- Five care cards explain hearing exams, hearing aids, ear cleaning, tinnitus treatment and custom protection, with granular services inside their appropriate family. Native details retain smooth measured opening/closing, interruption handling and keyboard access.
+- Five care cards explain hearing exams, hearing aids, earwax removal, tinnitus treatment and custom protection, with granular services inside their appropriate family. Native details retain smooth measured opening/closing, interruption handling and keyboard access.
 - Phone shortcut links immediately after the hero are hidden. The Hearing/Tinnitus/Cognition care tabs remain in a single row and stick only within their own section.
 - iPhone (600px and below) has a dedicated layout: slim header without the Book button, a frosted bottom Call/Book bar that appears after the hero on home, a single hero action, a shorter provider section, the home care cards as a swipe row with dots, a smaller sound sculpture and a compact footer. See the latest `DESIGN.md` section before changing phone layout.
 - Footer stays compact, with the small ABA badge in the desktop row. The written provider-qualifications footer block was explicitly removed.
@@ -171,7 +181,7 @@ Authoritative shared values are in `src/lib/clinic.ts`:
 - Phone: `(970) 444 2314`; URI `tel:+19704442314` everywhere.
 - Email: `howdy@htsaudiology.com`; do not use the old conflicting `hursthearing.com` mailto from the pasted brief.
 - Address: 2343A Eagle Drive, Pagosa Springs, CO 81147.
-- Usual hours: Monday–Thursday 8:30–12 and 1–4:30; Friday 8:30–12; Mountain Time. Reconfirm with the clinic before launch.
+- Usual hours: Monday–Thursday 8:30–12 and 1–4:30; Friday 8–12; Mountain Time (Dr. Melton, December 29, 2026).
 - Facebook: https://www.facebook.com/htsaudiology/
 - Instagram: https://www.instagram.com/hts_audiology/
 - Exact Google Business Profile link: https://share.google/HoPhoRzbIrXpUcseP
