@@ -1,0 +1,41 @@
+name: Publish SiteGround
+# Off until the repository variable SITEGROUND_TARGET is "test" or "live".
+# test: https://new.htsaudiology.com, hidden from search. live: https://htsaudiology.com.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: siteground
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && (vars.SITEGROUND_TARGET == 'test' || vars.SITEGROUND_TARGET == 'live')
+    runs-on: ubuntu-latest
+    env:
+      DOMAIN: ${{ vars.SITEGROUND_TARGET == 'live' && 'htsaudiology.com' || 'new.htsaudiology.com' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Build
+        run: NEXT_PUBLIC_SITE_URL="https://$DOMAIN" npm run build
+        env:
+          ALLOW_INDEXING: ${{ vars.SITEGROUND_TARGET == 'live' }}
+      - name: Upload
+        env:
+          SSH_KEY: ${{ secrets.SITEGROUND_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SITEGROUND_KNOWN_HOSTS }}
+          SG_USER: ${{ secrets.SITEGROUND_USER }}
+          SG_HOST: ${{ secrets.SITEGROUND_HOST }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          (umask 077; printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519)
+          SG_PATH="www/$DOMAIN/public_html" bash scripts/deploy-siteground.sh

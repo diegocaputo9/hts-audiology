@@ -1,0 +1,42 @@
+# Hearing & Tinnitus Solutions static site on SiteGround (Apache).
+# Copied into the site by scripts/deploy-siteground.sh. Edit it here, not on the server.
+DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# SiteGround renews the security certificate through this folder.
+RewriteRule ^\.well-known/ - [L]
+
+# One address: htsaudiology.com, without www. Test addresses are unaffected.
+RewriteCond %{HTTP_HOST} ^www\.htsaudiology\.com$ [NC]
+RewriteRule ^(.*)$ https://htsaudiology.com/$1 [R=301,L]
+
+# Pages from the previous WordPress site.
+RewriteRule ^hearing-aids/?$ /hearing/ [R=301,L]
+RewriteRule ^services/?$ /#our-care [R=301,NE,L]
+RewriteRule ^landing/?$ / [R=301,L]
+RewriteRule ^privacy-policy/?$ /privacy/ [R=301,L]
+RewriteRule ^index\.php$ / [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "DENY"
+Header always set Referrer-Policy "no-referrer"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+
+# Pages are always rechecked so updates appear right away. Hashed files never change.
+<FilesMatch "\.(html|txt|xml)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(webp|png|svg|mp4)$">
+Header set Cache-Control "public, max-age=86400"
+</FilesMatch>
+<If "%{REQUEST_URI} =~ m#^/_next/static/#">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</If>
+</IfModule>

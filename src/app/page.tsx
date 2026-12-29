@@ -10,6 +10,10 @@ import { ServiceExplorer, VisitSection, ClosingCTA } from '@/components/home-con
 import { ServiceDetails } from '@/components/service-details';
 import { ProviderStory } from '@/components/provider-story';
 import { LiquidSound } from '@/components/liquid-sound';
+import type { Metadata } from 'next';
+import { pageUrl } from '@/lib/site';
+
+export const metadata: Metadata = { alternates: { canonical: pageUrl('/') } };
 
 export default function Home() {
   return <>

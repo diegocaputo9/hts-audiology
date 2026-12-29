@@ -202,7 +202,11 @@ gh run watch RUN_ID --repo diegocaputo9/hts-audiology --exit-status --interval 5
 
 Read the actual workflow and remote before publishing. `RUN_ID` is a placeholder. Confirm success and inspect the live site before reporting an update live.
 
-This remains a review build: `src/app/layout.tsx` has robots indexing disabled and `public/robots.txt` disallows crawling. A custom-domain launch must update canonical/share URLs, base-path settings as appropriate, indexing, and host configuration deliberately. `public/_headers` is intended for compatible hosts such as Cloudflare; GitHub Pages does not automatically enforce it. Keep actual hosting behavior distinct from source declarations.
+This remains a review build: `src/lib/site.ts` keeps indexing off, in page metadata and `robots.txt`, unless `ALLOW_INDEXING=true`. A custom-domain launch must update canonical/share URLs, base-path settings as appropriate, indexing, and host configuration deliberately. `public/_headers` is intended for compatible hosts such as Cloudflare; GitHub Pages does not automatically enforce it. Keep actual hosting behavior distinct from source declarations.
+
+### SiteGround launch
+
+The clinic domain is hosted on SiteGround and still serves WordPress. The new site's SiteGround build, redirects and workflow are ready but switched off. Read `docs/siteground-launch.md` before any launch work, including how the current site differs (it has CounselEAR online appointment requests). Never set `SITEGROUND_TARGET` to `live` without Diego's explicit instruction.
 
 ## Verification to repeat after relevant changes
 

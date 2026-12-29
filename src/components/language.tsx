@@ -71,13 +71,13 @@ export function LocalizedLink(props: ComponentProps<typeof NextLink>) {
 export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
   const { language, setLanguage } = useLanguage();
   return <div className={`language-switcher${compact ? ' is-compact-switcher' : ''}`} role="group" aria-label="Language / Idioma">
-    <button type="button" lang="en" aria-label="English" aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>{compact ? 'EN' : 'English'}</button>
+    <button type="button" lang="en" aria-label={compact ? 'EN, English' : undefined} aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>{compact ? 'EN' : 'English'}</button>
     <span aria-hidden="true">/</span>
-    <button type="button" lang="es" aria-label="Español" aria-pressed={language === 'es'} onClick={() => setLanguage('es')}>{compact ? 'ES' : 'Español'}</button>
+    <button type="button" lang="es" aria-label={compact ? 'ES, Español' : undefined} aria-pressed={language === 'es'} onClick={() => setLanguage('es')}>{compact ? 'ES' : 'Español'}</button>
   </div>;
 }
 
 export function HeaderLanguageToggle() {
   const { language, setLanguage } = useLanguage();
-  return <button type="button" className="header-language-toggle" lang={language === 'en' ? 'es' : 'en'} aria-label={language === 'en' ? 'Ver el sitio en español' : 'View the website in English'} onClick={() => setLanguage(language === 'en' ? 'es' : 'en')}>{language === 'en' ? 'ES' : 'EN'}</button>;
+  return <button type="button" className="header-language-toggle" lang={language === 'en' ? 'es' : 'en'} aria-label={language === 'en' ? 'ES, ver el sitio en español' : 'EN, view the website in English'} onClick={() => setLanguage(language === 'en' ? 'es' : 'en')}>{language === 'en' ? 'ES' : 'EN'}</button>;
 }

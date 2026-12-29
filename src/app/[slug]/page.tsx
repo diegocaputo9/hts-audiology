@@ -7,6 +7,7 @@ import { LocalizedLink as Link } from '@/components/language';
 import { notFound } from 'next/navigation';
 import { ArrowUpRight, ChevronRight, Phone, FileText, ShieldCheck } from 'lucide-react';
 import { clinic, services } from '@/lib/clinic';
+import { pageUrl } from '@/lib/site';
 import { Reveal, MapPanel } from '@/components/motion-parts';
 import { Faqs, VisitSection, ClosingCTA } from '@/components/home-content';
 import { BookingCalendar } from '@/components/booking-calendar';
@@ -16,8 +17,18 @@ import { ContactMessage } from '@/components/contact-message';
 import { SocialLinks, GoogleReviews } from '@/components/social-proof';
 
 const pageTitles: Record<string, string> = { about:'Our people', hearing:'Hearing care', tinnitus:'Tinnitus care', cognition:'Hearing & cognition', resources:'Patient resources', contact:'Find our clinic', book:'Book your visit', privacy:'Website privacy', accessibility:'Accessibility' };
+/** Search result descriptions, reusing copy already on each page. */
+const pageDescriptions: Record<string, string> = {
+  about:'Meet Dr. Robert Melton, Doctor of Audiology in Pagosa Springs, Colorado. An independent practice, a listening ear, and a commitment to helping you feel more connected.',
+  hearing:services.hearing.intro, tinnitus:services.tinnitus.intro, cognition:services.cognition.intro,
+  resources:'Helpful details, simple next steps, and answers to the questions we hear most.',
+  contact:'Call, text, email, or visit Hearing & Tinnitus Solutions at 2343A Eagle Drive, Pagosa Springs, Colorado.',
+  book:'Choose a preferred day, then call our team to confirm a visit. We’ll help you find the right appointment.',
+  privacy:'How this website handles information, how customer care messages work, and how to contact the practice about your privacy.',
+  accessibility:'We want this website to be useful and approachable, however you browse.',
+};
 export function generateStaticParams() { return Object.keys(pageTitles).map(slug => ({ slug })); }
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const { slug } = await params; return { title: pageTitles[slug] || 'Page not found' }; }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const { slug } = await params; return { title: pageTitles[slug] || 'Page not found', description: pageDescriptions[slug], alternates: { canonical: pageUrl(`/${slug}/`) } }; }
 
 function PageHeading({ title, description, crumb, animate = false, pauseBeforeLast = false }: { title: string; description?: string; crumb: string; animate?: boolean; pauseBeforeLast?: boolean }) { return <Reveal className="page-heading" still><div className="breadcrumb"><Link href="/"><T>Home</T></Link><ChevronRight size={11} /><span><T>{crumb}</T></span></div>{animate ? <MotionHeading as="h1" motionKey="page-title" text={pauseBeforeLast ? title : undefined} pauseBeforeLast={pauseBeforeLast}><T>{title}</T></MotionHeading> : <h1><T>{title}</T></h1>}{description && <p className={animate ? 'heading-follow' : undefined}><T>{description}</T></p>}</Reveal>; }
 function PageCTA({ tinnitus = false }: { tinnitus?: boolean }) { return <div className="container"><div className="page-cta"><div><h2><T>{tinnitus ? 'Let’s make space for some quiet.' : 'Start with a conversation.'}</T></h2><p><T>Personal care begins with understanding you.</T></p></div><Link className="button" href="/book/"><T>Book your visit </T><ArrowUpRight size={17} /></Link></div></div>; }
