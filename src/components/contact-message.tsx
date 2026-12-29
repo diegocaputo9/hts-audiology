@@ -47,7 +47,7 @@ export function ContactMessage() {
         const input = event.target as HTMLInputElement | HTMLTextAreaElement;
         if (input.validity.valueMissing) input.setCustomValidity(t(input.name === 'name' ? 'Please enter your name.' : input.name === 'email' ? 'Please enter your email address.' : 'Please enter a message.'));
         else if (input.name === 'email' && input.validity.typeMismatch) input.setCustomValidity(t('Please enter a valid email address.'));
-      }} onInputCapture={event => (event.target as HTMLInputElement | HTMLTextAreaElement).setCustomValidity('')} action={`mailto:${clinic.email}`} method="post" encType="text/plain" onSubmit={prepareEmail} onChange={() => { setDraft(''); setCopyStatus(''); }}>
+      }} onInputCapture={event => (event.target as HTMLInputElement | HTMLTextAreaElement).setCustomValidity('')} onSubmit={prepareEmail} onChange={() => { setDraft(''); setCopyStatus(''); }}>
         <p className="contact-required"><T>All fields are required.</T></p>
         <div className="contact-field"><label htmlFor="contact-name"><T>Name</T></label><input id="contact-name" name="name" autoComplete="name" maxLength={100} required autoFocus onInput={event => event.currentTarget.setCustomValidity('')} /></div>
         <div className="contact-field"><label htmlFor="contact-email"><T>Email address</T></label><input id="contact-email" name="email" type="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} maxLength={254} required /></div>
