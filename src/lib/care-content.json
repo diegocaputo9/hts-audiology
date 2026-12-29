@@ -175,7 +175,7 @@
    {
     "name": "Oticon Reveal™",
     "style": "Discreet, behind the ear",
-    "image": "/images/hearing-aids/oticon-reveal.webp",
+    "image": "/images/hearing-aids/oticon-reveal-large.webp",
     "alt": "Oticon Reveal hearing aid",
     "text": "A rechargeable miniRITE R hearing aid with Dual AI processing for speech and the sounds around you, adaptive personalization, and Bluetooth connectivity.",
     "href": "https://www.oticon.com/products/951178/oticon-reveal-minirite-r"
@@ -183,7 +183,7 @@
    {
     "name": "Oticon Zeal™",
     "style": "Compact, in the ear",
-    "image": "/images/hearing-aids/oticon-zeal.webp",
+    "image": "/images/hearing-aids/oticon-zeal-large.webp",
     "alt": "Oticon Zeal hearing aid",
     "text": "A discreet, rechargeable hearing aid that sits in the ear, with AI powered sound processing, Bluetooth LE Audio, and a flexible fitting approach.",
     "href": "https://www.oticon.com/products/832165/oticon-zeal-nxt-in-the-ear"

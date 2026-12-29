@@ -985,8 +985,7 @@ html[lang=es] .desktop-nav { gap:12px; }
 .resource-links span { display:block; font-size:15px; color:var(--muted); }
 .featured-aids { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
 .featured-aids article { border:1px solid var(--line); border-radius:4px; overflow:hidden; background:#fff; }
-.featured-aids img { display:block; width:100%; height:300px; object-fit:contain; background:#fff; }
-.featured-aids article:first-child img { object-fit:cover; }
+.featured-aids img { display:block; width:100%; height:340px; padding:16px; object-fit:contain; background:linear-gradient(160deg,var(--mist),#dfeae7); }
 .featured-aids article>div { padding:28px; border-top:1px solid var(--line); }
 .featured-aids .featured-style { font-size:14px; margin-bottom:4px; }
 .featured-aids h3+p { margin-top:10px; }
@@ -1019,7 +1018,7 @@ html[lang=es] .desktop-nav { gap:12px; }
   .urgent-care { padding:26px 20px; }
   .urgent-care h2 { font-size:23px; align-items:flex-start; }
   .urgent-care dl>div,.featured-aids { grid-template-columns:minmax(0,1fr); }
-  .featured-aids img { height:240px; }
+  .featured-aids img { height:280px; }
   .treatment-grid article,.featured-aids article>div { padding:22px; }
   .directory-grid section { padding:26px 0 28px; }
   .team-grid { grid-template-columns:minmax(0,1fr); gap:36px; }
