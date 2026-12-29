@@ -13,7 +13,7 @@ Inspect Git status and preserve unrelated work. Follow Diego's latest request ov
 Critical boundaries:
 
 - Static Next.js export; public review site is https://diegocaputo9.github.io/hts-audiology/.
-- No live booking or patient-record backend. Contact prepares a visitor email-app draft.
+- No backend or patient records here. Booking embeds the clinic’s own CounselEAR request page; never submit test requests. Contact prepares a visitor email-app draft.
 - The questionnaire is an original browser-only reflection, not the validated TFI.
 - English defaults; Spanish covers the whole site. Preserve input/answer state on language changes.
 - Preserve stationary photos, immediate hero text, selective heading masks, coordinated fades and navigation memory. The phone portrait scrolls normally; do not pin it.

@@ -3,12 +3,12 @@ import { clinic } from '@/lib/clinic';
 
 export function PrivacyNotice() {
   return <article className="legal-content privacy-notice">
-    <p><T>Last updated November 14, 2026.</T></p>
+    <p><T>Last updated December 28, 2026.</T></p>
     <p><T>Hearing & Tinnitus Solutions, P.C. respects your privacy. This notice explains information associated with this website, your inquiries, and our customer care text messages. The practice’s separate Notice of Privacy Practices explains how protected health information is handled in clinical care. Contact us to request a copy.</T></p>
 
     <h2><T>Information you choose to provide</T></h2>
-    <p><T>If you call, text, or email the practice, we receive the information you choose to share, such as your contact details and inquiry. We use that information to respond, help arrange care, provide customer support, and communicate about our services. Please ask the clinic for a secure way to send medical records or sensitive health information.</T></p>
-    <p><T>This website has no patient accounts, online payment collection, medical uploads, or appointment submission form. It does not sell personal information or use advertising pixels or website analytics.</T></p>
+    <p><T>If you call, text, or email the practice, we receive the information you choose to share, such as your name, contact details, messaging consent, and inquiry. We use that information to respond, help arrange care, provide customer support, and communicate about our services. Please ask the clinic for a secure way to send medical records or sensitive health information.</T></p>
+    <p><T>This website has no patient accounts, online payment collection, or medical uploads. We do not sell, rent, or share your personal information with third parties for marketing purposes, and this website does not use advertising pixels or analytics.</T></p>
     <p><T>The contact message window prepares an email draft using the name, email address, and message you enter. These entries stay in the current page’s memory until you leave or refresh; the website does not store or submit them to a server. Choosing “Send message” passes the draft to your email app. You review and send it there, and your email provider’s privacy practices apply. Please use this feature only for general questions.</T></p>
 
     <h2><T>Technical and device information</T></h2>
@@ -18,13 +18,13 @@ export function PrivacyNotice() {
     <p><T>An embedded Google map loads automatically on pages that show our clinic location. Your browser connects to Google when the map loads. Google may receive technical information such as your IP address and device details and use cookies or similar technologies under its own policies. Read the </T><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"><T>Google Privacy Policy</T></a> <T>and use your browser or Google privacy settings to manage those services.</T></p>
     <p><T>Directions, social profiles, Google reviews, and the SHOEBOX hearing screening also link to external providers. Their privacy practices govern information you share with them. Blocking third party content may prevent an embedded map from appearing; the clinic address and directions link remain available.</T></p>
 
-    <h2><T>Your tinnitus check in and day planner</T></h2>
+    <h2><T>Your tinnitus check in and appointment requests</T></h2>
     <p><T>Tinnitus check in answers are calculated in this page’s temporary browser memory. They are not saved or transmitted to the practice. Refreshing or leaving the page clears them. If you print or save a reflection, you control that copy.</T></p>
-    <p><T>The day planner shows usual clinic days and hours. Your selection stays in the page and is not sent to the clinic. It does not access the clinic calendar or reserve an appointment; call the team to confirm availability.</T></p>
+    <p><T>The appointment calendar on our booking page is provided by CounselEAR, the clinic’s scheduling service, and loads automatically on that page. CounselEAR may receive technical information such as your IP address and device details. What you enter in the calendar goes to CounselEAR and the clinic; this website does not receive or store it. You can call or text us instead.</T></p>
 
     <h2><T>SMS terms and your choices</T></h2>
-    <p><T>By opting into SMS through an authorized form or another medium, you agree to receive customer care text messages from Hearing & Tinnitus Solutions. Message frequency varies. Message and data rates may apply.</T></p>
-    <p><T>Reply </T><strong><T>HELP</T></strong> <T>for help. Reply </T><strong><T>STOP</T></strong> <T>to any message to opt out. You can also call </T><a href={clinic.phoneHref}><T>{clinic.phone}</T></a> <T>for assistance. Visiting this website or using its day planner does not opt you into text messages.</T></p>
+    <p><T>By opting into SMS from a web form or other medium, you are agreeing to receive SMS messages from Hearing & Tinnitus Solutions. This includes SMS messages for customer care. Message frequency varies. Message and data rates may apply.</T></p>
+    <p><T>Reply </T><strong><T>HELP</T></strong> <T>for help. Reply </T><strong><T>STOP</T></strong> <T>to any message to opt out. You can also call </T><a href={clinic.phoneHref}><T>{clinic.phone}</T></a> <T>for assistance. Visiting this website does not opt you into text messages.</T></p>
     <p><strong><T>SMS consent is not shared with third parties.</T></strong> <T>Mobile opt in information is not sold or shared for third party marketing. Information needed to deliver customer care messages is handled through service providers acting for the practice.</T></p>
 
     <h2><T>How information is used and shared</T></h2>

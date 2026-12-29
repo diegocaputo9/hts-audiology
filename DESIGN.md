@@ -325,3 +325,7 @@ At 600px and below the landing page was tightened for one handed phone use (Dieg
 - Home visit section keeps one directions link (on the map); map 280px.
 - Footer hides the repeated brand block, and on home the repeated address; links keep 40px rows.
 - Section spacing 56px. Phone page length went from about 8.8 to 7.1 iPhone screens.
+
+### Booking page, December 2026
+
+`/book/` replaces the day planner with visit prices on the left and the clinic's CounselEAR calendar on the right (stacked below 1000px, prices first). The calendar sits in a bordered panel with our heading, a Spanish note, a new tab link and a phone link. CounselEAR's 35px grey title bar is positioned out of view because it repeats our heading.

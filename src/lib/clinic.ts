@@ -8,12 +8,28 @@ export const clinic = {
   address: '2343A Eagle Drive',
   city: 'Pagosa Springs, CO 81147',
   directions: 'https://www.google.com/maps/dir/?api=1&destination=2343A+Eagle+Drive+Pagosa+Springs+CO+81147',
+  // The clinic's public CounselEAR request page, also used by its current website.
+  scheduler: 'https://www.hearinghealthportal.com/scheduling/schedule.aspx?key=103659-6479',
+  schedulerEmbed: 'https://www.hearinghealthportal.com/scheduling/schedule.aspx?key=103659-6479&embed=true',
   screening: 'https://www.shoeboxonline.com/hursthearing/',
   socials: { facebook: 'https://www.facebook.com/htsaudiology/', instagram: 'https://www.instagram.com/hts_audiology/' },
   googleBusiness: 'https://share.google/HoPhoRzbIrXpUcseP',
   // Owner-supplied Google screenshot. This is a dated snapshot, not a live API feed.
   googleReviewSnapshot: { rating: '5.0', count: 237, asOf: 'Nov 2026' },
 };
+
+// Prices and coverage as published on the clinic's CounselEAR page, December 28, 2026. Update both together.
+export const visitTypes = [
+  { title: 'Hearing evaluation', price: '$160', summary: 'A comprehensive hearing evaluation.', details: [
+    'In network with Medicare and Medicaid only. All other insurance is out of network.',
+    'If more testing is needed, we discuss any added cost with you first.',
+  ] },
+  { title: 'Hearing and tinnitus evaluation', price: '$250', summary: 'A comprehensive evaluation when ringing or other sounds are your main concern.', details: [
+    'Insurance does not cover the tinnitus portion.',
+    'With Medicare, $90 is collected at your visit for the tinnitus portion. We bill Medicare for the hearing assessment, which it covers in most instances when medically necessary.',
+    'Any balance left after insurance adjustments is collected later.',
+  ] },
+] as const;
 
 export const services = {
   hearing: {
@@ -50,7 +66,7 @@ export const services = {
 
 export const faqs = [
   ['What can I expect at my first appointment?', 'You will discuss your hearing concerns and listening goals, have your hearing and ear health evaluated as appropriate, and review the findings with your provider. Bring a list of medications, any previous hearing tests, and your current hearing aids if you use them.'],
-  ['Do I need a referral?', 'Referral and coverage requirements depend on your insurance plan. Call the clinic before your visit so the team can help you understand what to check with your insurer.'],
+  ['Do I need a referral?', 'Referral and coverage requirements depend on your insurance plan. We are in network with Medicare and Medicaid only; all other insurance is out of network. Call the clinic before your visit so the team can help you understand what to check with your insurer.'],
   ['Can you help with ringing in my ears?', 'Yes. Dr. Melton offers tinnitus evaluation and management, including sound therapy, hearing technology, and other options when appropriate. An appointment is the best way to explore what may suit your needs.'],
   ['Do you offer home visits or telecare?', 'Clinic appointments, home visits, and telecare are available. Call the team to discuss your location, care needs, and which visit format is appropriate.'],
   ['Can I bring someone with me?', 'A partner, family member, or friend can share useful observations and help you remember the information discussed. You are welcome to ask the team about bringing someone to your appointment.'],

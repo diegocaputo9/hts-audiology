@@ -91,7 +91,7 @@ function PhoneActionBar({ hidden }: { hidden: boolean }) {
   const visible = pastHero && !hidden;
   return <LocalizedElement as="nav" className="phone-action-bar" aria-label="Quick actions" data-visible={visible} inert={!visible}>
     <a className="phone-action phone-action-call" href={clinic.phoneHref}><Phone size={17} aria-hidden="true" /><T>Call us</T></a>
-    <Link className="phone-action phone-action-book" href="/book/"><T>Book a visit</T><ArrowUpRight size={16} aria-hidden="true" /></Link>
+    <Link className="phone-action phone-action-book" href={/\/book\/?$/.test(path) ? '/book/#request' : '/book/'}><T>Book a visit</T><ArrowUpRight size={16} aria-hidden="true" /></Link>
   </LocalizedElement>;
 }
 

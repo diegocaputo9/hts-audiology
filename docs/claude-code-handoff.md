@@ -90,7 +90,7 @@ Then open http://localhost:3001/hts-audiology/. Stop your own preview server whe
 | `src/components/service-details.tsx` | Five service families, detailed lists and smooth native disclosures |
 | `src/components/liquid-sound.tsx` | Silent interactive sound sculpture with pause and reduced-motion behavior |
 | `src/components/assessment.tsx`, `src/lib/check-in.mjs` | Original wellness reflection, feedback, chart, score and printable summary |
-| `src/components/booking-calendar.tsx` | Preferred-day planner; not live appointment availability |
+| `src/components/booking-scheduler.tsx` | Visit prices and the embedded CounselEAR request calendar |
 | `src/components/contact-message.tsx` | Native contact dialog and visitor email-app draft |
 | `src/components/language.tsx`, `src/lib/i18n/es.json` | Complete English/Spanish interface and accessibility strings |
 | `src/lib/clinic.ts` | Clinic details, service-page copy, FAQs, social and Google profile links |
@@ -107,7 +107,7 @@ English is the default; Spanish covers the entire website including the question
 
 The contact dialog prepares a draft in the visitor's email app. It has name, email and message fields, native validation, focus handling, close control and a copy fallback. The visitor sends the message. Do not imply the website has sent it, or silently connect a backend.
 
-The calendar only helps choose a preferred clinic day. It blocks weekends and past dates and shows usual Mountain Time hours. It neither checks live slots nor books appointments. Confirmations require the clinic. No scheduling service, calendar account or patient portal has been connected.
+The booking page shows the clinic’s two published visit prices beside its own CounselEAR request calendar (`clinic.schedulerEmbed`), the same public page the current website embeds. CounselEAR receives what visitors enter; this site does not receive or store it. The frame is cross origin, so its inner colors can only change in CounselEAR. Prices live in `visitTypes` in `src/lib/clinic.ts` and must match CounselEAR. Never submit a test request: it reaches the real clinic.
 
 The five-question tinnitus check-in is an original wellness reflection, not the validated Tinnitus Functional Index. Phone uses a native 0–10 slider with every level marked; desktop uses discrete ratings. The slider's starting position is not an answer until deliberate interaction, including an intentional zero. Results include per-answer feedback, a chart, priority areas including ties, a booking CTA and print/save action. The reflection score is the average rating multiplied by ten. Do not add clinical severity labels or claim diagnosis. Answers are temporary component state and are not submitted, emailed or saved.
 
@@ -139,7 +139,7 @@ The full portrait and its name card appear on entry, then scroll up with the pag
 | Home tinnitus title | First two lines retain 120ms desktop / 80ms phone offsets. Pause 160ms after the second line finishes, then reveal “we’re here to listen.” Supporting text, CTA, note and sculpture begin fading as this final line starts, not after it finishes |
 | Our People first title | “Real people.” then a 160ms pause after completion, then “Personal care.” Lower description and first team section fade upward 16px after the heading |
 | Contact first title | “We’re here” then a 160ms pause after completion, then “to hear you.” Intro content, map and the next visit section reveal together after the heading |
-| Book first title | Existing primary mask remains; description and planner follow it |
+| Book first title | Existing primary mask remains; description, prices and calendar follow it |
 | Other titles | Hero, expertise, primary service cards introduction, location, closing CTA, care-page main titles, resources, privacy and accessibility remain static. Broader section reveals, scroll depth and pinned scenes were tried in December 2026 and rejected by Diego; do not reintroduce them |
 
 Contact and Our People use 700ms phrase reveals, so the second phrase starts at 860ms. The home tinnitus final phrase starts at 1140ms on phone and 1180ms on desktop. Content fades use 700ms. `supportAt="last-phrase"` is the tinnitus-specific overlap; other scopes derive supporting delay from the actual heading completion.
