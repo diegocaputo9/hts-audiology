@@ -185,7 +185,8 @@ Authoritative shared values are in `src/lib/clinic.ts`:
 - Facebook: https://www.facebook.com/htsaudiology/
 - Instagram: https://www.instagram.com/hts_audiology/
 - Exact Google Business Profile link: https://share.google/HoPhoRzbIrXpUcseP
-- Google display is the owner's dated November 2026 screenshot: 5.0 and 237 reviews, not a live feed. Do not silently update or claim synchronization.
+- Google display is a dated snapshot read from the public listing on December 29, 2026: 5.0 and 250 reviews, not a live feed. Update the count and date together in `clinic.ts`.
+- The home reviews section rotates short exact excerpts (`googleReviewExcerpts`, `review-carousel.tsx`). Diego requested it on December 29, 2026. Reviewer names and health details stay out unless a patient gives written permission.
 - Complimentary screening: https://www.shoeboxonline.com/hursthearing/
 - Design credit: “Website by diegocaputo.com”. Final branding can be discussed later.
 
@@ -246,7 +247,7 @@ Keep these separate from already implemented features:
 - Confirm bios, staff roles, Dr. Hurst's current patient role, credentials/badge permissions, services, hearing-aid brands, patient ages, insurance/payment/financing details, access information, hours and geographic coverage.
 - Obtain approved high-quality provider, staff and clinic photographs, real footage and original branding. Existing generated scenes are placeholders where approved real media is unavailable.
 - Have Dr. Melton review clinical wording and Spanish, especially tinnitus options, Lenire/Oto, cognition, reflection feedback and urgent symptoms.
-- A future rotating section with roughly 10–20 real testimonials was discussed but deferred. Obtain approved exact quotations and attribution or an approved live integration; include pause/manual controls and reduced motion. No fabricated reviews.
+- The rotating reviews section is live with unnamed excerpts. Named testimonials would need each patient's written permission. No fabricated reviews.
 - Agree on domain/DNS/email access, final hosting, launch date, budget, maintenance ownership and search submission. Search-engine or web-filter categorization work is not done, and cannot guarantee indexing, safety ratings or access through every firewall.
 
 ## Working style and decision history

@@ -14,8 +14,8 @@ export const clinic = {
   screening: 'https://www.shoeboxonline.com/hursthearing/',
   socials: { facebook: 'https://www.facebook.com/htsaudiology/', instagram: 'https://www.instagram.com/hts_audiology/' },
   googleBusiness: 'https://share.google/HoPhoRzbIrXpUcseP',
-  // Owner-supplied Google screenshot. This is a dated snapshot, not a live API feed.
-  googleReviewSnapshot: { rating: '5.0', count: 237, asOf: 'Nov 2026' },
+  // Read from the clinic's public Google listing. This is a dated snapshot, not a live API feed.
+  googleReviewSnapshot: { rating: '5.0', count: 250, asOf: 'Dec 29, 2026' },
 };
 
 // Prices match the clinic's CounselEAR page. Coverage wording is from Dr. Melton's answers, December 29, 2026.
@@ -72,3 +72,20 @@ export const faqs = [
   ['Do you offer home visits or telehealth?', 'Yes. Telehealth is available for many services when clinically appropriate, and home visits can be arranged as needed in the 81147 area. Call the team to discuss which format suits you.'],
   ['Can I bring someone with me?', 'Yes, please do. A familiar voice can help during your hearing evaluation, and a partner, family member, friend, or caregiver can share useful observations and support you as you make decisions.'],
 ] as const;
+
+/**
+ * Short, exact excerpts from the clinic's public Google reviews, read December 29, 2026.
+ * An ellipsis marks a cut. Reviewer names and health details are left out on purpose:
+ * naming a patient on the clinic's own website needs that patient's written permission.
+ */
+export const googleReviewExcerpts = [
+  "He is an excellent audiologist and I’m very glad he is in our community…",
+  "I was very satisfied with the whole experience.",
+  "…answers every question and explains everything thoroughly.",
+  "Amazing staff. Dr. Melton was awesome…",
+  "I genuinely felt that he cared…",
+  "Dr. Melton is fantastic and very patient.",
+  "The staff was friendly and accommodating.",
+  "I cannot recommend Dr. Robert Melton and his team highly enough.",
+  "I highly recommend Dr Robert Melton and his practice.",
+];

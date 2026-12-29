@@ -5,6 +5,7 @@ import { publicAsset } from '@/lib/public-asset';
 import content from '@/lib/care-content.json';
 import { Reveal } from './motion-parts';
 import { GoogleReviews } from './social-proof';
+import { ReviewCarousel } from './review-carousel';
 
 /** Page sections written from the answers and documents Dr. Melton supplied on December 29, 2026. */
 
@@ -58,7 +59,7 @@ export function InsuranceSection() {
 }
 
 export function GoogleHighlight() {
-  return <section className="google-highlight" aria-labelledby="google-highlight"><div className="container"><h2 id="google-highlight"><T>Kind words from our neighbors.</T></h2><GoogleReviews /></div></section>;
+  return <section className="google-highlight" aria-labelledby="google-highlight"><div className="container"><div className="google-highlight-intro"><h2 id="google-highlight"><T>Kind words from our neighbors.</T></h2><GoogleReviews /></div><ReviewCarousel /></div></section>;
 }
 
 export function SmsTerms() {

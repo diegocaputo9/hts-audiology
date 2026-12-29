@@ -21,7 +21,7 @@ export function translateText(text: string, language: Language): string {
     if (rating) result = `${translateText(rating[1], language)}: ${rating[2]} de 10`;
     else if (value) result = `${value[1]} de 10${value[2] ? `, ${translateText(value[2], language)}` : ''}`;
     else if (highest) result = `Su valoración más alta fue ${highest[1]} de 10, en ${highest[2].split(', ').map(area => translateText(area, language)).join(', ')}. Comience por compartir cómo han sido estas áreas para usted.`;
-    else if (google) result = `Ver ${google[1]} reseñas de Google, con ${google[2]} de 5, datos de ${translateText(google[3], language)} (se abre en una pestaña nueva)`;
+    else if (google) result = `Ver ${google[1]} reseñas de Google, con ${google[2]} de 5, al ${translateText(google[3], language)} (se abre en una pestaña nueva)`;
     else if (/^(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|January|February|March|April|May|June|July|August|September|October|November|December)(,| )/.test(key)) {
       const clean = key.replace(/, clinic closed$/, '').replace(/, past date$/, '');
       const date = new Date(clean);
