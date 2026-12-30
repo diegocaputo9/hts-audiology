@@ -340,6 +340,15 @@
  ],
  "team": [
   {
+   "name": "Vikki Johnston",
+   "role": "Office Manager & Patient Care Coordinator",
+   "image": "/images/team/vikki-johnston.webp",
+   "bio": [
+    "Vikki oversees daily office operations, scheduling, care coordination, and community engagement, so every visit feels welcoming and organized from the first call.",
+    "She earned her bachelor’s degree in Sociology from Auburn University."
+   ]
+  },
+  {
    "name": "Davin Montoya",
    "role": "Hearing Instrument Specialist Apprentice",
    "image": "/images/team/davin-montoya.webp",
@@ -364,15 +373,6 @@
    "bio": [
     "Rachel leads outreach and education that make hearing care more approachable and connect people with the services available to them.",
     "She earned her Bachelor of Business Administration from the University of Mississippi."
-   ]
-  },
-  {
-   "name": "Vikki Johnston",
-   "role": "Patient Care Coordinator",
-   "image": "/images/team/vikki-johnston.webp",
-   "bio": [
-    "Vikki oversees daily office operations, scheduling, care coordination, and community engagement, so every visit feels welcoming and organized from the first call.",
-    "She earned her bachelor’s degree in Sociology from Auburn University."
    ]
   },
   {
