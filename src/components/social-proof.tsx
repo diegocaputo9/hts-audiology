@@ -1,5 +1,5 @@
 import { T, LocalizedElement } from '@/components/language';
-import { Facebook, Instagram, ArrowUpRight, Star } from 'lucide-react';
+import { ArrowUpRight, BadgeCheck, Facebook, Instagram, Star } from 'lucide-react';
 import { clinic } from '@/lib/clinic';
 
 export function SocialLinks() {
@@ -9,10 +9,13 @@ export function SocialLinks() {
   </LocalizedElement>;
 }
 
-export function GoogleReviews() {
+/** `verified` marks that Google lists the clinic as a verified business (seen in its Business Profile, December 29, 2026). It does not mean Google checks each review. */
+export function GoogleReviews({ verified = false }: { verified?: boolean }) {
   const review = clinic.googleReviewSnapshot;
-  return <LocalizedElement as="a" className="google-reviews-link" href={clinic.googleBusiness} target="_blank" rel="noopener noreferrer" aria-label={`View ${review.count} Google reviews, rated ${review.rating} out of 5, as of ${review.asOf} (opens in a new tab)`}>
+  const link = <LocalizedElement as="a" className="google-reviews-link" href={clinic.googleBusiness} target="_blank" rel="noopener noreferrer" aria-label={`View ${review.count} Google reviews, rated ${review.rating} out of 5, as of ${review.asOf} (opens in a new tab)`}>
     <span className="google-review-score" aria-hidden="true"><strong><T>{review.rating}</T></strong><span className="google-review-stars">{Array.from({ length: 5 }, (_, i) => <Star key={i} size={14} fill="currentColor" strokeWidth={0} />)}</span></span>
     <span className="google-review-caption"><span><T>{review.count}</T> <T>Google reviews </T><ArrowUpRight size={13} aria-hidden="true" /></span><small><T>As of {review.asOf}</T></small></span>
   </LocalizedElement>;
+  if (!verified) return link;
+  return <div className="google-verified">{link}<LocalizedElement as="span" className="google-verified-mark" title="Verified business on Google"><BadgeCheck size={20} aria-hidden="true" /><span><T>Verified business on Google</T></span></LocalizedElement></div>;
 }

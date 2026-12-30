@@ -1146,3 +1146,15 @@ body { padding-top:calc(var(--header-space) + 1px); }
 @media (max-width:700px) { html[lang=es] .hero h1 { font-size:clamp(2rem,9.2vw,3rem); } }
 @media (prefers-reduced-transparency:reduce) { .hero-name { background:#fff; backdrop-filter:none; } .hero-call { background:#2b4047; backdrop-filter:none; } }
 @media print { .hero { color:var(--ink); background:none; } .hero-portrait { display:none; } .hero-frame { min-height:0; } }
+
+/* Verified business mark beside the Google rating on Home. */
+.google-verified { display:flex; align-items:center; flex-wrap:wrap; gap:4px 18px; }
+.google-verified-mark { display:inline-flex; align-items:center; gap:7px; color:var(--teal); font-size:14px; font-weight:550; }
+.google-verified-mark svg { flex:none; fill:var(--teal); stroke:#fff; }
+.hero .google-verified { flex-wrap:nowrap; gap:9px; margin-top:16px; }
+.hero .google-verified .google-reviews-link { width:auto; margin-top:0; }
+.hero .google-verified-mark svg { fill:#fff; stroke:#1d3a40; }
+.hero .google-verified-mark>span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media (max-width:700px) { .hero .google-verified { justify-content:center; margin-top:10px; } }
+/* The longer Spanish button fits the narrowest phones. */
+@media (max-width:374px) { .hero-actions .button { gap:10px; padding-inline:12px; font-size:15px; } .hero .google-review-stars svg { width:15px; height:15px; } .hero .google-verified { gap:7px; } }

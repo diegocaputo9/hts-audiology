@@ -30,7 +30,7 @@ export function Hero() {
           <Link href="/book/" className="button button-light"><T>Book a hearing exam</T> <ArrowUpRight size={18} aria-hidden="true" /></Link>
           <LocalizedElement as="a" href={clinic.phoneHref} className="button hero-call" aria-label={`Call ${clinic.phone}`}><Phone size={18} aria-hidden="true" />{clinic.phone}</LocalizedElement>
         </div>
-        <GoogleReviews />
+        <GoogleReviews verified />
       </div>
     </div>
   </section>;

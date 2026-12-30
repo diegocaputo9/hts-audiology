@@ -64,7 +64,7 @@ export function HearingAidHelp() {
 }
 
 export function GoogleHighlight() {
-  return <section className="google-highlight" aria-labelledby="google-highlight"><div className="container"><div className="google-highlight-intro"><h2 id="google-highlight"><T>Kind words from our neighbors.</T></h2><GoogleReviews /></div><ReviewCarousel /></div></section>;
+  return <section className="google-highlight" aria-labelledby="google-highlight"><div className="container"><div className="google-highlight-intro"><h2 id="google-highlight"><T>Kind words from our neighbors.</T></h2><GoogleReviews verified /></div><ReviewCarousel /></div></section>;
 }
 
 export function SmsTerms() {
