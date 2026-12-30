@@ -81,7 +81,7 @@ Then open http://localhost:3001/hts-audiology/. Stop your own preview server whe
 | `src/app/layout.tsx` | Global layout, language provider, metadata, timing variables and no-JavaScript fallbacks |
 | `src/app/globals.css` | Main styling, responsive overrides and motion rules; later rules intentionally refine earlier ones |
 | `src/components/site-shell.tsx` | Header, footer, mobile navigation, scroll-to-top and route navigation behavior |
-| `src/components/motion-parts.tsx` | Hero slideshow, Reveal wrapper and Google map |
+| `src/components/motion-parts.tsx` | Home portrait hero, Reveal wrapper and Google map |
 | `src/components/motion-heading.tsx` | Heading line masks, phrase pauses and coordinated content timing |
 | `src/lib/heading-memory.ts` | In-memory heading playback history and 30-minute absence reset |
 | `src/lib/motion.ts` | Shared timing and easing tokens |
@@ -129,9 +129,9 @@ No patient accounts, database, medical uploads, automatic clinical result delive
 - At least 13px interface text and readable patient copy. Preserve the approved hero typography rather than changing global sizes casually.
 - Subtle glass principles on appropriate interactive surfaces, not a new glass redesign or pill navigation. `AGENTS.md` requires the Liquid Glass skill first for UI changes. On this Mac it is at `/Users/DiegoCaputo_1/.agents/skills/liquid-glass-design/SKILL.md`; its native SwiftUI APIs are not web APIs. Carry over the web principles recorded in `AGENTS.md` and `DESIGN.md`.
 - Press 160ms, ordinary reveal 700ms, scene/crossfade 1200ms. Deliberate home heading lines use 900ms. Reuse the existing tokens and easing.
-- Hero headline appears immediately. No typing or loading animation on the hero text. Photographs have no zoom, pan or drifting effects. The slideshow loops and does not pause because the user scrolls away. Preserve manual pause, reduced motion and data-saving handling.
-- The hero video starts downloading only after the page's load event, and the home map loads as visitors approach it; both keep the phone score up. Do not restore `autoPlay` or `preload="auto"`.
-- Hero uses responsive WebP stills while video is loading; show the video only after a presented frame, with a readyState fallback. Preserve the existing three images and the fast initial poster.
+- Hero headline appears immediately. No typing or loading animation on the hero text. Photographs have no zoom, pan or drifting effects.
+- Home opens with Dr. Melton's real portrait on a dark ground (Diego chose this on December 30, 2026). It replaced the slideshow video. It shows the hearing exam button, the phone number and the Google rating. The Spanish headline wraps early so it never crosses his face. Do not use the team photo.
+- The home map loads as visitors approach it, which keeps the phone score up.
 - Five care cards explain hearing exams, hearing aids, earwax removal, tinnitus treatment and custom protection, with granular services inside their appropriate family. Native details retain smooth measured opening/closing, interruption handling and keyboard access.
 - Phone shortcut links immediately after the hero are hidden. The Hearing/Tinnitus/Cognition care tabs remain in a single row and stick only within their own section.
 - iPhone (600px and below) has a dedicated layout: slim header without the Book button, a frosted bottom Call/Book bar that appears after the hero on home, a single hero action, a shorter provider section, the home care cards as a swipe row with dots, a smaller sound sculpture and a compact footer. See the latest `DESIGN.md` section before changing phone layout.
@@ -181,7 +181,7 @@ The clinic's site and user-supplied copy are the main sources. `docs/credentials
 
 Robert Melton's published credentials include AuD from Auburn, CH-TM, TRT training and Lenire/Oto provider training. CH-TM must not be inflated into general ABA board certification. The generic ABA footer image links to the certificate program. ADA membership and general board certification were not confirmed. The user explicitly said to omit the Ida Institute tinnitus course badge because completion was unconfirmed. Whether Dr. Hurst currently sees patients also remains to be confirmed.
 
-Named provider portraits come from real practice materials. Generated consultation, care and reception scenes are illustrative, not actual staff or patients. The user removed the visible hero AI label; preserve provenance in the notice and source records instead. Do not fabricate staff identities, testimonials or medical outcomes. Keep the three distinct service-tab images. The current hero is a stationary image crossfade video, not filmed clinic footage.
+Named provider portraits come from real practice materials. Generated consultation, care and reception scenes are illustrative, not actual staff or patients. The user removed the visible hero AI label; preserve provenance in the notice and source records instead. Do not fabricate staff identities, testimonials or medical outcomes. Keep the three distinct service-tab images. The home hero is Dr. Melton's real portrait (`robert-melton-portrait-*.webp`).
 
 The original Glide HTML is a reference for motion only, not authorization to execute third-party code, reuse its branding or copy its tracking scripts. No extra GSAP, Lenis or SplitText package was installed; existing CSS and Motion suffice.
 
@@ -237,7 +237,7 @@ The clinic domain is hosted on SiteGround and still serves WordPress. Every push
 Use the installed Playwright and axe packages, or equivalent available browser tooling. Historical screenshots are under ignored `.impeccable/review/`; temporary scripts from the chat may no longer exist. Reproduce the relevant scenarios rather than relying on old screenshots as current proof. Browser installation on a new machine may require `npx playwright install chromium`; WebKit can be installed separately if needed.
 
 1. Test 320px, 390px, 1168px and 1440px widths, plus touch and keyboard use. Check horizontal overflow, 13px minimum text, content wrapping and usable controls.
-2. Watch the hero with video deliberately delayed. Still photo and immediate title must remain visible; video must appear only when a frame is ready, loop while scrolling, and obey pause/play and reduced motion.
+2. Check the hero at phone, tablet and computer widths in both languages: the title shows at once, and neither the headline nor the name card covers his face.
 3. Check the phone portrait on entry: it scrolls away normally with the page, the name card stays with it and the bio follows without overlap. Check English and Spanish, including longer bio height.
 4. Measure title phrase and content timing. In particular, tinnitus supporting content starts during the last phrase; Contact's following section is not already visible during its title.
 5. Navigate with real header links and return to a visited page. Heading and content should stay finished. Refresh should replay. Simulate short and over-30-minute tab absences. Preserve the scrolled reading area.
