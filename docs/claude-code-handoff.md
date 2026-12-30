@@ -117,7 +117,7 @@ No patient accounts, database, medical uploads, automatic clinical result delive
 
 - Longer content (tinnitus guide, hearing aids, service directory, team, insurance, SMS terms) lives in `src/lib/care-content.json` and renders from `src/components/care-content.tsx`. Every English string needs an entry in `es.json`.
 - New pages: `/services/` and `/terms-and-conditions/`. The SMS terms and the "do not share" sentence in the privacy policy are the clinic's own wording for its texting carrier. Do not reword them. The quoted carrier replies stay in English.
-- Texting is not active yet. The site says call or email, not text, until the clinic confirms texting is on.
+- Texting was not active on December 30, 2026, but Diego asked for the "call or text" wording and `sms:` links now. Ask him whether texting works before any launch. Do not use the team photo on the site.
 - The TFI is copyrighted by Oregon Health & Science University. Dr. Melton has asked for permission. Keep the original reflection until written permission arrives.
 - Clinic email shown on the site is `vikkij@htsaudiology.com` (Diego, December 29, 2026). Do not bring back the former general address. Portrait names were confirmed by Diego. Brandye Kiker shows initials until a photo arrives. Jack, the clinic dog, uses the title and wording from the clinic's own flyer; do not call him a certified therapy dog unless the clinic confirms it.
 - Home visits are limited to the 81147 area as needed. Coverage: Medicare, Medicaid, VA Community Care Network; most commercial plans are out of network.

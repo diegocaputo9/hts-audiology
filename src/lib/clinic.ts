@@ -4,6 +4,8 @@ export const clinic = {
   name: 'Hearing & Tinnitus Solutions',
   phone: '(970) 444 2314',
   phoneHref: 'tel:+19704442314',
+  // Diego asked for the texting wording before the line was switched on. Ask him if texting works before launch.
+  smsHref: 'sms:+19704442314',
   email: 'vikkij@htsaudiology.com',
   address: '2343A Eagle Drive',
   city: 'Pagosa Springs, CO 81147',
@@ -18,12 +20,17 @@ export const clinic = {
   googleReviewSnapshot: { rating: '5.0', count: 250, asOf: 'Dec 29, 2026' },
 };
 
+export const nearbyTowns = ['Bayfield', 'South Fork', 'Del Norte', 'Creede', 'Monte Vista', 'Alamosa', 'Dulce', 'Chama'];
+
+/** The first button on each care page, from the clinic's review list of December 29, 2026. */
+export const careButton = { hearing: 'Book a hearing exam', tinnitus: 'Book a tinnitus evaluation', cognition: 'Book a hearing exam' } as const;
+
 /** Approved word for word by Dr. Melton, December 29, 2026. */
 export const suddenLossWarning = 'If your hearing dropped suddenly, over hours or a few days, don’t wait for an appointment and don’t assume it’s wax. Get medical care the same day.';
 
 // Prices match the clinic's CounselEAR page. Coverage wording is from Dr. Melton's answers, December 29, 2026.
 export const visitTypes = [
-  { title: 'Hearing evaluation', price: '$160', summary: 'A comprehensive hearing evaluation.', details: [
+  { title: 'Hearing evaluation', price: '$160', summary: 'Let’s find out what you’re hearing, what you’re missing, and what will help. You’ll leave with clear answers and a plan. Bring someone you love to talk with.', details: [
     'We are a Medicare and Medicaid provider and part of the VA Community Care Network.',
     'Most commercial plans are out of network. We give you an itemized statement to submit for possible reimbursement.',
     'If more testing is needed, we discuss any added cost with you first.',

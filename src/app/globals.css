@@ -1103,3 +1103,54 @@ body { padding-top:calc(var(--header-space) + 1px); }
 .sudden-loss-note,.service-disclosure-content .sudden-loss-note { display:flex; align-items:flex-start; gap:12px; max-width:760px; margin:18px 0; padding:16px 18px; border-left:3px solid #a8562a; border-radius:3px; background:#fbf4ef; color:var(--ink); font-size:15px; line-height:1.65; }
 .sudden-loss-note svg { flex:none; margin-top:2px; color:#a8562a; }
 .sudden-loss-note:has(+.booking-grid) { margin:0 0 40px; }
+
+/* Booking list from the clinic's review, December 30, 2026 */
+.call-or-text { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:18px 40px; margin-bottom:32px; padding:24px 28px; border:1px solid var(--line); border-radius:6px; background:linear-gradient(120deg,var(--mist),#fff); box-shadow:inset 0 1px 0 #fff; }
+.call-or-text p { display:grid; gap:2px; font-size:16px; color:var(--muted); }
+.call-or-text p a { font-size:clamp(32px,4vw,46px); font-weight:600; line-height:1.15; letter-spacing:-.03em; color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.call-or-text>div { display:flex; gap:10px; }
+.call-or-text .button { justify-content:center; gap:12px; min-width:140px; min-height:52px; font-size:15px; }
+.scheduler-reviews { margin-bottom:18px; padding-bottom:16px; border-bottom:1px solid var(--line); }
+.scheduler-reviews .google-review-score strong { font-size:26px; }
+.scheduler-reviews .google-review-stars svg { width:18px; height:18px; }
+.scheduler-reviews .google-review-caption { font-size:15px; }
+.scheduler { container-type:inline-size; }
+.scheduler-window { transition:height var(--reveal-duration) var(--ease); }
+.scheduler-window iframe { height:calc(100% + 35px); }
+.scheduler-window[data-open=false] { height:500px; }
+@container (max-width:640px) { .scheduler-window[data-open=false] { height:575px; } }
+@container (max-width:480px) { .scheduler-window[data-open=false] { height:760px; } }
+@container (max-width:335px) { .scheduler-window[data-open=false] { height:890px; } }
+@media (prefers-reduced-motion:reduce) { .scheduler-window { transition:none; } }
+.scheduler-next { padding:20px 28px 0; }
+.scheduler-next h3,.not-ready h3 { font-size:18px; font-weight:600; letter-spacing:-.02em; }
+.scheduler-next p { margin-top:4px; font-size:16px; line-height:1.7; color:var(--muted); }
+.not-ready { margin-top:30px; padding:22px 24px; border-radius:6px; background:var(--mist); }
+.not-ready p { margin-top:4px; }
+.care-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px 26px; }
+.service-page-grid .care-actions .text-link { margin-top:28px; }
+.cost-note { max-width:620px; margin-top:30px; padding-top:26px; border-top:1px solid var(--line); }
+.cost-note h3 { font-size:22px; font-weight:500; letter-spacing:-.025em; }
+.cost-note p { margin-top:8px; font-size:16px; line-height:1.8; color:var(--muted); }
+.cost-note .text-link { margin-top:10px; }
+.directory-prices { margin-left:26px; }
+.nearby-towns { max-width:760px; margin:-18px 0 44px; font-size:16px; line-height:1.8; color:var(--muted); }
+.credential-badge-aba span { max-width:150px; line-height:1.4; }
+@media (max-width:600px) {
+  .call-or-text { padding:20px; margin-inline:-4px; }
+  .call-or-text>div { width:100%; }
+  .call-or-text .button { flex:1; min-width:0; }
+  .scheduler-next { padding-inline:20px; }
+  .care-actions { gap:0 24px; }
+  .service-page-grid .care-actions .button { margin-bottom:0; }
+  .service-page-grid .care-actions { margin-bottom:28px; }
+  .service-page-grid .care-actions .text-link { margin-top:14px; }
+  .nearby-towns { margin:-8px 0 32px; }
+}
+@media print { .call-or-text>div,.not-ready { display:none; } }
+@media (max-width:600px) {
+  .contact-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .contact-actions .button { width:100%; justify-content:center; gap:10px; padding-inline:12px; }
+  .contact-actions>.button:first-child { grid-column:1 / -1; }
+  .contact-actions>.button:not(:first-child) svg:last-child:not(:first-child) { display:none; }
+}

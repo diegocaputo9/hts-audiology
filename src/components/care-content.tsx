@@ -35,13 +35,14 @@ export function HearingTechnology() {
     <div className="featured-aids">{featured.map(aid => <article key={aid.name}><LocalizedElement as="img" src={publicAsset(aid.image)} alt={aid.alt} width="880" height="880" loading="lazy" /><div><p className="featured-style"><T>{aid.style}</T></p><h3>{aid.name}</h3><p><T>{aid.text}</T></p><a className="text-link" href={aid.href} target="_blank" rel="noopener noreferrer"><T>Product details from Oticon</T> <ArrowUpRight size={16} /></a></div></article>)}</div>
     <div className="aid-details"><div><h3><T>Brands we work with</T></h3><ul className="plain-list">{brands.map(brand => <li key={brand}>{brand}</li>)}</ul></div><div><h3><T>Styles</T></h3><ul className="plain-list">{styles.map(item => <li key={item}><T>{item}</T></li>)}</ul></div><div><h3><T>Features to consider</T></h3><ul className="plain-list">{options.map(item => <li key={item}><T>{item}</T></li>)}</ul></div></div>
     <p className="guide-note"><T>The right choice depends on your hearing loss, ear anatomy, and needs. We also service hearing aids purchased elsewhere.</T></p>
+    <div className="cost-note"><h3><T>Wondering about cost?</T></h3><p><T>We’ll go over your options and prices together before you decide.</T></p><Link className="text-link" href="/book/"><T>See visit prices</T> <ArrowUpRight size={16} /></Link></div>
     <Link className="button" href="/book/"><T>Schedule a consultation</T><ArrowUpRight size={17} /></Link>
   </div></section>;
 }
 
 export function ServiceDirectory() {
   return <div className="container service-directory"><p className="guide-lead"><T>We care for children, teens, adults, older adults, and Veterans, including patients with special communication or accessibility needs.</T></p>
-    <div className="directory-grid">{content.directory.map(item => <section key={item.id} id={item.id}><h2><T>{item.title}</T></h2><p><T>{item.text}</T></p>{item.list.length > 0 && <ul className="plain-list">{item.list.map(entry => <li key={entry}><T>{entry}</T></li>)}</ul>}{item.href ? <Link className="text-link" href={item.href}><T>{item.label}</T> <ArrowUpRight size={16} /></Link> : <a className="text-link" href={clinic.phoneHref}><Phone size={15} aria-hidden="true" /><T>Call to ask about this</T></a>}</section>)}</div></div>;
+    <div className="directory-grid">{content.directory.map(item => <section key={item.id} id={item.id}><h2><T>{item.title}</T></h2><p><T>{item.text}</T></p>{item.list.length > 0 && <ul className="plain-list">{item.list.map(entry => <li key={entry}><T>{entry}</T></li>)}</ul>}{item.href ? <Link className="text-link" href={item.href}><T>{item.label}</T> <ArrowUpRight size={16} /></Link> : <a className="text-link" href={clinic.phoneHref}><Phone size={15} aria-hidden="true" /><T>Call to ask about this</T></a>}{(item.id === 'evaluations' || item.id === 'tinnitus') && <Link className="text-link directory-prices" href="/book/"><T>See visit prices</T> <ArrowUpRight size={16} /></Link>}</section>)}</div></div>;
 }
 
 export function TeamSection() {

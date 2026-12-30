@@ -22,6 +22,8 @@ The test address is password protected through Protected URLs. SiteGround keeps 
 
 ## Launch day
 
+**Ask Diego first: is texting working on the clinic's number?** The site says "call or text" and has tap to text links (`clinic.smsHref`). If the line cannot receive texts yet, remove them before going live.
+
 1. Confirm written approval and the open items below.
 2. SiteGround keeps automatic daily backups but shows no manual slots. Confirm a same day backup exists and also download the WordPress files and database.
 3. Move, do not delete, the WordPress files out of `public_html`. Leave DNS alone: clinic email runs through Google.

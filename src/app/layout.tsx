@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
 import { motionTiming } from '@/lib/motion';
 import { allowIndexing, pageUrl, shareCard } from '@/lib/site';
-import { clinic } from '@/lib/clinic';
+import { clinic, nearbyTowns } from '@/lib/clinic';
 import '@fontsource-variable/manrope';
 import './globals.css';
 import { LanguageProvider, T } from '@/components/language';
@@ -30,6 +30,7 @@ const clinicData = {
     { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '13:00', closes: '16:30' },
     { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Friday', opens: '08:00', closes: '12:00' },
   ],
+  areaServed: ['Pagosa Springs', ...nearbyTowns],
   sameAs: [clinic.socials.facebook, clinic.socials.instagram, clinic.googleBusiness],
 };
 
