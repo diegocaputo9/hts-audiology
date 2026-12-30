@@ -343,6 +343,7 @@
    "name": "Vikki Johnston",
    "role": "Office Manager & Patient Care Coordinator",
    "image": "/images/team/vikki-johnston.webp",
+   "largeWidth": 1052,
    "bio": [
     "Vikki oversees daily office operations, scheduling, care coordination, and community engagement, so every visit feels welcoming and organized from the first call.",
     "She earned her bachelor’s degree in Sociology from Auburn University."
@@ -352,6 +353,7 @@
    "name": "Davin Montoya",
    "role": "Hearing Instrument Specialist Apprentice",
    "image": "/images/team/davin-montoya.webp",
+   "largeWidth": 1400,
    "bio": [
     "A Pagosa Springs native, Davin brings strong local ties and a background in healthcare, including experience as a registered pharmacy technician.",
     "Davin helps with hearing aid technology, maintenance, and troubleshooting, and is dedicated to helping patients feel comfortable and confident with their devices."
@@ -361,6 +363,7 @@
    "name": "Rebekah Walker",
    "role": "Executive Assistant & Veterans Care Coordinator",
    "image": "/images/team/rebekah-walker.webp",
+   "largeWidth": 1400,
    "bio": [
     "Rebekah helps Veterans navigate the VA Community Care program, coordinates referrals, and keeps patients, providers, and administrative teams connected.",
     "She holds degrees from the University of Mississippi, Belhaven University, and Southern New Hampshire University."
@@ -370,6 +373,7 @@
    "name": "Rachel Broom",
    "role": "Marketing & Community Outreach Coordinator",
    "image": "/images/team/rachel-broom.webp",
+   "largeWidth": 1400,
    "bio": [
     "Rachel leads outreach and education that make hearing care more approachable and connect people with the services available to them.",
     "She earned her Bachelor of Business Administration from the University of Mississippi."

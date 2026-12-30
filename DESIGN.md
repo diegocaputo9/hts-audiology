@@ -302,7 +302,9 @@ Validation passed at 320, 390, 1168 and 1440px: overlapping final-line/body timi
 
 ## Large screens and asset weight, December 2026
 
-Laptops below 1800px keep the approved scale. From 1800px the shared page width becomes 1440px and type, image heights and spacing step up by 1.1; from 2300px the width is 1600px and the step is 1.22 (`--page-max`, `--xl`). Header, hero copy, hero bottom bar and every `.container` share one left edge at every desktop width. Tailwind's own `.container` cap is overridden. Four service families form a two by two grid, and the iPhone hero location keeps one line when the slideshow control leaves room.
+Laptops below 1800px keep the approved scale. From 1800px the page takes 84% of the screen, up to 2400px (`--page-max`), and type, image heights, spacing, small labels, reading widths and the header step up with it (`--xl`: 1.14, then 1.24 from 2100px, 1.36 from 2400px and 1.5 from 2900px). Diego asked for this on his 27 inch 2560 by 1440 screen on December 30, 2026. Header, hero copy, hero bottom bar and every `.container` share one left edge at every desktop width. Tailwind's own `.container` cap is overridden. Four service families form a two by two grid, and the iPhone hero location keeps one line when the slideshow control leaves room.
+
+Pictures: every photo comes from its largest original and `sizes` must match the real size on screen, or the browser picks a small file and it looks blurry. On phones the hints stay small on purpose. Team photos have a `-large` file and `largeWidth` in `care-content.json`.
 
 The header logo, credential badge and care page photographs are WebP (317KB, 197KB and about 1MB of JPEG removed). The 2MB hero video is still shared with phones; a portrait phone encode is pending because no H.264 encoder is installed on this Mac.
 
@@ -371,6 +373,7 @@ Diego reviewed pictures of both pages and asked to publish them. The home closin
 ### Mural art on the remaining pages, December 30, 2026
 
 - Hearing care: `MuralHeroEdge` paints the curved edge under the top photo. On Hearing care and Hearing and cognition, `MuralPatch` holds a line symbol beside each topic. Symbols are listed in `careIcons`, in the order of `service.items`.
+- Contact: Diego asked for a slightly smaller mountain drawing on December 30, 2026 (`.mural-landscape`, about 15% down). Phones keep the full width drawing.
 - Hearing and cognition: only `CornerLeaves`, two small leaves on a corner of the photo and of the closing box. Diego found the mirrored curve too close to Hearing care, rejected wide crossing ripples, passed on bolder ideas and asked for something more subtle. Keep it this quiet.
 - Book: `MuralHeading art="peaks"` is a round mountain window. It carries `heading-follow`, so it appears with the content after the title finishes. Phones leave it out so prices and booking come first.
 - Tinnitus check in: `QuietBackdrop` runs behind the white card, tangled on the left and calm on the right. It is hidden at 900px and below and in print. Keep the card opaque.

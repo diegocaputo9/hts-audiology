@@ -725,8 +725,11 @@ html[lang=es] .desktop-nav { gap:12px; }
 /* Large displays: one shared content edge, then a proportional step up for 20 to 32 inch screens.
    Laptops below 1800px keep the approved scale. */
 :root { --page-max:1280px; --xl:1; }
-@media (min-width:1800px) { :root { --page-max:1440px; --xl:1.1; } }
-@media (min-width:2300px) { :root { --page-max:1600px; --xl:1.22; } }
+/* Big screens: the page takes 84% of the width, and type, photos and spacing step up with it. */
+@media (min-width:1800px) { :root { --page-max:min(84vw,2400px); --xl:1.14; } }
+@media (min-width:2100px) { :root { --xl:1.24; } }
+@media (min-width:2400px) { :root { --xl:1.36; } }
+@media (min-width:2900px) { :root { --xl:1.5; } }
 @media (min-width:1201px) {
   /* Tailwind's own .container caps at 1536px; the shared page width governs instead. */
   .container { width:min(var(--page-max),calc(100% - 128px)); max-width:none; }
@@ -739,7 +742,7 @@ html[lang=es] .desktop-nav { gap:12px; }
   .desktop-nav { font-size:calc(14px * var(--xl)); }
   .button,.text-link { font-size:calc(13px * var(--xl)); }
   .button { min-height:calc(52px * var(--xl)); }
-  .header-cta { min-height:45px; }
+  .header-cta { min-height:calc(45px * var(--xl)); }
   .section-space { padding-block:calc(116px * var(--xl)); }
   .services-section,.service-details-section,.visit-section { padding-top:calc(84px * var(--xl)); }
   .section-intro h2,.home-faq h3 { font-size:calc(3.75rem * var(--xl)); }
@@ -1009,6 +1012,7 @@ html[lang=es] .desktop-nav { gap:12px; }
 /* The header floats over space reserved for its full size. Shrinking it never moves the page, so it
    cannot undo the scroll that triggered it and flip back and forth. */
 :root { --header-space:104px; }
+@media (min-width:1800px) { :root { --header-space:calc(97px * var(--xl)); } .header-inner { min-height:var(--header-space); } .is-compact .header-inner { min-height:calc(76px * var(--xl)); } }
 @media (max-width:1000px) { :root { --header-space:90px; } }
 @media (max-width:800px) { :root { --header-space:86px; } }
 @media (max-width:600px) { :root { --header-space:64px; } .is-compact .header-inner { min-height:64px; } }
@@ -1255,7 +1259,7 @@ body { padding-top:calc(var(--header-space) + 1px); }
 .mural-home .section-intro p { margin-top:20px; }
 .mural-home .section-intro p,.mural-home .nearby-towns { max-width:min(36vw,calc(470px * var(--xl))); color:#3f545e; }
 .mural-home .nearby-towns { margin-top:16px; }
-.mural-landscape { position:absolute; z-index:1; right:0; bottom:calc(var(--edge) * .11); width:min(66vw,calc(1060px * var(--xl))); max-width:none; height:auto; pointer-events:none; }
+.mural-landscape { position:absolute; z-index:1; right:0; bottom:calc(var(--edge) * .11); width:min(56vw,calc(890px * var(--xl))); max-width:none; height:auto; pointer-events:none; }
 .mural-home+.container { padding-top:34px; }
 @media (max-width:800px) {
   .mural-home { margin-top:20px; padding:calc(var(--edge) * 1.12) 0 62vw; }
@@ -1317,6 +1321,26 @@ body { padding-top:calc(var(--header-space) + 1px); }
 .closing-art>.container { position:relative; z-index:2; }
 .closing-art .mural-corner { top:calc(var(--edge) * .14); width:calc(var(--edge) * .9); }
 @media (max-width:600px) { .closing-art { --edge:100px; padding-top:calc(var(--edge) * 1.28); } }
+/* Big screens: small labels, notes and reading widths grow with everything else */
+@media (min-width:1800px) {
+  :root :is(.header-language-toggle,.portrait-caption span,.language-switcher,.provider-credentials,.provider-credentials strong,.service-image span,.tinnitus-copy small,.sound-control,.google-review-caption,.google-review-caption small,.review-track footer small,.hours,.hours small,.footer-top .footer-brand span,.footer-top .footer-spanish,.credential-badge,.footer-bottom,.breadcrumb,.research-note,.visit-type-length,.scheduler-note) { font-size:calc(13px * var(--xl)); }
+  :root :is(.hero-name span,.google-verified-mark,.provider-language-note,.contact-language-note,.service-disclosure-content .text-link,.map-directions,.guide-note,.featured-style,.page-cta p) { font-size:calc(14px * var(--xl)); }
+  :root :is(.service-list-heading,.service-options,.sudden-loss-note,.review-track footer a,.team-role,.resource-links span,.call-or-text .button,.hero .google-review-caption,.scheduler-reviews .google-review-caption) { font-size:calc(15px * var(--xl)); }
+  :root :is(.portrait-caption strong,.hero-name strong,.review-track header strong,.review-track blockquote,.resource-links strong,.cost-note p,.nearby-towns,.call-or-text p,.scheduler-next p,.hero .google-review-score strong,.legal-content blockquote) { font-size:calc(16.5px * var(--xl)); }
+  :root .google-highlight .google-review-score strong { font-size:calc(44px * var(--xl)); }
+  .service-panel-copy>p { max-width:calc(410px * var(--xl)); }
+  .tinnitus-feature p { max-width:calc(400px * var(--xl)); }
+  .page-heading p { max-width:calc(660px * var(--xl)); }
+  .research-note,.history,.legal-content { max-width:calc(780px * var(--xl)); }
+  .guide-lead { max-width:calc(680px * var(--xl)); }
+  .cost-note { max-width:calc(620px * var(--xl)); }
+  .nearby-towns,.sudden-loss-note,.service-disclosure-content .sudden-loss-note { max-width:calc(760px * var(--xl)); }
+  .credential-badge-aba img { width:calc(128px * var(--xl)); }
+  .credential-badge-aba span { max-width:calc(150px * var(--xl)); }
+  .featured-aids img { height:calc(340px * var(--xl)); }
+  .provider-grid { grid-template-columns:minmax(0,calc(620px * var(--xl))) minmax(0,1fr); }
+  .assessment { zoom:var(--xl); }
+}
 @media print {
   .mural-edge,.mural-corner,.mural-shape,.mural-leaves,.mural-hill,.mural-heading-art,.mural-patch,.mural-landscape,.quiet-lines,.quiet-backdrop,.corner-leaves { display:none; }
   .directory-grid section { display:block; }

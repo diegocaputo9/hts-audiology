@@ -55,7 +55,7 @@ export function Header() {
     <div id="header-sentinel" aria-hidden="true" />
     <header ref={headerRef} className={`site-header ${scrolled ? 'is-compact' : ''}`}>
       <div className="header-inner">
-        <Link href="/" className="brand" aria-label="Hearing and Tinnitus Solutions home"><LocalizedElement as="img" src={publicAsset("/images/logo.webp")} srcSet={`${publicAsset("/images/logo-480.webp")} 480w, ${publicAsset("/images/logo.webp")} 960w`} sizes="(max-width:600px) 146px, 230px" width="960" height="308" alt="Hearing & Tinnitus Solutions" /></Link>
+        <Link href="/" className="brand" aria-label="Hearing and Tinnitus Solutions home"><LocalizedElement as="img" src={publicAsset("/images/logo.webp")} srcSet={`${publicAsset("/images/logo-480.webp")} 480w, ${publicAsset("/images/logo.webp")} 960w`} sizes="(max-width:600px) 146px, (min-width:1800px) 345px, 230px" width="960" height="308" alt="Hearing & Tinnitus Solutions" /></Link>
         <LocalizedElement as="nav" className="desktop-nav" aria-label="Main navigation">
           <Link className={`nav-link ${path === '/' ? 'active' : ''}`} href="/" aria-current={path === '/' ? 'page' : undefined}><T>Home</T></Link>
           <Link className={`nav-link ${path === '/about/' ? 'active' : ''}`} href="/about/" aria-current={path === '/about/' ? 'page' : undefined}><T>Our people</T></Link>

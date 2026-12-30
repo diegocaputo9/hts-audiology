@@ -20,7 +20,7 @@ export function Hero() {
   return <section className="hero" aria-labelledby="hero-heading">
     <div className="hero-frame">
       <figure className="hero-portrait">
-        <LocalizedElement as="img" src={portrait(1000)} srcSet={[480, 800, 1000, 1400].map(width => `${portrait(width)} ${width}w`).join(', ')} sizes="(max-width:700px) 80vw, 660px" width="1680" height="2010" fetchPriority="high" alt="Dr. Robert Melton, Doctor of Audiology" />
+        <LocalizedElement as="img" src={portrait(1000)} srcSet={[480, 800, 1000, 1400, 1680].map(width => `${portrait(width)} ${width}w`).join(', ')} sizes="(max-width:700px) 80vw, (min-width:1800px) 44vw, 660px" width="1680" height="2010" fetchPriority="high" alt="Dr. Robert Melton, Doctor of Audiology" />
         <figcaption className="hero-name"><strong><T>Dr. Robert Melton</T></strong><span><Say en="Doctor of Audiology" es="Doctor en Audiología" /></span></figcaption>
       </figure>
       <div className="hero-content">
