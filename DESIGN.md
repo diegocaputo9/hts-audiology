@@ -370,7 +370,8 @@ Diego reviewed pictures of both pages and asked to publish them. The home closin
 
 ### Mural art on the remaining pages, December 30, 2026
 
-- Hearing care and Hearing and cognition: `MuralHeroEdge` paints the curved edge under the top photo (`edge-hero-flip` mirrors it on Cognition) and `MuralPatch` holds a line symbol beside each topic. Symbols are listed in `careIcons`, in the order of `service.items`.
+- Hearing care: `MuralHeroEdge` paints the curved edge under the top photo. On Hearing care and Hearing and cognition, `MuralPatch` holds a line symbol beside each topic. Symbols are listed in `careIcons`, in the order of `service.items`.
+- Hearing and cognition: only `CornerLeaves`, two small leaves on a corner of the photo and of the closing box. Diego found the mirrored curve too close to Hearing care, rejected wide crossing ripples, passed on bolder ideas and asked for something more subtle. Keep it this quiet.
 - Book: `MuralHeading art="peaks"` is a round mountain window. It carries `heading-follow`, so it appears with the content after the title finishes. Phones leave it out so prices and booking come first.
 - Tinnitus check in: `QuietBackdrop` runs behind the white card, tangled on the left and calm on the right. It is hidden at 900px and below and in print. Keep the card opaque.
 - Privacy, Terms and Accessibility: `MuralHeading art="leaf"`, a small corner only. Do not add more art to legal pages.

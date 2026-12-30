@@ -61,9 +61,14 @@ export function QuietLines({ name }: { name: 'waves' | 'lines' }) {
   </picture>;
 }
 
-/** Painted curved edge under the top photo of a care page. The class `edge-hero-flip` mirrors it. */
+/** Painted curved edge under the top photo of a care page. */
 export function MuralHeroEdge() {
   return <><Brush side="bottom" name="lines-bottom" layer="back" /><Paper side="bottom" /><Brush side="bottom" name="edge-bottom" layer="front" /></>;
+}
+
+/** Two small painted leaves for one corner of a photo or box. The parent needs `position:relative`. */
+export function CornerLeaves() {
+  return <img className="corner-leaves" src={publicAsset('/images/mural/leaves-small.webp')} alt="" width="330" height="363" />;
 }
 
 /** Quiet lines behind the check in card, tangled on its left and calm on its right. Hidden on phones. */

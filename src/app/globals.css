@@ -1278,13 +1278,25 @@ body { padding-top:calc(var(--header-space) + 1px); }
   .quiet-cta { --quiet:80px; padding:calc(var(--quiet) * 1.4) 0 48px; }
   .tinnitus-guide:has(+.quiet-cta) { padding-bottom:36px; }
 }
-/* Hearing care and Hearing and cognition: painted edge under the photo, symbols beside the topics */
+/* Hearing care: painted edge under the photo. Hearing care and Cognition: symbols beside the topics */
 .edge-hero { --edge:calc(170px * var(--xl)); position:relative; isolation:isolate; overflow-x:clip; padding-bottom:calc(var(--edge) * .7); }
 .edge-hero .container { position:relative; z-index:3; }
-.edge-hero-flip .mural-edge { transform:scaleX(-1); }
 .edge-hero~.service-rows { padding-top:24px; }
 .edge-hero~.service-rows .service-row:first-child { border-top:0; }
 .service-row-title { display:grid; grid-template-columns:60px minmax(0,1fr); gap:0 22px; align-items:center; align-self:start; }
+/* Hearing and cognition: two small leaves on a corner of the photo and of the closing box, nothing else */
+.service-page-frame { position:relative; }
+.service-page-frame .service-page-photo { display:block; }
+.leaf-hero { padding-bottom:calc(64px * var(--xl)); }
+.corner-leaves { position:absolute; left:calc(-30px * var(--xl)); bottom:calc(-22px * var(--xl)); width:calc(124px * var(--xl)); max-width:none; height:auto; pointer-events:none; }
+.page-cta { position:relative; }
+.page-cta .corner-leaves { inset:calc(-20px * var(--xl)) calc(-16px * var(--xl)) auto auto; width:calc(64px * var(--xl)); rotate:180deg; }
+@media (max-width:1000px) { .service-page-frame .corner-leaves { left:-22px; width:96px; } }
+@media (max-width:600px) {
+  .leaf-hero { padding-bottom:40px; }
+  .service-page-frame .corner-leaves { left:-10px; bottom:-14px; width:77px; }
+  .page-cta .corner-leaves { inset:-16px -8px auto auto; width:56px; }
+}
 /* Book: mountains beside the title. Phones stay plain so prices and booking come first. */
 .mural-art-peaks { width:clamp(260px,42vw,calc(700px * var(--xl))); }
 .mural-art-leaf { width:clamp(260px,38vw,calc(620px * var(--xl))); }
@@ -1306,7 +1318,7 @@ body { padding-top:calc(var(--header-space) + 1px); }
 .closing-art .mural-corner { top:calc(var(--edge) * .14); width:calc(var(--edge) * .9); }
 @media (max-width:600px) { .closing-art { --edge:100px; padding-top:calc(var(--edge) * 1.28); } }
 @media print {
-  .mural-edge,.mural-corner,.mural-shape,.mural-leaves,.mural-hill,.mural-heading-art,.mural-patch,.mural-landscape,.quiet-lines,.quiet-backdrop { display:none; }
+  .mural-edge,.mural-corner,.mural-shape,.mural-leaves,.mural-hill,.mural-heading-art,.mural-patch,.mural-landscape,.quiet-lines,.quiet-backdrop,.corner-leaves { display:none; }
   .directory-grid section { display:block; }
   .mural-band { margin-top:0; padding:24px 0; background:none; }
 }
