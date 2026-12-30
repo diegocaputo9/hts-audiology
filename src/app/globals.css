@@ -1208,7 +1208,7 @@ body { padding-top:calc(var(--header-space) + 1px); }
 .visit-steps p { margin-top:18px; font-size:calc(16px * var(--xl)); line-height:1.75; color:#3f545e; }
 .visit-steps .text-link { margin-top:18px; }
 .resource-more { padding-top:34px; }
-.resource-grid .resource-item h2 { font-size:calc(21px * var(--xl)); margin-bottom:15px; }
+.resource-item h2,.resource-grid .resource-item h2 { font-size:calc(21px * var(--xl)); margin-bottom:15px; }
 .resource-grid .resource-item h2.resource-heading { display:flex; }
 .resource-more>.resource-item,.resource-more>div>.resource-item:first-child { border-top:0; }
 /* Closing invitation with a curved top */
