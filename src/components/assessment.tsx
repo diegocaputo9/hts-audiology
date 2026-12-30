@@ -1,4 +1,5 @@
 'use client';
+import { QuietBackdrop } from './mural';
 import { T, EmergencyText, LocalizedElement } from '@/components/language';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ArrowRight, ArrowUpRight, LockKeyhole, Printer, ChevronDown } from 'lucide-react';
@@ -35,7 +36,7 @@ export function Assessment() {
   const completed = answers.filter(value => value !== null).length;
   const chooseRating = (value: number) => setAnswers(current => current[step] === value ? current : current.map((answer, index) => index === step ? value : answer));
   const reset = () => { setAnswers(Array(5).fill(null)); setStep(-1); };
-  return <div className="assessment-wrap"><LocalizedElement as="section" className="assessment" aria-label="Private tinnitus check in">
+  return <div className="assessment-wrap"><QuietBackdrop /><LocalizedElement as="section" className="assessment" aria-label="Private tinnitus check in">
     {step === -1 ? <><h1 ref={heading} tabIndex={-1}><T>A moment for</T><br /><T>how you’re feeling.</T></h1><p><T>Tinnitus is personal. These five questions help you reflect on the past week and prepare for a conversation with your audiologist.</T></p><div className="notice"><T>This is an original wellness check in, not the validated Tinnitus Functional Index (TFI) or a diagnosis. Your reflection score describes only the answers you give here.</T></div><p><T>About 2 minutes. No name, email, or signup.</T></p><button className="button" onClick={() => setStep(0)}><T>Begin your check in </T><ArrowRight size={17} /></button><p className="check-in-support"><EmergencyText>{support}</EmergencyText></p></> : step < 5 ? <>
       <div className="assessment-progress-label"><span><T>Tinnitus check in</T></span><span><T>Question {step + 1}</T> <T>of 5</T></span></div><LocalizedElement as="progress" aria-label="Questions answered" max={5} value={completed} />
       <fieldset key={step}><legend ref={legend} id="question-title" tabIndex={-1}><T>{question.title}</T></legend><p id="question-hint" className="question-hint"><T>{question.hint}</T></p><div className="mobile-rating" data-answered={selected !== null}>

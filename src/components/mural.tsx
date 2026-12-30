@@ -38,8 +38,8 @@ export function MuralEdges() {
 }
 
 /** Painted corner beside a page title. It starts under the header and runs off the right side. */
-export function MuralHeading({ art, children }: { art: 'clarity' | 'sound'; children: ReactNode }) {
-  return <div className="mural-heading"><img className={`mural-heading-art mural-art-${art}`} src={publicAsset(`/images/mural/header-${art}.webp`)} srcSet={`${publicAsset(`/images/mural/header-${art}-small.webp`)} 640w, ${publicAsset(`/images/mural/header-${art}.webp`)} 1520w`} sizes="(max-width:600px) 52vw, 45vw" alt="" width="1520" height="860" />{children}</div>;
+export function MuralHeading({ art, className = '', children }: { art: 'clarity' | 'sound' | 'peaks' | 'leaf'; className?: string; children: ReactNode }) {
+  return <div className="mural-heading"><img className={`mural-heading-art mural-art-${art} ${className}`} src={publicAsset(`/images/mural/header-${art}.webp`)} srcSet={`${publicAsset(`/images/mural/header-${art}-small.webp`)} 640w, ${publicAsset(`/images/mural/header-${art}.webp`)} 1520w`} sizes="(max-width:600px) 52vw, 45vw" alt="" width="1520" height="860" loading={art === 'peaks' ? 'lazy' : undefined} />{children}</div>;
 }
 
 /** Curved section with a painted mountain view. The hills rest on the bottom curve. */
@@ -58,6 +58,19 @@ export function QuietLines({ name }: { name: 'waves' | 'lines' }) {
   return <picture>
     <source media="(max-width: 600px)" srcSet={publicAsset(`/images/mural/quiet-${name}-phone.webp`)} />
     <img className={`quiet-lines quiet-${name}`} src={publicAsset(`/images/mural/quiet-${name}-wide.webp`)} alt="" width="1452" height={wave ? 170 : 110} loading={wave ? 'eager' : 'lazy'} />
+  </picture>;
+}
+
+/** Painted curved edge under the top photo of a care page. The class `edge-hero-flip` mirrors it. */
+export function MuralHeroEdge() {
+  return <><Brush side="bottom" name="lines-bottom" layer="back" /><Paper side="bottom" /><Brush side="bottom" name="edge-bottom" layer="front" /></>;
+}
+
+/** Quiet lines behind the check in card, tangled on its left and calm on its right. Hidden on phones. */
+export function QuietBackdrop() {
+  return <picture>
+    <source media="(max-width: 900px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+    <img className="quiet-backdrop" src={publicAsset('/images/mural/quiet-check-wide.webp')} alt="" width="1452" height="150" />
   </picture>;
 }
 

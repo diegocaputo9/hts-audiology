@@ -367,3 +367,11 @@ Diego reviewed pictures of both pages and asked to publish them. The home closin
 - This is the calmest page on purpose, because its readers may be bothered by noise in their ears. No leaves, shapes or color patches here, and the lines never move. Never put art near the medical warning box.
 - The white page below or above the navy line is painted into the files, so the page must stay white there.
 - On tablets the photo is shifted so her face is not cut.
+
+### Mural art on the remaining pages, December 30, 2026
+
+- Hearing care and Hearing and cognition: `MuralHeroEdge` paints the curved edge under the top photo (`edge-hero-flip` mirrors it on Cognition) and `MuralPatch` holds a line symbol beside each topic. Symbols are listed in `careIcons`, in the order of `service.items`.
+- Book: `MuralHeading art="peaks"` is a round mountain window. It carries `heading-follow`, so it appears with the content after the title finishes. Phones leave it out so prices and booking come first.
+- Tinnitus check in: `QuietBackdrop` runs behind the white card, tangled on the left and calm on the right. It is hidden at 900px and below and in print. Keep the card opaque.
+- Privacy, Terms and Accessibility: `MuralHeading art="leaf"`, a small corner only. Do not add more art to legal pages.
+- Home is the only page without mural art. Its closing section draft waits for Diego.
