@@ -374,4 +374,4 @@ Diego reviewed pictures of both pages and asked to publish them. The home closin
 - Book: `MuralHeading art="peaks"` is a round mountain window. It carries `heading-follow`, so it appears with the content after the title finishes. Phones leave it out so prices and booking come first.
 - Tinnitus check in: `QuietBackdrop` runs behind the white card, tangled on the left and calm on the right. It is hidden at 900px and below and in print. Keep the card opaque.
 - Privacy, Terms and Accessibility: `MuralHeading art="leaf"`, a small corner only. Do not add more art to legal pages.
-- Home is the only page without mural art. Its closing section draft waits for Diego.
+- Home: `MuralTop` paints the curve and leaf above “Your next chapter sounds better.” only. The hero, Dr. Melton’s portrait and the rest of Home stay clean.

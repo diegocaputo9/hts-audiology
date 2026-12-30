@@ -1,7 +1,7 @@
 'use client';
 import { T, LocalizedElement } from '@/components/language';
 
-import { MuralLandscape } from './mural';
+import { MuralLandscape, MuralTop } from './mural';
 import { publicAsset } from '@/lib/public-asset';
 
 import { motion, useReducedMotion } from 'motion/react';
@@ -52,4 +52,4 @@ export function VisitSection({ isHome = false, mapInIntro = false }: { isHome?: 
   </div></section>;
 }
 
-export function ClosingCTA() { return <section className="closing-cta"><Reveal className="container" still><h2><T>Your next chapter</T><br /><T>sounds better.</T></h2><div><p><T>Let’s start with a conversation.</T></p><Link href="/book/" className="button button-light"><T>Book your visit </T><ArrowUpRight size={18} /></Link></div></Reveal></section>; }
+export function ClosingCTA() { return <section className="closing-cta closing-art"><MuralTop /><Reveal className="container" still><h2><T>Your next chapter</T><br /><T>sounds better.</T></h2><div><p><T>Let’s start with a conversation.</T></p><Link href="/book/" className="button button-light"><T>Book your visit </T><ArrowUpRight size={18} /></Link></div></Reveal></section>; }

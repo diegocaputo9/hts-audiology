@@ -1300,6 +1300,11 @@ body { padding-top:calc(var(--header-space) + 1px); }
   .mural-heading:has(.mural-art-peaks) .page-heading h1 { margin-top:0; }
   .mural-art-leaf { width:44vw; }
 }
+/* Home: painted curve and leaf above the closing invitation */
+.closing-art { --edge:calc(160px * var(--xl)); position:relative; isolation:isolate; overflow-x:clip; margin-top:calc(var(--edge) * -.3); padding-top:calc(var(--edge) * 1.24); }
+.closing-art>.container { position:relative; z-index:2; }
+.closing-art .mural-corner { top:calc(var(--edge) * .14); width:calc(var(--edge) * .9); }
+@media (max-width:600px) { .closing-art { --edge:100px; padding-top:calc(var(--edge) * 1.28); } }
 @media print {
   .mural-edge,.mural-corner,.mural-shape,.mural-leaves,.mural-hill,.mural-heading-art,.mural-patch,.mural-landscape,.quiet-lines,.quiet-backdrop { display:none; }
   .directory-grid section { display:block; }
