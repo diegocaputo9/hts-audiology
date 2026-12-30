@@ -6,6 +6,7 @@ import { LocalizedLink as Link } from '@/components/language';
 import { Plus, ArrowUpRight } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
 import { ServiceSymbol } from './service-symbol';
+import { SuddenLossNote } from './sudden-loss-note';
 import { Reveal } from './motion-parts';
 import { motionTiming } from '@/lib/motion';
 
@@ -159,6 +160,7 @@ function ServiceDisclosure({ service }: { service: Service }) {
     </summary>
     <div ref={content} className="service-disclosure-content">
       {service.paragraphs.map(text => <p key={text}><T>{text}</T></p>)}
+      {service.id === 'ear-cleaning' && <SuddenLossNote />}
       <h3 className="service-list-heading"><T>Care options</T></h3>
       <ul className="service-options">{service.includes.map(item => <li key={item}><T>{item}</T></li>)}</ul>
       {/exams|treatment/.test(service.id) ? <Link className="text-link" href="/book/"><T>See prices and book</T> <ArrowUpRight size={16} /></Link> : <Link className="text-link" href="/contact/"><T>{`Ask about ${service.title.toLowerCase()}`}</T> <ArrowUpRight size={16} /></Link>}

@@ -445,8 +445,6 @@
   "In network with Medicare and Medicaid only. All other insurance is out of network.": "Solo formamos parte de la red de Medicare y Medicaid. Los demás seguros están fuera de la red.",
   "If more testing is needed, we discuss any added cost with you first.": "Si se necesitan más pruebas, primero hablaremos con usted sobre cualquier costo adicional.",
   "A comprehensive evaluation when ringing or other sounds are your main concern.": "Una evaluación completa cuando los zumbidos u otros sonidos son su principal preocupación.",
-  "Insurance does not cover the tinnitus portion.": "El seguro no cubre la parte de tinnitus.",
-  "With Medicare, $90 is collected at your visit for the tinnitus portion. We bill Medicare for the hearing assessment, which it covers in most instances when medically necessary.": "Con Medicare, se cobran $90 en su visita por la parte de tinnitus. Facturamos a Medicare la evaluación auditiva, que cubre en la mayoría de los casos cuando es médicamente necesaria.",
   "Any balance left after insurance adjustments is collected later.": "Cualquier saldo pendiente tras los ajustes del seguro se cobra más adelante.",
   "If tinnitus is your main concern, the hearing and tinnitus price applies even when you choose a hearing evaluation.": "Si el tinnitus es su principal preocupación, se aplica el precio de la evaluación auditiva y de tinnitus aunque elija una evaluación auditiva.",
   "Visits are by appointment. Current patients may drop off hearing aids during business hours.": "Las visitas son con cita previa. Los pacientes actuales pueden dejar sus audífonos en horario de atención.",
@@ -758,5 +756,7 @@
   "Tinnitus check in summary": "Resumen de la reflexión sobre el tinnitus",
   "Ask about earwax removal": "Consulte sobre la extracción de cera",
   "Ask about hearing aids": "Consulte sobre los audífonos",
-  "Ask about hearing protection": "Consulte sobre la protección auditiva"
+  "Ask about hearing protection": "Consulte sobre la protección auditiva",
+  "If your hearing dropped suddenly, over hours or a few days, don’t wait for an appointment and don’t assume it’s wax. Get medical care the same day.": "Si su audición disminuyó de repente, en cuestión de horas o de unos pocos días, no espere a tener una cita ni suponga que es cera. Busque atención médica el mismo día.",
+  "Coverage depends on your insurance plan. Call us with any questions.": "La cobertura depende de su seguro. Llámenos si tiene preguntas."
 }

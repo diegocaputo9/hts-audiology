@@ -150,7 +150,7 @@ The header is `position:fixed` over space reserved by `--header-space` on `body`
 
 Write only `backdrop-filter`; the build adds the Safari prefix. A hand written `-webkit-` line placed after it makes the build drop the version Chrome needs.
 
-Sudden hearing loss wording for the earwax card, Hearing and Book is waiting for Dr. Melton's approval. Diego confirmed on December 29, 2026 that the clinic is fine with the Google reviews being shown.
+Dr. Melton approved the sudden hearing loss warning on December 29, 2026; it shows in the earwax card and on Book, word for word. He also suggested removing the $90 Medicare wording, which is gone. Confirm any new coverage or price wording with him before adding it. Diego confirmed on December 29, 2026 that the clinic is fine with the Google reviews being shown.
 
 ### Current heading and content sequence
 

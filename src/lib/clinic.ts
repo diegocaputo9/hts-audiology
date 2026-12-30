@@ -18,6 +18,9 @@ export const clinic = {
   googleReviewSnapshot: { rating: '5.0', count: 250, asOf: 'Dec 29, 2026' },
 };
 
+/** Approved word for word by Dr. Melton, December 29, 2026. */
+export const suddenLossWarning = 'If your hearing dropped suddenly, over hours or a few days, don’t wait for an appointment and don’t assume it’s wax. Get medical care the same day.';
+
 // Prices match the clinic's CounselEAR page. Coverage wording is from Dr. Melton's answers, December 29, 2026.
 export const visitTypes = [
   { title: 'Hearing evaluation', price: '$160', summary: 'A comprehensive hearing evaluation.', details: [
@@ -26,8 +29,7 @@ export const visitTypes = [
     'If more testing is needed, we discuss any added cost with you first.',
   ] },
   { title: 'Hearing and tinnitus evaluation', price: '$250', summary: 'A comprehensive evaluation when ringing or other sounds are your main concern.', details: [
-    'Insurance does not cover the tinnitus portion.',
-    'With Medicare, $90 is collected at your visit for the tinnitus portion. We bill Medicare for the hearing assessment, which it covers in most instances when medically necessary.',
+    'Coverage depends on your insurance plan. Call us with any questions.',
     'Any balance left after insurance adjustments is collected later.',
   ] },
 ] as const;
