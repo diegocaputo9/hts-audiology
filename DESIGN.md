@@ -353,3 +353,10 @@ Diego reviewed pictures of both pages and asked to publish them. The home closin
 - `MuralPatch` is a small painted spot behind a line symbol. It is decorative. Services uses four colors across its ten entries, and neighbors never share one.
 - Patient resources order: first look and check in beside the questions, then “Preparing for your visit” in its own curved section, then insurance beside hearing aid help and privacy. This removed a long blank column. Wording did not change.
 - `PageCTA mural` is the closing invitation on Services with a curved top. The care pages keep the plain box.
+
+### Mural art on Contact, December 30, 2026
+
+- `MuralLandscape` holds “Good care. Close to home.” in a curved section with painted mountains, hills and a pink sun resting on the bottom curve (`landscape.webp`, with a smaller file for phones). It is an original drawing, not a real peak.
+- Diego chose the mountains without the painted circle that was drafted behind the map. Keep the map plain, and keep the top of the phone page plain so call and text come first.
+- The art is part of the content that waits for the title. It must never show before “to hear you.” finishes.
+- `VisitSection` is shared with home. Only Contact (`mapInIntro`) uses the landscape.

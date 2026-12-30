@@ -1247,8 +1247,23 @@ body { padding-top:calc(var(--header-space) + 1px); }
   .mural-cta .container { flex-direction:column; align-items:flex-start; gap:24px; }
   .mural-cta h2 { font-size:32px; }
 }
+/* Contact: mountain view behind the towns */
+.contact-visit-reveal .visit-section { padding-top:0; }
+.mural-home { margin-top:calc(24px * var(--xl)); padding:calc(var(--edge) * 1.02) 0 calc(var(--edge) * 1.06); }
+.mural-home .container { position:relative; z-index:2; }
+.mural-home .section-intro { display:block; margin:0; }
+.mural-home .section-intro p { margin-top:20px; }
+.mural-home .section-intro p,.mural-home .nearby-towns { max-width:min(36vw,calc(470px * var(--xl))); color:#3f545e; }
+.mural-home .nearby-towns { margin-top:16px; }
+.mural-landscape { position:absolute; z-index:1; right:0; bottom:calc(var(--edge) * .11); width:min(66vw,calc(1060px * var(--xl))); max-width:none; height:auto; pointer-events:none; }
+.mural-home+.container { padding-top:34px; }
+@media (max-width:800px) {
+  .mural-home { margin-top:20px; padding:calc(var(--edge) * 1.12) 0 62vw; }
+  .mural-home .section-intro p,.mural-home .nearby-towns { max-width:none; }
+  .mural-landscape { width:112vw; }
+}
 @media print {
-  .mural-edge,.mural-corner,.mural-shape,.mural-leaves,.mural-hill,.mural-heading-art,.mural-patch { display:none; }
+  .mural-edge,.mural-corner,.mural-shape,.mural-leaves,.mural-hill,.mural-heading-art,.mural-patch,.mural-landscape { display:none; }
   .directory-grid section { display:block; }
   .mural-band { margin-top:0; padding:24px 0; background:none; }
 }

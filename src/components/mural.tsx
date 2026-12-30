@@ -42,6 +42,13 @@ export function MuralHeading({ art, children }: { art: 'clarity' | 'sound'; chil
   return <div className="mural-heading"><img className={`mural-heading-art mural-art-${art}`} src={publicAsset(`/images/mural/header-${art}.webp`)} srcSet={`${publicAsset(`/images/mural/header-${art}-small.webp`)} 640w, ${publicAsset(`/images/mural/header-${art}.webp`)} 1520w`} sizes="(max-width:600px) 52vw, 45vw" alt="" width="1520" height="860" />{children}</div>;
 }
 
+/** Curved section with a painted mountain view. The hills rest on the bottom curve. */
+export function MuralLandscape({ children }: { children: ReactNode }) {
+  return <div className="mural-band mural-home"><Paper side="top" /><Brush side="top" name="edge-top" layer="back" /><Brush side="bottom" name="lines-bottom" layer="back" />
+    <img className="mural-landscape" src={publicAsset('/images/mural/landscape.webp')} srcSet={`${publicAsset('/images/mural/landscape-small.webp')} 800w, ${publicAsset('/images/mural/landscape.webp')} 1800w`} sizes="(max-width:800px) 110vw, 60vw" alt="" width="1800" height="860" loading="lazy" />
+    <Paper side="bottom" /><Brush side="bottom" name="edge-bottom" layer="front" /><div className="container">{children}</div></div>;
+}
+
 /** Small painted spot behind a line symbol. */
 export function MuralPatch({ tone, children }: { tone: number; children: ReactNode }) {
   const name = ['aqua', 'pink', 'cobalt', 'green'][tone % 4];

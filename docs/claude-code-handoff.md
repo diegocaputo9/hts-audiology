@@ -95,7 +95,7 @@ Then open http://localhost:3001/hts-audiology/. Stop your own preview server whe
 | `src/components/language.tsx`, `src/lib/i18n/es.json` | Complete English/Spanish interface and accessibility strings |
 | `src/lib/clinic.ts` | Clinic details, service-page copy, FAQs, social and Google profile links |
 | `src/lib/public-asset.ts` | Prefixes public assets for GitHub Pages |
-| `src/components/mural.tsx` | Curved borders, title corners and painted symbol spots inspired by the clinic's wall painting, on Our People, Patient resources and Services; see the last section of `DESIGN.md` before adding more |
+| `src/components/mural.tsx` | Curved borders, title corners, painted symbol spots and the Contact mountain view, inspired by the clinic's wall painting, on Our People, Patient resources, Services and Contact; see the last section of `DESIGN.md` before adding more |
 | `src/components/social-proof.tsx` | Accessible social icons and dated Google rating snapshot |
 | `public/images`, `public/video` | Shipped media assets |
 | `docs/reference-assets` | Original provider image references |
