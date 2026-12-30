@@ -24,7 +24,13 @@ export function Header() {
   useEffect(() => {
     const sentinel = document.getElementById('header-sentinel');
     if (!sentinel) return;
-    const observer = new IntersectionObserver(([entry]) => setScrolled(!entry.isIntersecting));
+    // Shrinks once the marker is fully gone and grows once it is fully back. In between nothing
+    // changes, so a small wobble of the finger cannot switch the header back and forth.
+    const observer = new IntersectionObserver(entries => {
+      const entry = entries[entries.length - 1];
+      if (!entry.isIntersecting) setScrolled(true);
+      else if (entry.intersectionRatio >= .99) setScrolled(false);
+    }, { threshold: [0, .99] });
     observer.observe(sentinel);
     return () => observer.disconnect();
   }, []);

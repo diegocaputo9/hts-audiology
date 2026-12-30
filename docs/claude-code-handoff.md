@@ -145,7 +145,7 @@ The full portrait and its name card appear on entry, then scroll up with the pag
 
 ### Header and scrolling (December 29, 2026)
 
-The header is `position:fixed` over space reserved by `--header-space` on `body`. Keep it out of the page flow: when it was sticky and in the flow, shrinking it moved the page, which undid the scroll that triggered it, and it flipped more than 50 times in two seconds if someone stopped near the switch point. If a header `min-height` changes, change `--header-space` for that width too.
+The header is `position:fixed` over space reserved by `--header-space` on `body`. Keep it out of the page flow: when it was sticky and in the flow, shrinking it moved the page, which undid the scroll that triggered it, and it flipped more than 50 times in two seconds if someone stopped near the switch point. If a header `min-height` changes, change `--header-space` for that width too. The surface is identical in both sizes and nearly solid white (.985), because sections rushing underneath made a clearer glass pulse in iPhone Safari. The header shrinks after 64px but only grows back above 10px. Keep both: with one switch point and two different backgrounds it flickered while scrolling up.
 
 `MotionHeading` releases its waiting content when the title has already been scrolled past, so a fast scroll on a slow phone never leaves a blank page. The Call/Book bar is hidden on `/assessment/`, where it covered the start button. `PrintHeader` adds the clinic name to printed results and prices. `shareCard()` in `src/lib/site.ts` gives each page its own share text, and the clinic's structured data is in `layout.tsx`.
 
