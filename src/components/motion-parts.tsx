@@ -16,11 +16,16 @@ export function Reveal({ children, className = '', still = false, sequence = fal
 
 /** Dr. Melton's real portrait, still, with the headline shown at once. Approved by Diego on December 30, 2026. */
 export function Hero() {
-  const portrait = (width: number) => publicAsset(`/images/robert-melton-portrait-${width}.webp`);
+  const portrait = (width: number, type = 'webp') => publicAsset(`/images/robert-melton-portrait-${width}.${type}`);
+  // The phone hint stays below the real width so large iPhones load the light 1000px file.
+  const portraitSizes = '(max-width:700px) 74vw, (min-width:1800px) 44vw, 660px';
   return <section className="hero" aria-labelledby="hero-heading">
     <div className="hero-frame">
       <figure className="hero-portrait">
-        <LocalizedElement as="img" src={portrait(1000)} srcSet={[480, 800, 1000, 1400, 1680].map(width => `${portrait(width)} ${width}w`).join(', ')} sizes="(max-width:700px) 80vw, (min-width:1800px) 44vw, 660px" width="1680" height="2010" fetchPriority="high" alt="Dr. Robert Melton, Doctor of Audiology" />
+        <picture>
+          <source type="image/avif" srcSet={[800, 1000, 1400, 1680].map(width => `${portrait(width, 'avif')} ${width}w`).join(', ')} sizes={portraitSizes} />
+          <LocalizedElement as="img" src={portrait(1000)} srcSet={[480, 800, 1000, 1400, 1680].map(width => `${portrait(width)} ${width}w`).join(', ')} sizes={portraitSizes} width="1680" height="2010" fetchPriority="high" alt="Dr. Robert Melton, Doctor of Audiology" />
+        </picture>
         <figcaption className="hero-name"><strong><T>Dr. Robert Melton</T></strong><span><Say en="Doctor of Audiology" es="Doctor en Audiología" /></span></figcaption>
       </figure>
       <div className="hero-content">
