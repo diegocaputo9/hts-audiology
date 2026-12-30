@@ -329,3 +329,12 @@ At 600px and below the landing page was tightened for one handed phone use (Dieg
 ### Booking page, December 2026
 
 `/book/` replaces the day planner with visit prices on the left and the clinic's CounselEAR calendar on the right (stacked below 1000px, prices first). The calendar sits in a bordered panel with our heading, a Spanish note, a new tab link and a phone link. CounselEAR's 35px grey title bar is positioned out of view because it repeats our heading.
+
+### Mural artwork, December 30, 2026
+
+Diego asked for color based on the wall painting behind the team headshots and chose “Option B, flowing lines” from three previews. It is live in one place: “A familiar foundation” on Our People. The top and bottom borders are curved aqua and navy ribbons with thin pink and aqua lines, Dr. Hurst's cutout stands in front of an aqua shape, and leaves cover the cut corner of the photo.
+
+- Code: `MuralEdges` and `MuralPortrait` in `src/components/mural.tsx`, styles under “Mural artwork” in `globals.css`, images in `public/images/mural` (79KB in total). The shapes are original drawings inspired by the wall, not a copy of it.
+- Diego likes all three previews and wants more of this art on other pages, added little by little, without losing the professional feel or overwhelming visitors. Propose each new place and wait for his choice.
+- Keep it restrained: one mural section per page at most, text always on a plain ground, nothing moves, hidden from screen readers and from print. Leave the team photo grid white because the photos already show the wall.
+- At 800px and below the portrait and text stack, and a plain curve ends the artwork above the text.
