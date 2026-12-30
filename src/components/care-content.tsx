@@ -1,8 +1,9 @@
 import { T, EmergencyText, LocalizedElement, LocalizedLink as Link } from '@/components/language';
-import { ArrowUpRight, Phone, Plus, TriangleAlert } from 'lucide-react';
+import { ArrowUpRight, AudioLines, Brain, Droplets, Ear, Medal, Orbit, Phone, Plus, ShieldCheck, TriangleAlert, Video, Volume2, Waves } from 'lucide-react';
 import { clinic } from '@/lib/clinic';
 import { publicAsset } from '@/lib/public-asset';
 import content from '@/lib/care-content.json';
+import { MuralPatch } from './mural';
 import { Reveal } from './motion-parts';
 import { GoogleReviews } from './social-proof';
 import { ReviewCarousel } from './review-carousel';
@@ -40,9 +41,13 @@ export function HearingTechnology() {
   </div></section>;
 }
 
+const serviceIcons = [Ear, AudioLines, Waves, Droplets, ShieldCheck, Orbit, Volume2, Brain, Medal, Video];
+/** Neighbors in the two column grid never share a color. */
+const serviceTones = [0, 1, 2, 3, 1, 0, 3, 2, 0, 1];
+
 export function ServiceDirectory() {
   return <div className="container service-directory"><p className="guide-lead"><T>We care for children, teens, adults, older adults, and Veterans, including patients with special communication or accessibility needs.</T></p>
-    <div className="directory-grid">{content.directory.map(item => <section key={item.id} id={item.id}><h2><T>{item.title}</T></h2><p><T>{item.text}</T></p>{item.list.length > 0 && <ul className="plain-list">{item.list.map(entry => <li key={entry}><T>{entry}</T></li>)}</ul>}{item.href ? <Link className="text-link" href={item.href}><T>{item.label}</T> <ArrowUpRight size={16} /></Link> : <a className="text-link" href={clinic.phoneHref}><Phone size={15} aria-hidden="true" /><T>Call to ask about this</T></a>}{(item.id === 'evaluations' || item.id === 'tinnitus') && <Link className="text-link directory-prices" href="/book/"><T>See visit prices</T> <ArrowUpRight size={16} /></Link>}</section>)}</div></div>;
+    <div className="directory-grid">{content.directory.map((item, index) => { const Icon = serviceIcons[index]; return <section key={item.id} id={item.id}><MuralPatch tone={serviceTones[index]}><Icon size={26} /></MuralPatch><div><h2><T>{item.title}</T></h2><p><T>{item.text}</T></p>{item.list.length > 0 && <ul className="plain-list">{item.list.map(entry => <li key={entry}><T>{entry}</T></li>)}</ul>}{item.href ? <Link className="text-link" href={item.href}><T>{item.label}</T> <ArrowUpRight size={16} /></Link> : <a className="text-link" href={clinic.phoneHref}><Phone size={15} aria-hidden="true" /><T>Call to ask about this</T></a>}{(item.id === 'evaluations' || item.id === 'tinnitus') && <Link className="text-link directory-prices" href="/book/"><T>See visit prices</T> <ArrowUpRight size={16} /></Link>}</div></section>; })}</div></div>;
 }
 
 export function TeamSection() {
@@ -56,11 +61,11 @@ export function TeamSection() {
 }
 
 export function InsuranceSection() {
-  return <section className="resource-item" id="insurance"><h3><T>Insurance and out of network benefits</T></h3>{content.insurance.map(text => <p key={text}><T>{text}</T></p>)}<Link className="text-link" href="/book/"><T>See visit prices</T> <ArrowUpRight size={16} /></Link></section>;
+  return <section className="resource-item" id="insurance"><h2><T>Insurance and out of network benefits</T></h2>{content.insurance.map(text => <p key={text}><T>{text}</T></p>)}<Link className="text-link" href="/book/"><T>See visit prices</T> <ArrowUpRight size={16} /></Link></section>;
 }
 
 export function HearingAidHelp() {
-  return <section className="resource-item hearing-aid-help"><h3><T>Hearing aid not working?</T></h3><p><T>Current patients may drop off hearing aids during business hours: Monday to Thursday 8:30 to 12 and 1 to 4:30, and Friday 8 to 12.</T></p><p><T>We also service hearing aids purchased elsewhere. Call us and we’ll help you with the next step.</T></p><a className="text-link" href={clinic.phoneHref}><Phone size={16} aria-hidden="true" /> <T>Call {clinic.phone}</T></a></section>;
+  return <section className="resource-item hearing-aid-help"><h2><T>Hearing aid not working?</T></h2><p><T>Current patients may drop off hearing aids during business hours: Monday to Thursday 8:30 to 12 and 1 to 4:30, and Friday 8 to 12.</T></p><p><T>We also service hearing aids purchased elsewhere. Call us and we’ll help you with the next step.</T></p><a className="text-link" href={clinic.phoneHref}><Phone size={16} aria-hidden="true" /> <T>Call {clinic.phone}</T></a></section>;
 }
 
 export function GoogleHighlight() {

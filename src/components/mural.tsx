@@ -37,6 +37,22 @@ export function MuralEdges() {
   </>;
 }
 
+/** Painted corner beside a page title. It starts under the header and runs off the right side. */
+export function MuralHeading({ art, children }: { art: 'clarity' | 'sound'; children: ReactNode }) {
+  return <div className="mural-heading"><img className={`mural-heading-art mural-art-${art}`} src={publicAsset(`/images/mural/header-${art}.webp`)} srcSet={`${publicAsset(`/images/mural/header-${art}-small.webp`)} 640w, ${publicAsset(`/images/mural/header-${art}.webp`)} 1520w`} sizes="(max-width:600px) 52vw, 45vw" alt="" width="1520" height="860" />{children}</div>;
+}
+
+/** Small painted spot behind a line symbol. */
+export function MuralPatch({ tone, children }: { tone: number; children: ReactNode }) {
+  const name = ['aqua', 'pink', 'cobalt', 'green'][tone % 4];
+  return <span className={`mural-patch mural-patch-${name}`} style={{ backgroundImage: `url(${publicAsset(`/images/mural/patch-${name}.webp`)})` }} aria-hidden="true">{children}</span>;
+}
+
+/** Curved top border only, for a section with the class `mural-cta`. */
+export function MuralTop() {
+  return <><Paper side="top" /><Brush side="top" name="edge-top" layer="back" /><img className="mural-corner" src={publicAsset('/images/mural/leaves-right.webp')} alt="" width="400" height="480" loading="lazy" /></>;
+}
+
 /** Places a cutout portrait in front of the painted shape, with leaves over its lower corner. */
 export function MuralPortrait({ children }: { children: ReactNode }) {
   return <div className="mural-portrait">

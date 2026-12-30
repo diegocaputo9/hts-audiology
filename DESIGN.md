@@ -332,11 +332,11 @@ At 600px and below the landing page was tightened for one handed phone use (Dieg
 
 ### Mural artwork, December 30, 2026
 
-Diego asked for color based on the wall painting behind the team headshots and chose “Option B, flowing lines” from three previews. It is live in one place: “A familiar foundation” on Our People. The top and bottom borders are curved aqua and navy ribbons with thin pink and aqua lines, Dr. Hurst's cutout stands in front of an aqua shape, and leaves cover the cut corner of the photo.
+Diego asked for color based on the wall painting behind the team headshots and chose “Option B, flowing lines” from three previews. It started in one place, “A familiar foundation” on Our People. The next section lists where it went after that. The top and bottom borders are curved aqua and navy ribbons with thin pink and aqua lines, Dr. Hurst's cutout stands in front of an aqua shape, and leaves cover the cut corner of the photo.
 
 - Code: `MuralEdges` and `MuralPortrait` in `src/components/mural.tsx`, styles under “Mural artwork” in `globals.css`, images in `public/images/mural` (79KB in total). The shapes are original drawings inspired by the wall, not a copy of it.
 - Diego likes all three previews and wants more of this art on other pages, added little by little, without losing the professional feel or overwhelming visitors. Propose each new place and wait for his choice.
-- Keep it restrained: one mural section per page at most, text always on a plain ground, nothing moves, hidden from screen readers and from print. Leave the team photo grid white because the photos already show the wall.
+- Keep it restrained: at most one curved mural section and one painted title corner per page, text always on a plain ground, nothing moves, hidden from screen readers and from print. Leave the team photo grid white because the photos already show the wall.
 - At 800px and below the portrait and text stack, and a plain curve ends the artwork above the text.
 
 ### Mural edges and the phone bar, December 30, 2026 (second pass)
@@ -344,3 +344,12 @@ Diego asked for color based on the wall painting behind the team headshots and c
 - Diego asked for a calmer curve and strokes that look brushed by hand. The curve is 15% flatter, and the ribbons and thin lines are now painted files in `public/images/mural` (`edge-top`, `lines-bottom`, `edge-bottom`, each with a `wide` and a `phone` drawing). The white shape behind them in `mural.tsx` follows the same curve, so change both together.
 - The strokes are 6px wider than the page on each side. Their ends must never show.
 - The phone Call/Book bar keeps 18px from the sides and the bottom, with 15px corners. Large iPhones have deeply curved glass, and some browsers report no safe area there. Do not move it closer to the edge.
+
+### Mural art on Patient resources and Services, December 30, 2026
+
+Diego reviewed pictures of both pages and asked to publish them. The home closing section draft still waits for his word.
+
+- `MuralHeading` puts a painted corner beside the page title: `clarity` on Patient resources, `sound` on Services. Titles keep to the left half above 600px. On phones the art is smaller and the title starts below it. It must never touch the title, the description or the breadcrumb, in either language, down to 320px.
+- `MuralPatch` is a small painted spot behind a line symbol. It is decorative. Services uses four colors across its ten entries, and neighbors never share one.
+- Patient resources order: first look and check in beside the questions, then “Preparing for your visit” in its own curved section, then insurance beside hearing aid help and privacy. This removed a long blank column. Wording did not change.
+- `PageCTA mural` is the closing invitation on Services with a curved top. The care pages keep the plain box.

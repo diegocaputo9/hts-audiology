@@ -1191,7 +1191,64 @@ body { padding-top:calc(var(--header-space) + 1px); }
   .mural-band { --edge:110px; --portrait:340px; }
   .mural-band+.container .history { padding-top:10px; }
 }
+/* Painted corner beside a page title */
+.mural-heading { position:relative; overflow-x:clip; }
+.mural-heading .container { position:relative; z-index:1; }
+.mural-heading .page-heading h1,.mural-heading .page-heading p { max-width:min(52vw,calc(800px * var(--xl))); }
+.mural-heading-art { position:absolute; top:0; right:0; width:clamp(300px,45vw,calc(760px * var(--xl))); max-width:none; height:auto; pointer-events:none; }
+/* Painted spots behind line symbols */
+.mural-patch { display:grid; place-items:center; width:60px; height:60px; flex:none; background:center/100% 100% no-repeat; color:#17324a; }
+.mural-patch-cobalt { color:#fff; }
+.directory-grid section { display:grid; grid-template-columns:60px minmax(0,1fr); gap:0 24px; align-items:start; }
+/* Preparing for your visit */
+.mural-visit { padding:calc(var(--edge) * 1.12) 0 calc(var(--edge) * .98); }
+.mural-visit .container { position:relative; z-index:2; }
+.mural-visit h2 { font-size:calc(36px * var(--xl)); }
+.visit-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px 56px; margin-top:34px; }
+.visit-steps p { margin-top:18px; font-size:calc(16px * var(--xl)); line-height:1.75; color:#3f545e; }
+.visit-steps .text-link { margin-top:18px; }
+.resource-more { padding-top:34px; }
+.resource-grid .resource-item h2 { font-size:calc(21px * var(--xl)); margin-bottom:15px; }
+.resource-grid .resource-item h2.resource-heading { display:flex; }
+.resource-more>.resource-item,.resource-more>div>.resource-item:first-child { border-top:0; }
+/* Closing invitation with a curved top */
+.mural-cta { --edge:calc(170px * var(--xl)); --mural-ground:#eaf4f5; position:relative; isolation:isolate; overflow-x:clip; padding:calc(var(--edge) * 1.22) 0 84px; background:var(--mural-ground); }
+.mural-cta .container { position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; gap:30px; }
+.mural-cta .mural-corner { top:calc(var(--edge) * .14); width:calc(var(--edge) * .9); }
+.mural-cta h2 { font-size:calc(40px * var(--xl)); }
+.mural-cta p { margin-top:12px; color:#3f545e; font-size:calc(16px * var(--xl)); }
+@media (max-width:1000px) { .visit-steps { gap:28px 32px; } }
+@media (max-width:800px) {
+  .visit-steps { grid-template-columns:minmax(0,1fr); gap:26px; }
+  .visit-steps>div { display:grid; grid-template-columns:60px minmax(0,1fr); gap:0 18px; }
+  .visit-steps p { margin-top:0; }
+  .visit-steps .text-link { grid-column:2; justify-self:start; }
+  .mural-visit { padding:calc(var(--edge) * 1.2) 0 calc(var(--edge) * 1.05); }
+}
+@media (max-width:600px) {
+  .mural-heading-art { width:45vw; }
+  .mural-art-clarity { width:min(44vw,calc(100vw - 218px)); }
+  .mural-heading .page-heading h1 { max-width:none; margin-top:clamp(48px,17vw,84px); }
+  .mural-heading .page-heading p { max-width:none; }
+  .resource-more { gap:18px; }
+  .resource-more>div>.resource-item:first-child { border-top:1px solid var(--line); }
+  .mural-patch { width:48px; height:48px; }
+  .mural-patch svg { width:22px; }
+  .directory-grid section,.visit-steps>div { grid-template-columns:48px minmax(0,1fr); gap:0 16px; }
+  /* The symbol sits beside the title and the rest keeps the full width. */
+  .directory-grid section>div { display:contents; }
+  .directory-grid section>div>* { grid-column:1/-1; justify-self:start; }
+  .directory-grid section>div>h2 { grid-column:2; align-self:center; margin-bottom:0; }
+  .directory-grid section>div>h2+p { margin-top:14px; }
+  .directory-grid .directory-prices { margin-left:0; }
+  .mural-visit h2 { font-size:30px; }
+  .visit-steps { margin-top:24px; }
+  .mural-cta { --edge:110px; padding-block:calc(var(--edge) * 1.3) 48px; }
+  .mural-cta .container { flex-direction:column; align-items:flex-start; gap:24px; }
+  .mural-cta h2 { font-size:32px; }
+}
 @media print {
-  .mural-edge,.mural-corner,.mural-shape,.mural-leaves,.mural-hill { display:none; }
+  .mural-edge,.mural-corner,.mural-shape,.mural-leaves,.mural-hill,.mural-heading-art,.mural-patch { display:none; }
+  .directory-grid section { display:block; }
   .mural-band { margin-top:0; padding:24px 0; background:none; }
 }
