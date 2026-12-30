@@ -5,31 +5,34 @@ import { publicAsset } from '@/lib/public-asset';
  * Original artwork inspired by the wall painting behind the team headshots.
  * Decorative only: hidden from screen readers, never moves, never sits under text.
  */
-const topWave = 'M0,85 C180,10 420,25 690,92 S1180,167 1440,60';
-const bottomWave = 'M1440,100 C1230,170 980,173 720,120 S260,40 0,140';
-const lines = [20, 35, 50, 65];
+// The painted files in public/images/mural follow these same curves. Change both together.
+const topWave = 'M-20,95 L0,85.5 C180,21.7 420,34.5 690,91.4 C960,148.3 1180,155 1440,64 L1460,56';
+const bottomWave = 'M-20,142 L0,136 C260,51 460,75 720,119 C980,164 1230,162 1440,102 L1460,96';
 
-function Edge({ side, layer, children }: { side: 'top' | 'bottom'; layer: 'back' | 'front'; children: ReactNode }) {
-  return <svg className={`mural-edge mural-edge-${side} mural-${layer}`} viewBox={side === 'top' ? '0 0 1440 220' : '0 0 1440 195'} preserveAspectRatio="none" aria-hidden="true" focusable="false">{children}</svg>;
+/** The white of the next section, cut along the curve. */
+function Paper({ side }: { side: 'top' | 'bottom' }) {
+  const top = side === 'top';
+  return <svg className={`mural-edge mural-edge-${side} mural-${top ? 'back' : 'front'}`} viewBox={top ? '0 0 1440 220' : '0 0 1440 195'} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path className="mural-paper" d={top ? `${topWave} V-2 H-20Z` : `${bottomWave} V197 H-20Z`} transform={`translate(0 ${top ? -5 : 5})`} />
+  </svg>;
 }
 
-/** Curved top and bottom borders with thin lines, for a section with the class `mural-band`. */
+/** Hand painted ribbons and lines. Phones get their own drawing so the strokes keep their weight. */
+function Brush({ side, name, layer }: { side: 'top' | 'bottom'; name: string; layer: 'back' | 'front' }) {
+  return <picture>
+    <source media="(max-width: 600px)" srcSet={publicAsset(`/images/mural/${name}-phone.webp`)} />
+    <img className={`mural-edge mural-edge-${side} mural-${layer}`} src={publicAsset(`/images/mural/${name}-wide.webp`)} alt="" width="1440" height={side === 'top' ? 220 : 195} loading="lazy" />
+  </picture>;
+}
+
+/** Curved top and bottom borders with painted lines, for a section with the class `mural-band`. */
 export function MuralEdges() {
   return <>
-    <Edge side="top" layer="back">
-      <path className="mural-paper" d={`${topWave} V0 H0Z`} />
-      <path className="mural-ribbon mural-aqua" d={topWave} transform="translate(0 -15)" />
-      <path className="mural-ribbon mural-navy" d={topWave} transform="translate(0 -4.5)" />
-      {lines.map((shift, index) => <path key={shift} className={`mural-line ${index % 2 ? 'mural-aqua' : 'mural-pink'}`} d={topWave} transform={`translate(0 ${shift})`} />)}
-    </Edge>
-    <Edge side="bottom" layer="back">
-      {lines.map((shift, index) => <path key={shift} className={`mural-line ${index % 2 ? 'mural-aqua' : 'mural-pink'}`} d={bottomWave} transform={`translate(0 ${-shift})`} />)}
-    </Edge>
-    <Edge side="bottom" layer="front">
-      <path className="mural-paper" d={`${bottomWave} V195 H1440Z`} />
-      <path className="mural-ribbon mural-aqua" d={bottomWave} transform="translate(0 15)" />
-      <path className="mural-ribbon mural-navy" d={bottomWave} transform="translate(0 4.5)" />
-    </Edge>
+    <Paper side="top" />
+    <Brush side="top" name="edge-top" layer="back" />
+    <Brush side="bottom" name="lines-bottom" layer="back" />
+    <Paper side="bottom" />
+    <Brush side="bottom" name="edge-bottom" layer="front" />
     <img className="mural-corner" src={publicAsset('/images/mural/leaves-right.webp')} alt="" width="400" height="480" loading="lazy" />
   </>;
 }

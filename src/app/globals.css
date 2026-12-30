@@ -793,16 +793,17 @@ html[lang=es] .desktop-nav { gap:12px; }
    Desktop and tablet are untouched. Photos stay still and nothing pins. */
 .phone-action-bar,.carousel-dots { display:none; }
 @media (max-width:600px) {
-  :root { --action-bar-space:calc(84px + env(safe-area-inset-bottom)); }
+  :root { --action-bar-space:calc(94px + env(safe-area-inset-bottom)); }
   .section-space { padding-block:56px; }
   .header-inner { min-height:64px; gap:12px; }
   .brand,.is-compact .brand { width:146px; }
   .site-header .header-cta { display:none; }
   .mobile-toggle { min-width:44px; min-height:44px; }
 
-  .phone-action-bar { position:fixed; z-index:40; left:12px; right:12px; bottom:calc(10px + env(safe-area-inset-bottom)); display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); gap:6px; padding:6px; border:1px solid rgb(255 255 255 / .6); border-radius:10px; background:rgb(255 255 255 / .74); -webkit-backdrop-filter:blur(20px) saturate(170%); backdrop-filter:blur(20px) saturate(170%); box-shadow:inset 0 1px 0 rgb(255 255 255 / .95),inset 0 -1px 0 rgb(23 46 59 / .05),0 0 0 1px rgb(23 46 59 / .07),0 10px 30px rgb(15 35 45 / .16); transform:translateY(0); opacity:1; transition:transform var(--reveal-duration) var(--ease),opacity var(--press-duration) var(--ease),visibility 0s; }
-  .phone-action-bar[data-visible=false] { transform:translateY(calc(100% + 24px)); opacity:0; visibility:hidden; transition:transform var(--reveal-duration) var(--ease),opacity var(--reveal-duration) var(--ease),visibility 0s var(--reveal-duration); }
-  .phone-action { display:flex; align-items:center; justify-content:center; gap:9px; min-height:48px; padding:0 12px; border-radius:6px; font-size:14px; font-weight:600; white-space:nowrap; transition:scale var(--press-duration) var(--ease),background-color var(--press-duration) var(--ease); }
+  /* 18px on three sides clears the curved glass corners even where a browser reports no safe area. */
+  .phone-action-bar { position:fixed; z-index:40; left:18px; right:18px; bottom:calc(18px + env(safe-area-inset-bottom)); display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); gap:6px; padding:6px; border:1px solid rgb(255 255 255 / .6); border-radius:15px; background:rgb(255 255 255 / .74); -webkit-backdrop-filter:blur(20px) saturate(170%); backdrop-filter:blur(20px) saturate(170%); box-shadow:inset 0 1px 0 rgb(255 255 255 / .95),inset 0 -1px 0 rgb(23 46 59 / .05),0 0 0 1px rgb(23 46 59 / .07),0 10px 30px rgb(15 35 45 / .16); transform:translateY(0); opacity:1; transition:transform var(--reveal-duration) var(--ease),opacity var(--press-duration) var(--ease),visibility 0s; }
+  .phone-action-bar[data-visible=false] { transform:translateY(calc(100% + 32px)); opacity:0; visibility:hidden; transition:transform var(--reveal-duration) var(--ease),opacity var(--reveal-duration) var(--ease),visibility 0s var(--reveal-duration); }
+  .phone-action { display:flex; align-items:center; justify-content:center; gap:9px; min-height:48px; padding:0 10px; border-radius:9px; font-size:14px; font-weight:600; white-space:nowrap; transition:scale var(--press-duration) var(--ease),background-color var(--press-duration) var(--ease); }
   .phone-action:active { scale:.97; }
   .phone-action-call { color:var(--teal); background:rgb(255 255 255 / .55); box-shadow:inset 0 0 0 1px rgb(49 95 92 / .22); }
   .phone-action-book { color:#fff; background:var(--teal); box-shadow:inset 0 1px 0 rgb(255 255 255 / .18); }
@@ -1158,19 +1159,13 @@ body { padding-top:calc(var(--header-space) + 1px); }
 
 /* Mural artwork: curved borders, thin lines and leaves drawn after the clinic's wall painting */
 .mural-band { --edge:calc(220px * var(--xl)); --portrait:clamp(270px,37.5vw,calc(540px * var(--xl))); --mural-ground:#eaf4f5; position:relative; isolation:isolate; overflow-x:clip; margin-top:calc(var(--edge) * -.32); padding:calc(var(--edge) * .68) 0 0; background:var(--mural-ground); }
-.mural-edge { position:absolute; left:0; width:100%; display:block; pointer-events:none; }
+/* Wider than the page on purpose: the strokes run past both sides, so their ends never show. */
+.mural-edge { position:absolute; left:-6px; width:calc(100% + 12px); max-width:none; display:block; pointer-events:none; }
 .mural-edge-top { top:-1px; height:var(--edge); }
 .mural-edge-bottom { bottom:-1px; height:calc(var(--edge) * .886); }
 .mural-back { z-index:0; }
 .mural-front { z-index:2; }
 .mural-paper { fill:var(--white); }
-.mural-ribbon,.mural-line { fill:none; vector-effect:non-scaling-stroke; }
-.mural-ribbon.mural-aqua { stroke-width:calc(15px * var(--xl)); }
-.mural-ribbon.mural-navy { stroke-width:calc(10px * var(--xl)); }
-.mural-line { stroke-width:2.5px; }
-.mural-aqua { stroke:#86c8d1; }
-.mural-navy { stroke:#21395a; }
-.mural-pink { stroke:#f59db4; }
 .mural-corner { position:absolute; z-index:1; top:calc(var(--edge) * .22); right:0; width:clamp(96px,13.5vw,calc(200px * var(--xl))); height:auto; pointer-events:none; }
 .mural-portrait { position:relative; align-self:end; height:var(--portrait); margin-bottom:calc(var(--edge) * .27); }
 .mural-portrait>img { position:absolute; left:50%; max-width:none; translate:-50% 0; }
@@ -1184,8 +1179,6 @@ body { padding-top:calc(var(--header-space) + 1px); }
 @media (max-width:800px) {
   .mural-band { --edge:150px; --portrait:380px; padding-top:calc(var(--edge) * .9); }
   .mural-band .provider-grid { grid-template-columns:minmax(0,1fr); gap:38px; }
-  .mural-ribbon.mural-aqua { stroke-width:10px; }
-  .mural-ribbon.mural-navy { stroke-width:7px; }
   .mural-portrait { margin-bottom:0; }
   .mural-hill { display:block; position:absolute; z-index:2; left:50%; bottom:-10px; width:100vw; height:80px; translate:-50% 0; fill:var(--mural-ground); }
   .mural-portrait>.mural-leaves { bottom:-14px; }
@@ -1194,9 +1187,6 @@ body { padding-top:calc(var(--header-space) + 1px); }
 }
 @media (max-width:600px) {
   .mural-band { --edge:110px; --portrait:340px; }
-  .mural-ribbon.mural-aqua { stroke-width:7px; }
-  .mural-ribbon.mural-navy { stroke-width:5px; }
-  .mural-line { stroke-width:1.6px; }
   .mural-band+.container .history { padding-top:10px; }
 }
 @media print {
