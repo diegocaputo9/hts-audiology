@@ -142,6 +142,16 @@ No patient accounts, database, medical uploads, automatic clinical result delive
 
 The full portrait and its name card appear on entry, then scroll up with the page while the bio follows below in normal stacked flow. In December 2026 Diego removed the earlier pinned portrait story (face pinned under the header, arch flattening, bio clipping). Do not reintroduce pinning of the portrait, the name card or the text.
 
+### Header and scrolling (December 29, 2026)
+
+The header is `position:fixed` over space reserved by `--header-space` on `body`. Keep it out of the page flow: when it was sticky and in the flow, shrinking it moved the page, which undid the scroll that triggered it, and it flipped more than 50 times in two seconds if someone stopped near the switch point. If a header `min-height` changes, change `--header-space` for that width too.
+
+`MotionHeading` releases its waiting content when the title has already been scrolled past, so a fast scroll on a slow phone never leaves a blank page. The Call/Book bar is hidden on `/assessment/`, where it covered the start button. `PrintHeader` adds the clinic name to printed results and prices. `shareCard()` in `src/lib/site.ts` gives each page its own share text, and the clinic's structured data is in `layout.tsx`.
+
+Write only `backdrop-filter`; the build adds the Safari prefix. A hand written `-webkit-` line placed after it makes the build drop the version Chrome needs.
+
+Sudden hearing loss wording for the earwax card, Hearing and Book is waiting for Dr. Melton's approval. Diego confirmed on December 29, 2026 that the clinic is fine with the Google reviews being shown.
+
 ### Current heading and content sequence
 
 | Section | Approved behavior |

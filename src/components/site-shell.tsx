@@ -88,7 +88,8 @@ function PhoneActionBar({ hidden }: { hidden: boolean }) {
     observer.observe(heroCta);
     return () => observer.disconnect();
   }, [path]);
-  const visible = pastHero && !hidden;
+  // The check in has its own buttons in the same place on a phone.
+  const visible = pastHero && !hidden && !/\/assessment\/?$/.test(path);
   return <LocalizedElement as="nav" className="phone-action-bar" aria-label="Quick actions" data-visible={visible} inert={!visible}>
     <a className="phone-action phone-action-call" href={clinic.phoneHref}><Phone size={17} aria-hidden="true" /><T>Call us</T></a>
     <Link className="phone-action phone-action-book" href={/\/book\/?$/.test(path) ? '/book/#request' : '/book/'}><T>Book a visit</T><ArrowUpRight size={16} aria-hidden="true" /></Link>
@@ -129,7 +130,15 @@ export function SiteMotion({ children }: { children: React.ReactNode }) {
       const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
       if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
       const url = new URL(link.href, location.href);
-      if (url.origin !== location.origin || url.hash) return;
+      if (url.origin !== location.origin) return;
+      if (url.hash) {
+        // The address already ends in this hash, so the browser would not move. Go there again.
+        const target = url.pathname === location.pathname && url.hash === location.hash ? document.getElementById(decodeURIComponent(url.hash.slice(1))) : null;
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ block: 'start', behavior: event.detail === 0 || matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' });
+        return;
+      }
       if (url.pathname === location.pathname) {
         event.preventDefault();
         prepareTop();

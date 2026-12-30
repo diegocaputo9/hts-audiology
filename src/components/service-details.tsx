@@ -68,6 +68,22 @@ function ServiceDisclosure({ service }: { service: Service }) {
     fade.current?.cancel();
   }, []);
 
+  // A link to one service arrives with its card already open.
+  useEffect(() => {
+    const id = `service-${service.id}`;
+    const openLinked = () => {
+      const element = details.current;
+      if (!element || location.hash !== `#${id}` || element.open) return;
+      element.open = true;
+      desiredOpen.current = true;
+      setExpanded(true);
+      element.scrollIntoView({ block: 'start', behavior: 'instant' });
+    };
+    const frame = requestAnimationFrame(openLinked);
+    window.addEventListener('hashchange', openLinked);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('hashchange', openLinked); };
+  }, [service.id]);
+
   function toggle(event: React.MouseEvent<HTMLElement>) {
     event.preventDefault();
     const element = details.current;
@@ -145,7 +161,7 @@ function ServiceDisclosure({ service }: { service: Service }) {
       {service.paragraphs.map(text => <p key={text}><T>{text}</T></p>)}
       <h3 className="service-list-heading"><T>Care options</T></h3>
       <ul className="service-options">{service.includes.map(item => <li key={item}><T>{item}</T></li>)}</ul>
-      <Link className="text-link" href="/book/"><T>Ask about {service.title.toLowerCase()}</T> <ArrowUpRight size={16} /></Link>
+      {/exams|treatment/.test(service.id) ? <Link className="text-link" href="/book/"><T>See prices and book</T> <ArrowUpRight size={16} /></Link> : <Link className="text-link" href="/contact/"><T>{`Ask about ${service.title.toLowerCase()}`}</T> <ArrowUpRight size={16} /></Link>}
     </div>
   </details>;
 }

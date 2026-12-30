@@ -68,6 +68,13 @@ export function LocalizedLink(props: ComponentProps<typeof NextLink>) {
   const { t } = useLanguage();
   return <NextLink {...props} aria-label={props['aria-label'] ? t(props['aria-label']) : undefined} title={props.title ? t(props.title) : undefined} />;
 }
+/** Translated text whose emergency numbers can be tapped to call. */
+export function EmergencyText({ children }: { children: string }) {
+  const { t } = useLanguage();
+  return <>{t(children).split(/\b(911|988)\b/).map((part, i) => i % 2 ? <a key={i} className="emergency-number" href={`tel:${part}`}>{part}</a> : part)}</>;
+}
+/** For the few lines whose Spanish depends on who is being described. */
+export function Say({ en, es }: { en: string; es: string }) { return <>{useLanguage().language === 'es' ? es : en}</>; }
 export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
   const { language, setLanguage } = useLanguage();
   return <div className={`language-switcher${compact ? ' is-compact-switcher' : ''}`} role="group" aria-label="Language / Idioma">

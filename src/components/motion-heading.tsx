@@ -28,13 +28,27 @@ export function MotionHeading({ as: Tag = 'h2', children, className = '', id, ca
     const reduced = matchMedia('(prefers-reduced-motion:reduce)');
     const phone = matchMedia('(max-width:600px)');
     let observer: IntersectionObserver | undefined;
+    let passed: IntersectionObserver | undefined;
     let finishTimer = 0;
     function rest() {
       element!.dataset.titleState = 'rest';
       if (sequence) sequence.dataset.sequenceState = 'rest';
     }
+    // Someone who has already scrolled past the title must never find the content below it blank.
+    function release() {
+      observer?.disconnect();
+      passed?.disconnect();
+      rememberHeading(key);
+      element!.dataset.titleState = 'rest';
+      if (!sequence) return;
+      sequence.style.setProperty('--support-delay', '0ms');
+      sequence.dataset.sequenceState = 'playing';
+      finishTimer = window.setTimeout(() => { sequence.dataset.sequenceState = 'rest'; }, motionTiming.reveal * 1000);
+    }
+    const isAbove = () => element!.getBoundingClientRect().bottom <= (document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0);
     function setup() {
       observer?.disconnect();
+      passed?.disconnect();
       clearTimeout(finishTimer);
       if (reduced.matches || headingWasSeen(key)) { rest(); return; }
       // A return to an already scrolled bio must never hide the reading area.
@@ -45,10 +59,11 @@ export function MotionHeading({ as: Tag = 'h2', children, className = '', id, ca
       element!.dataset.titleState = 'wait';
       if (sequence) sequence.dataset.sequenceState = 'pending';
       observer = new IntersectionObserver(entries => {
-        if (!entries.some(entry => entry.isIntersecting)) return;
+        if (!entries.some(entry => entry.isIntersecting)) { if (isAbove()) release(); return; }
         element!.dataset.titleState = 'play';
         rememberHeading(key);
         observer?.disconnect();
+        passed?.disconnect();
         if (sequence) {
           // Read the actual final phrase timing, including its deliberate pause.
           const inks = Array.from(element!.querySelectorAll<HTMLElement>('.motion-heading-ink'));
@@ -64,12 +79,18 @@ export function MotionHeading({ as: Tag = 'h2', children, className = '', id, ca
         }
       }, { rootMargin: phone.matches ? '0px 0px -4% 0px' : '0px 0px -12% 0px', threshold: 0.1 });
       observer.observe(element!);
+      if (sequence) {
+        // A fast jump can skip the title completely, so also watch the content that waits for it.
+        passed = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting) && isAbove()) release(); });
+        sequence.querySelectorAll('.heading-follow').forEach(item => passed!.observe(item));
+        if (sequence.matches('.provider-copy')) Array.from(sequence.children).forEach(item => { if (item !== element) passed!.observe(item); });
+      }
     }
     const unsubscribe = subscribeHeadingMemory(setup);
     setup();
     reduced.addEventListener('change', setup);
     phone.addEventListener('change', setup);
-    return () => { clearTimeout(finishTimer); observer?.disconnect(); unsubscribe(); reduced.removeEventListener('change', setup); phone.removeEventListener('change', setup); };
+    return () => { clearTimeout(finishTimer); observer?.disconnect(); passed?.disconnect(); unsubscribe(); reduced.removeEventListener('change', setup); phone.removeEventListener('change', setup); };
   }, [path, motionKey, id, text, supportAt]);
 
   return <Tag ref={heading} id={id} data-title-state="wait" data-pause-last={pauseBeforeLast || undefined} className={`motion-heading ${calm ? 'motion-heading-calm ' : ''}${className}`}>

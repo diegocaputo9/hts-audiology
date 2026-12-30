@@ -1,4 +1,4 @@
-import { T, LocalizedElement, LocalizedLink as Link } from '@/components/language';
+import { T, EmergencyText, LocalizedElement, LocalizedLink as Link } from '@/components/language';
 import { ArrowUpRight, Phone, Plus, TriangleAlert } from 'lucide-react';
 import { clinic } from '@/lib/clinic';
 import { publicAsset } from '@/lib/public-asset';
@@ -15,7 +15,7 @@ export function TinnitusGuide() {
     <div className="container tinnitus-guide">
       <section className="guide-split"><div><h2><T>How much is tinnitus affecting your life?</T></h2></div><div><p><T>For some people it is a small inconvenience. For others it affects sleep, concentration, mood, and relationships. Our private, five question check in can help you see how it affects you and whether an evaluation may help.</T></p><p className="guide-note"><T>It is an original wellness reflection, not the clinical TFI, and does not replace an evaluation. If you have any warning sign below, do not wait.</T></p><Link className="button" href="/assessment/"><T>Take the check in </T><ArrowUpRight size={16} /></Link></div></section>
       <section className="urgent-care" aria-labelledby="urgent-care"><h2 id="urgent-care"><TriangleAlert size={26} aria-hidden="true" /><T>When to get medical help first</T></h2>
-        <dl>{urgent.map(([sign, action]) => <div key={sign}><dt><T>{sign}</T></dt><dd><T>{action}</T></dd></div>)}</dl>
+        <dl>{urgent.map(([sign, action]) => <div key={sign}><dt><T>{sign}</T></dt><dd><EmergencyText>{action}</EmergencyText></dd></div>)}</dl>
         <h3><T>Arrange a prompt medical evaluation for</T></h3><ul className="plain-list">{prompt.map(item => <li key={item}><T>{item}</T></li>)}</ul><p><T>These signs do not always mean something serious, but they should be checked.</T></p></section>
       <section className="guide-split"><div><h2><T>{evaluation.title}</T></h2><p><T>{evaluation.text}</T></p><Link className="text-link" href="/book/"><T>Schedule a tinnitus evaluation</T> <ArrowUpRight size={16} /></Link></div><ul className="plain-list">{evaluation.list.map(item => <li key={item}><T>{item}</T></li>)}</ul></section>
       <section aria-labelledby="treatment-options"><h2 id="treatment-options"><T>Treatment options</T></h2><p className="guide-lead"><T>No single treatment is right for everyone. Your plan starts with your hearing, your symptoms, and your goals.</T></p>
@@ -56,6 +56,10 @@ export function TeamSection() {
 
 export function InsuranceSection() {
   return <section className="resource-item" id="insurance"><h3><T>Insurance and out of network benefits</T></h3>{content.insurance.map(text => <p key={text}><T>{text}</T></p>)}<Link className="text-link" href="/book/"><T>See visit prices</T> <ArrowUpRight size={16} /></Link></section>;
+}
+
+export function HearingAidHelp() {
+  return <section className="resource-item hearing-aid-help"><h3><T>Hearing aid not working?</T></h3><p><T>Current patients may drop off hearing aids during business hours: Monday to Thursday 8:30 to 12 and 1 to 4:30, and Friday 8 to 12.</T></p><p><T>We also service hearing aids purchased elsewhere. Call us and we’ll help you with the next step.</T></p><a className="text-link" href={clinic.phoneHref}><Phone size={16} aria-hidden="true" /> <T>Call {clinic.phone}</T></a></section>;
 }
 
 export function GoogleHighlight() {
