@@ -360,3 +360,10 @@ Diego reviewed pictures of both pages and asked to publish them. The home closin
 - Diego chose the mountains without the painted circle that was drafted behind the map. Keep the map plain, and keep the top of the phone page plain so call and text come first.
 - The art is part of the content that waits for the title. It must never show before “to hear you.” finishes.
 - `VisitSection` is shared with home. Only Contact (`mapInIntro`) uses the landscape.
+
+### Quiet lines on Tinnitus care, December 30, 2026
+
+- `QuietLines` draws five thin painted lines. `waves` sits under the top photo, tangled on the left and calm on the right, after the title “Less distraction. More room for you.” `lines` is the calm version above “Let’s make space for some quiet.”
+- This is the calmest page on purpose, because its readers may be bothered by noise in their ears. No leaves, shapes or color patches here, and the lines never move. Never put art near the medical warning box.
+- The white page below or above the navy line is painted into the files, so the page must stay white there.
+- On tablets the photo is shifted so her face is not cut.

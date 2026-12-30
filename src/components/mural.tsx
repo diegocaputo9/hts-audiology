@@ -49,6 +49,18 @@ export function MuralLandscape({ children }: { children: ReactNode }) {
     <Paper side="bottom" /><Brush side="bottom" name="edge-bottom" layer="front" /><div className="container">{children}</div></div>;
 }
 
+/**
+ * A few thin painted lines for Tinnitus care. `waves` starts tangled and settles, `lines` is already calm.
+ * The white of the page is part of the drawing, on the far side of the navy line.
+ */
+export function QuietLines({ name }: { name: 'waves' | 'lines' }) {
+  const wave = name === 'waves';
+  return <picture>
+    <source media="(max-width: 600px)" srcSet={publicAsset(`/images/mural/quiet-${name}-phone.webp`)} />
+    <img className={`quiet-lines quiet-${name}`} src={publicAsset(`/images/mural/quiet-${name}-wide.webp`)} alt="" width="1452" height={wave ? 170 : 110} loading={wave ? 'eager' : 'lazy'} />
+  </picture>;
+}
+
 /** Small painted spot behind a line symbol. */
 export function MuralPatch({ tone, children }: { tone: number; children: ReactNode }) {
   const name = ['aqua', 'pink', 'cobalt', 'green'][tone % 4];

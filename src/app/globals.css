@@ -1262,8 +1262,24 @@ body { padding-top:calc(var(--header-space) + 1px); }
   .mural-home .section-intro p,.mural-home .nearby-towns { max-width:none; }
   .mural-landscape { width:112vw; }
 }
+/* Tinnitus care: thin lines that settle from tangled to calm */
+.quiet-hero { position:relative; overflow-x:clip; --quiet:calc(170px * var(--xl)); padding-bottom:calc(var(--quiet) * .84); }
+.quiet-lines { position:absolute; left:-6px; width:calc(100% + 12px); max-width:none; height:var(--quiet); pointer-events:none; }
+.quiet-waves { bottom:-1px; }
+.quiet-hero+.tinnitus-guide { padding-top:36px; }
+/* The narrow tablet crop would cut her face in half. */
+@media (min-width:601px) and (max-width:1100px) { .quiet-hero .service-page-photo { object-position:88% 50%; } }
+.quiet-cta { --quiet:calc(110px * var(--xl)); --mural-ground:var(--mist); padding:calc(var(--quiet) * 1.5) 0 84px; }
+.quiet-cta .quiet-lines { top:-1px; }
+.tinnitus-guide:has(+.quiet-cta) { padding-bottom:64px; }
+@media (max-width:600px) {
+  .quiet-hero { --quiet:120px; }
+  .quiet-hero+.tinnitus-guide { padding-top:20px; }
+  .quiet-cta { --quiet:80px; padding:calc(var(--quiet) * 1.4) 0 48px; }
+  .tinnitus-guide:has(+.quiet-cta) { padding-bottom:36px; }
+}
 @media print {
-  .mural-edge,.mural-corner,.mural-shape,.mural-leaves,.mural-hill,.mural-heading-art,.mural-patch,.mural-landscape { display:none; }
+  .mural-edge,.mural-corner,.mural-shape,.mural-leaves,.mural-hill,.mural-heading-art,.mural-patch,.mural-landscape,.quiet-lines { display:none; }
   .directory-grid section { display:block; }
   .mural-band { margin-top:0; padding:24px 0; background:none; }
 }
