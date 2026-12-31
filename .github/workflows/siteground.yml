@@ -35,6 +35,11 @@ jobs:
         run: NEXT_PUBLIC_SITE_URL="https://$DOMAIN" npm run build
         env:
           ALLOW_INDEXING: ${{ vars.SITEGROUND_TARGET == 'live' }}
+      # A missed notice must never stop a publish.
+      - name: List changed pages
+        if: vars.SITEGROUND_TARGET == 'live'
+        continue-on-error: true
+        run: node scripts/indexnow.mjs changed > "$RUNNER_TEMP/changed.txt"
       - name: Upload
         env:
           SSH_KEY: ${{ secrets.SITEGROUND_SSH_KEY }}
@@ -46,3 +51,7 @@ jobs:
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           (umask 077; printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519)
           SG_PATH="www/$DOMAIN/public_html" bash scripts/deploy-siteground.sh
+      - name: Tell search engines
+        if: vars.SITEGROUND_TARGET == 'live'
+        continue-on-error: true
+        run: node scripts/indexnow.mjs send < "$RUNNER_TEMP/changed.txt"

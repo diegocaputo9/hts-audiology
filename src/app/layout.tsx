@@ -20,6 +20,9 @@ export const metadata: Metadata = {
   ...shareCard('Hearing & Tinnitus Solutions'),
 };
 
+/** The name search engines show above each result. */
+const siteData = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': pageUrl('/#website'), name: clinic.name, alternateName: ['HTS Audiology', 'htsaudiology.com'], url: pageUrl('/'), inLanguage: ['en', 'es'], publisher: { '@id': pageUrl('/#clinic') } };
+
 /** Clinic facts for search engines, taken from the same details the pages show. */
 const clinicData = {
   '@context': 'https://schema.org', '@type': 'MedicalClinic', '@id': pageUrl('/#clinic'),
@@ -48,5 +51,5 @@ const clinicData = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" suppressHydrationWarning style={{ '--press-duration': `${motionTiming.press * 1000}ms`, '--reveal-duration': `${motionTiming.reveal * 1000}ms`, '--scene-duration': `${motionTiming.scene * 1000}ms` } as CSSProperties}><body><noscript><style>{`.motion-heading-ink,.heading-follow,.provider-copy.heading-sequence>:not(.motion-heading){animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}`}</style></noscript><LanguageProvider><SiteMotion><a href="#main" className="skip-link"><T>Skip to content</T></a><Header /><main id="main">{children}</main><Footer /></SiteMotion></LanguageProvider><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(clinicData).replace(/</g, '\\u003c') }} /></body></html>;
+  return <html lang="en" suppressHydrationWarning style={{ '--press-duration': `${motionTiming.press * 1000}ms`, '--reveal-duration': `${motionTiming.reveal * 1000}ms`, '--scene-duration': `${motionTiming.scene * 1000}ms` } as CSSProperties}><body><noscript><style>{`.motion-heading-ink,.heading-follow,.provider-copy.heading-sequence>:not(.motion-heading){animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}`}</style></noscript><LanguageProvider><SiteMotion><a href="#main" className="skip-link"><T>Skip to content</T></a><Header /><main id="main">{children}</main><Footer /></SiteMotion></LanguageProvider><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([siteData, clinicData]).replace(/</g, '\\u003c') }} /></body></html>;
 }
