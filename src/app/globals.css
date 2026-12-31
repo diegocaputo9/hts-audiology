@@ -887,8 +887,8 @@ html[lang=es] .desktop-nav { gap:12px; }
 .scheduler-heading p { margin-top:8px; }
 .scheduler-heading .scheduler-language { color:var(--ink); }
 /* CounselEAR's own 35px grey title bar repeats our heading, so it sits above the visible window. */
-.scheduler-window { height:940px; overflow:hidden; border-block:1px solid var(--line); }
-.scheduler-window iframe { display:block; width:100%; height:975px; margin-top:-35px; border:0; }
+.scheduler-window { overflow:hidden; border-block:1px solid var(--line); }
+.scheduler-window iframe { display:block; width:100%; border:0; }
 .scheduler-footer { display:flex; flex-wrap:wrap; gap:12px 28px; padding:20px 28px 0; }
 .scheduler-footer .text-link { min-height:44px; margin-top:0; }
 .scheduler .scheduler-note { max-width:none; padding:16px 28px 24px; font-size:13px; line-height:1.7; color:var(--muted); }
@@ -897,8 +897,6 @@ html[lang=es] .desktop-nav { gap:12px; }
   .booking-visits h2,.scheduler h2 { font-size:26px; }
   .scheduler { margin-inline:-12px; }
   .scheduler-heading { padding:22px 20px 18px; }
-  .scheduler-window { height:1080px; }
-  .scheduler-window iframe { height:1115px; }
   .scheduler-footer,.scheduler .scheduler-note { padding-inline:20px; }
 }
 @media print { .scheduler { display:none; } }
@@ -1062,11 +1060,15 @@ body { padding-top:calc(var(--header-space) + 1px); }
 .scheduler-reviews .google-review-caption { font-size:15px; }
 .scheduler { container-type:inline-size; }
 .scheduler-window { transition:height var(--reveal-duration) var(--ease); }
-.scheduler-window iframe { height:calc(100% + 35px); }
-.scheduler-window[data-open=false] { height:500px; }
-@container (max-width:640px) { .scheduler-window[data-open=false] { height:575px; } }
-@container (max-width:480px) { .scheduler-window[data-open=false] { height:760px; } }
-@container (max-width:335px) { .scheduler-window[data-open=false] { height:890px; } }
+.scheduler-window { --window:940px; height:calc(var(--window) - var(--cut,0px)); }
+.scheduler-window iframe { height:calc(100% + 35px + var(--cut,0px)); margin-top:calc(-35px - var(--cut,0px)); }
+/* Clips just below the clinic box. The first visit starts 7px further down. */
+.scheduler-window[data-masked=true] iframe { clip-path:inset(calc(48px + var(--cut,0px)) 0 0); }
+@media (max-width:600px) { .scheduler-window { --window:1080px; } }
+.scheduler-window[data-open=false] { --window:500px; }
+@container (max-width:640px) { .scheduler-window[data-open=false] { --window:575px; } }
+@container (max-width:480px) { .scheduler-window[data-open=false] { --window:760px; } }
+@container (max-width:335px) { .scheduler-window[data-open=false] { --window:890px; } }
 @media (prefers-reduced-motion:reduce) { .scheduler-window { transition:none; } }
 .scheduler-next { padding:20px 28px 0; }
 .scheduler-next h3,.not-ready h3 { font-size:18px; font-weight:600; letter-spacing:-.02em; }
