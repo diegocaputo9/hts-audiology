@@ -1360,3 +1360,8 @@ body { padding-top:var(--header-gap); }
 
 /* Switching language: a short, soft crossfade. src/lib/steady-switch.ts keeps everything in place. */
 .is-switching-language::view-transition-old(root),.is-switching-language::view-transition-new(root) { animation-duration:.22s; }
+
+/* Earwax removal: the two contact buttons under the title. */
+.earwax-actions { margin-top:0; }
+.earwax-guide p+p { margin-top:14px; }
+@media (max-width:600px) { .earwax-actions { grid-template-columns:1fr; } }

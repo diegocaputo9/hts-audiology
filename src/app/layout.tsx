@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 /** Clinic facts for search engines, taken from the same details the pages show. */
 const clinicData = {
-  '@context': 'https://schema.org', '@type': 'MedicalBusiness', '@id': pageUrl('/#clinic'),
+  '@context': 'https://schema.org', '@type': 'MedicalClinic', '@id': pageUrl('/#clinic'),
   name: clinic.name, alternateName: 'Hurst Hearing', url: pageUrl('/'), telephone: '+1-970-444-2314', email: clinic.email,
   image: pageUrl('/images/hts-melton-share-v2.png'), logo: pageUrl('/images/logo.webp'),
   address: { '@type': 'PostalAddress', streetAddress: clinic.address, addressLocality: 'Pagosa Springs', addressRegion: 'CO', postalCode: '81147', addressCountry: 'US' },
@@ -33,6 +33,10 @@ const clinicData = {
   ],
   hasMap: 'https://www.google.com/maps/search/?api=1&query=2343A+Eagle+Drive+Pagosa+Springs+CO+81147',
   areaServed: ['Pagosa Springs', ...nearbyTowns],
+  availableService: [
+    ['MedicalTest', 'Hearing evaluation', '/hearing/'], ['MedicalProcedure', 'Hearing aid fitting and repair', '/hearing/'], ['MedicalProcedure', 'Earwax removal', '/earwax-removal/'],
+    ['MedicalTherapy', 'Tinnitus treatment', '/tinnitus/'], ['MedicalTherapy', 'Lenire tinnitus treatment', '/tinnitus/'], ['MedicalProcedure', 'Custom hearing protection', '/hearing/'],
+  ].map(([type, name, path]) => ({ '@type': type, name, url: pageUrl(path) })),
   // Only what the Our people page already says about him.
   employee: {
     '@type': 'Person', '@id': pageUrl('/about/#robert-melton'), name: 'Dr. Robert Melton', honorificSuffix: 'AuD', jobTitle: 'Doctor of Audiology',

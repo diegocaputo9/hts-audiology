@@ -114,6 +114,10 @@ The five-question tinnitus check-in is an original wellness reflection, not the 
 
 No patient accounts, database, medical uploads, automatic clinical result delivery, analytics or ad pixels exist. No Supabase service is required. The automatically loaded Google map is an external service disclosed in the website notice. Website privacy copy does not substitute for the practice's approved Notice of Privacy Practices. Any future collection or delivery of identifiable clinical information requires a separately approved architecture and vendor review; do not label the site HIPAA certified or treat anonymity alone as a compliance determination.
 
+### Search work, December 31, 2026
+
+`/earwax-removal/` (and `/es/`) is the first page made for one service people search for. It uses only wording the clinic already approved. Search descriptions in `page-info.ts` name the service and Pagosa Springs, and `layout.tsx` lists the services for search engines. Keep every new service page to approved facts, link it from All services, and add it to `publicPaths`. Do not make near copies of a page for nearby towns; Google treats those as spam.
+
 ### Dr. Melton's answers, December 29, 2026
 
 - Longer content (tinnitus guide, hearing aids, service directory, team, insurance, SMS terms) lives in `src/lib/care-content.json` and renders from `src/components/care-content.tsx`. Every English string needs an entry in `es.json`.

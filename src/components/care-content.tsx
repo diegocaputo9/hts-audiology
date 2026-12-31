@@ -1,9 +1,10 @@
 import { T, EmergencyText, LocalizedElement, LocalizedLink as Link } from '@/components/language';
 import { ArrowUpRight, AudioLines, Brain, Droplets, Ear, Medal, Orbit, Phone, Plus, ShieldCheck, TriangleAlert, Video, Volume2, Waves } from 'lucide-react';
-import { clinic } from '@/lib/clinic';
+import { clinic, nearbyTowns } from '@/lib/clinic';
 import { publicAsset } from '@/lib/public-asset';
 import content from '@/lib/care-content.json';
 import { MuralPatch } from './mural';
+import { SuddenLossNote } from './sudden-loss-note';
 import { Reveal } from './motion-parts';
 import { GoogleReviews } from './social-proof';
 import { ReviewCarousel } from './review-carousel';
@@ -46,8 +47,18 @@ const serviceIcons = [Ear, AudioLines, Waves, Droplets, ShieldCheck, Orbit, Volu
 const serviceTones = [0, 1, 2, 3, 1, 0, 3, 2, 0, 1];
 
 export function ServiceDirectory() {
-  return <div className="container service-directory"><p className="guide-lead"><T>We care for children, teens, adults, older adults, and Veterans, including patients with special communication or accessibility needs.</T></p>
+  return <div className="container service-directory"><p className="guide-lead"><T>From our clinic in Pagosa Springs, we care for children, teens, adults, older adults, and Veterans, including patients with special communication or accessibility needs.</T></p>
     <div className="directory-grid">{content.directory.map((item, index) => { const Icon = serviceIcons[index]; return <section key={item.id} id={item.id}><MuralPatch tone={serviceTones[index]}><Icon size={26} /></MuralPatch><div><h2><T>{item.title}</T></h2><p><T>{item.text}</T></p>{item.list.length > 0 && <ul className="plain-list">{item.list.map(entry => <li key={entry}><T>{entry}</T></li>)}</ul>}{item.href ? <Link className="text-link" href={item.href}><T>{item.label}</T> <ArrowUpRight size={16} /></Link> : <a className="text-link" href={clinic.phoneHref}><Phone size={15} aria-hidden="true" /><T>Call to ask about this</T></a>}</div></section>; })}</div></div>;
+}
+
+/** Built only from wording the clinic already approved for its earwax card, directory and contact details. */
+export function EarwaxGuide() {
+  return <div className="container tinnitus-guide earwax-guide">
+    <section className="guide-split"><h2><T>When hearing feels muffled</T></h2><div><p><T>Sometimes hearing feels muffled simply because of wax buildup in the ear canal. Professional earwax removal is a quick, gentle way to help optimal sound come through more clearly.</T></p><p><T>If you notice muffled hearing or a blocked feeling, let the team check your ears and discuss whether wax removal is appropriate for you.</T></p><SuddenLossNote /></div></section>
+    <section className="guide-split"><h2><T>What your visit may include</T></h2><ul className="plain-list">{['Ear canal examination', 'Removal of impacted wax', 'Lighted curette removal or irrigation', 'Preventive care for hearing aid users', 'Guidance on proper ear care'].map(item => <li key={item}><T>{item}</T></li>)}</ul></section>
+    <section className="guide-split"><h2><T>Do you wear hearing aids?</T></h2><div><p><T>We offer preventive ear care for hearing aid users, along with cleaning and repairs. We also service hearing aids purchased elsewhere.</T></p><Link className="text-link" href="/hearing/"><T>Hearing care</T> <ArrowUpRight size={16} /></Link></div></section>
+    <section className="guide-split"><h2><T>Come see us in Pagosa.</T></h2><div><p>{clinic.name}<br />{clinic.address}<br />{clinic.city}</p><p><T>Monday to Thursday</T>: <T>8:30 to 12 & 1 to 4:30</T><br /><T>Friday</T>: <T>8 to 12</T></p><p><T>People drive in from all over, including</T> {nearbyTowns.slice(0, -1).join(', ')} <T>and</T> {nearbyTowns.at(-1)}.</p><a className="text-link" href={clinic.directions} target="_blank" rel="noopener noreferrer"><T>Get directions </T><ArrowUpRight size={16} /></a></div></section>
+  </div>;
 }
 
 export function TeamSection() {

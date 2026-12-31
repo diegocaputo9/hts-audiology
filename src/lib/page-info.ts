@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { services } from './clinic';
 import { translateText, type Language } from './i18n/translate';
 import { pageNames } from './page-names';
 import { alternates, shareCard } from './site';
@@ -10,7 +9,10 @@ export const pageTitles: Record<string, string> = contentPages;
 /** Search result descriptions, reusing copy already on each page. */
 const pageDescriptions: Record<string, string> = {
   about:'Meet Dr. Robert Melton, Doctor of Audiology in Pagosa Springs, Colorado, and the team at Hearing & Tinnitus Solutions, formerly Hurst Hearing.',
-  hearing:services.hearing.intro, tinnitus:services.tinnitus.intro, cognition:services.cognition.intro,
+  hearing:'Hearing exams, hearing aid fitting and repair, earwax removal, and custom hearing protection with Dr. Robert Melton, Doctor of Audiology in Pagosa Springs, Colorado.',
+  tinnitus:'Tinnitus evaluation and treatment with Dr. Robert Melton in Pagosa Springs, Colorado, including sound therapy, Lenire®, Oto, and Tinnitus Retraining Therapy.',
+  cognition:'How hearing connects with attention and conversation, what research can tell us, and where to start with Dr. Robert Melton in Pagosa Springs, Colorado.',
+  'earwax-removal':'Professional earwax removal at Hearing & Tinnitus Solutions in Pagosa Springs, Colorado. Dr. Robert Melton and team check your ears first. Call (970) 444 2314.',
   resources:'Helpful details, simple next steps, and answers to the questions we hear most.',
   services:'Hearing evaluations, hearing aids, tinnitus care, earwax removal, custom protection, Veterans care, and telehealth in Pagosa Springs, Colorado.',
   'terms-and-conditions':'Terms for text messages from Hearing and Tinnitus Solutions, P.C., including how to opt in, opt out, and get help.',

@@ -11,7 +11,7 @@ export const allowIndexing = process.env.ALLOW_INDEXING === 'true';
 export const pageUrl = (path = '/') => `${siteUrl}${path}`;
 export const homeDescription = 'Personal hearing and tinnitus care with Dr. Robert Melton, AuD in Pagosa Springs, Colorado. Hearing evaluations, hearing aids, ear cleaning, and tinnitus management.';
 /** Pages worth listing in search results. */
-export const publicPaths = ['/', '/about/', '/hearing/', '/tinnitus/', '/cognition/', '/services/', '/resources/', '/contact/', '/book/', '/assessment/', '/privacy/', '/terms-and-conditions/', '/accessibility/'];
+export const publicPaths = ['/', '/about/', '/hearing/', '/tinnitus/', '/cognition/', '/services/', '/earwax-removal/', '/resources/', '/contact/', '/book/', '/assessment/', '/privacy/', '/terms-and-conditions/', '/accessibility/'];
 
 /** Tells search engines that a page exists in both languages. */
 export function alternates(path = '/', language: Language = 'en') {
