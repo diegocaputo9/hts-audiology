@@ -1,0 +1,33 @@
+name: Update Google rating
+# Every Monday: check that Google answers, then publish the site again with the current rating and count.
+# Off until the repository variable GOOGLE_LOCATION is set. If this fails, GitHub emails the owner and the site stays as it is.
+on:
+  schedule:
+    - cron: '17 13 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  update:
+    if: vars.GOOGLE_LOCATION != ''
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      # GitHub pauses scheduled runs after 60 quiet days. Enabling this one again keeps it running.
+      - run: gh workflow enable google-rating.yml
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/google-rating.mjs --required
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          GOOGLE_LOCATION: ${{ vars.GOOGLE_LOCATION }}
+      - run: |
+          gh workflow run pages.yml --ref main
+          gh workflow run siteground.yml --ref main

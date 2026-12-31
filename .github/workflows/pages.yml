@@ -25,6 +25,13 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm test
+      - name: Read Google rating
+        run: node scripts/google-rating.mjs
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          GOOGLE_LOCATION: ${{ vars.GOOGLE_LOCATION }}
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /hts-audiology

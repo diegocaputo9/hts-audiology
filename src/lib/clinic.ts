@@ -16,8 +16,11 @@ export const clinic = {
   screening: 'https://www.shoeboxonline.com/hursthearing/',
   socials: { facebook: 'https://www.facebook.com/htsaudiology/', instagram: 'https://www.instagram.com/hts_audiology/' },
   googleBusiness: 'https://share.google/HoPhoRzbIrXpUcseP',
-  // Read from the clinic's public Google listing. This is a dated snapshot, not a live API feed.
-  googleReviewSnapshot: { rating: '5.0', count: 250, asOf: 'Dec 29, 2026' },
+  // Published builds read these from Google (scripts/google-rating.mjs). The saved numbers, last read from
+  // the public listing on December 31, 2026, show when Google is not connected or does not answer.
+  googleReviewSnapshot: process.env.NEXT_PUBLIC_GOOGLE_COUNT
+    ? { rating: process.env.NEXT_PUBLIC_GOOGLE_RATING || '5.0', count: Number(process.env.NEXT_PUBLIC_GOOGLE_COUNT), asOf: process.env.NEXT_PUBLIC_GOOGLE_AS_OF || '' }
+    : { rating: '5.0', count: 250, asOf: 'December 2026' },
 };
 
 export const nearbyTowns = ['Bayfield', 'South Fork', 'Del Norte', 'Creede', 'Monte Vista', 'Alamosa', 'Dulce', 'Chama'];

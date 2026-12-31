@@ -592,7 +592,7 @@ html { scroll-padding-top:94px; }
 .google-reviews-link { display:inline-flex; flex-direction:column; align-items:flex-start; gap:3px; line-height:1.5; }
 .google-review-score { display:flex; align-items:center; gap:9px; }
 .google-review-score strong { font-size:19px; font-weight:600; letter-spacing:-.02em; }
-.google-review-stars { display:flex; gap:2px; color:#8f6828; }
+.google-review-stars { display:flex; gap:2px; color:#e0a100; }
 .google-review-caption { display:flex; flex-direction:column; gap:1px; font-size:13px; }
 .google-review-caption>span { display:flex; align-items:center; gap:7px; }
 .google-review-caption small { color:var(--muted); font-size:13px; }
