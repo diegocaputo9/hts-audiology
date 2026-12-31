@@ -15,7 +15,7 @@ const pageDescriptions: Record<string, string> = {
   services:'Hearing evaluations, hearing aids, tinnitus care, earwax removal, custom protection, Veterans care, and telehealth in Pagosa Springs, Colorado.',
   'terms-and-conditions':'Terms for text messages from Hearing and Tinnitus Solutions, P.C., including how to opt in, opt out, and get help.',
   contact:'Call, email, or visit Hearing & Tinnitus Solutions at 2343A Eagle Drive, Pagosa Springs, Colorado.',
-  book:'See what each visit costs, choose an open day, and send your request to our team.',
+  book:'Pick a visit and an open day, then send your request to our team.',
   privacy:'How this website handles information, how customer care messages work, and how to contact the practice about your privacy.',
   accessibility:'We want this website to be useful and approachable, however you browse.',
 };

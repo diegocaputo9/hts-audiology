@@ -8,7 +8,7 @@ import { PrintHeader } from './print-header';
 import { GoogleReviews } from './social-proof';
 import { SuddenLossNote } from './sudden-loss-note';
 
-/** The clinic's own CounselEAR request page comes first, then calling or texting, then visit prices (Diego, December 31, 2026). This site never receives what is entered there. */
+/** The clinic's own CounselEAR request page comes first, then calling or texting, then the two visits (Diego, December 31, 2026). This site never receives what is entered there. */
 export function BookingScheduler() {
   const { language } = useLanguage();
   // CounselEAR's first step is short and its calendar is tall. Its page cannot report its height, but
@@ -47,7 +47,7 @@ export function BookingScheduler() {
     document.addEventListener('focusin', check);
     return () => { window.removeEventListener('blur', blurred); document.removeEventListener('focusin', check); };
   }, []);
-  return <div className="booking-grid"><PrintHeader title="Visit prices" />
+  return <div className="booking-grid"><PrintHeader title="Your visit" />
     <div className="booking-main">
     <section id="request" className="scheduler" aria-labelledby="scheduler-title">
       <div className="scheduler-heading"><div className="scheduler-reviews"><GoogleReviews /></div><h2 id="scheduler-title"><T>Request your appointment</T></h2><p><T>Choose a visit, then a day marked available. Your request goes directly to the clinic.</T></p><p><T>If this month shows no available days, use the arrow beside the month to see the next one, or call us.</T></p>
@@ -64,12 +64,12 @@ export function BookingScheduler() {
     <section className="booking-visits" aria-labelledby="visit-types">
       <h2 id="visit-types"><T>Two ways to start.</T></h2>
       {visitTypes.map(visit => <article className="visit-type" key={visit.title}>
-        <div className="visit-type-heading"><h3><T>{visit.title}</T></h3><strong>{visit.price}</strong></div>
+        <div className="visit-type-heading"><h3><T>{visit.title}</T></h3></div>
         <p className="visit-type-length"><T>60 minutes with Dr. Melton</T></p>
         <p><T>{visit.summary}</T></p>
         <ul>{visit.details.map(detail => <li key={detail}><T>{detail}</T></li>)}</ul>
       </article>)}
-      <p><T>If tinnitus is your main concern, the hearing and tinnitus price applies even when you choose a hearing evaluation.</T></p>
+      <p><T>If ringing or other sounds are your main concern, choose the tinnitus evaluation.</T></p>
       <p><T>Visits are by appointment. Current patients may drop off hearing aids during business hours.</T></p>
       <div className="not-ready"><h3><T>Not ready yet?</T></h3><p><T>Start with our free online hearing screening.</T></p><a className="text-link" href={clinic.screening} target="_blank" rel="noopener noreferrer"><T>Start the hearing screening </T><ArrowUpRight size={16} aria-hidden="true" /></a></div>
     </section>

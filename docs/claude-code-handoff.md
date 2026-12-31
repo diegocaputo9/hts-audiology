@@ -90,7 +90,7 @@ Then open http://localhost:3001/hts-audiology/. Stop your own preview server whe
 | `src/components/service-details.tsx` | Five service families, detailed lists and smooth native disclosures |
 | `src/components/liquid-sound.tsx` | Silent interactive sound sculpture with pause and reduced-motion behavior |
 | `src/components/assessment.tsx`, `src/lib/check-in.mjs` | Original wellness reflection, feedback, chart, score and printable summary |
-| `src/components/booking-scheduler.tsx` | Visit prices and the embedded CounselEAR request calendar |
+| `src/components/booking-scheduler.tsx` | The two visits and the embedded CounselEAR request calendar |
 | `src/components/contact-message.tsx` | Native contact dialog and visitor email-app draft |
 | `src/components/language.tsx`, `src/lib/i18n/es.json` | Complete English/Spanish interface and accessibility strings |
 | `src/lib/clinic.ts` | Clinic details, service-page copy, FAQs, social and Google profile links |
@@ -108,7 +108,7 @@ English is the default; Spanish covers the entire website including the question
 
 The contact dialog prepares a draft in the visitor's email app. It has name, email and message fields, native validation, focus handling, close control and a copy fallback. The visitor sends the message. Do not imply the website has sent it, or silently connect a backend.
 
-The booking page shows the clinic’s two published visit prices beside its own CounselEAR request calendar (`clinic.schedulerEmbed`), the same public page the current website embeds. CounselEAR receives what visitors enter; this site does not receive or store it. The frame is cross origin, so its inner colors can only change in CounselEAR. CounselEAR's first box is its location step, which does nothing for a clinic with one location; Diego asked to mask it (December 31, 2026). `booking-scheduler.tsx` crops it on the visit and calendar steps, then shows the whole page again, because the later steps scroll inside the frame and must never be hidden. Our own plain title above the frame (`.scheduler-clinic`) gives the clinic name, address and phone instead. If CounselEAR changes its layout, recheck the crop. Prices live in `visitTypes` in `src/lib/clinic.ts` and must match CounselEAR. Never submit a test request: it reaches the real clinic.
+The booking page shows the clinic’s two visits, without prices, beside its own CounselEAR request calendar (`clinic.schedulerEmbed`), the same public page the current website embeds. CounselEAR receives what visitors enter; this site does not receive or store it. The frame is cross origin, so its inner colors can only change in CounselEAR. CounselEAR's first box is its location step, which does nothing for a clinic with one location; Diego asked to mask it (December 31, 2026). `booking-scheduler.tsx` crops it on the visit and calendar steps, then shows the whole page again, because the later steps scroll inside the frame and must never be hidden. Our own plain title above the frame (`.scheduler-clinic`) gives the clinic name, address and phone instead. If CounselEAR changes its layout, recheck the crop. Dr. Melton asked on December 31, 2026 to remove all pricing; it is discussed in the office. Do not put prices back on the site. Never submit a test request: it reaches the real clinic.
 
 The five-question tinnitus check-in is an original wellness reflection, not the validated Tinnitus Functional Index. Phone uses a native 0–10 slider with every level marked; desktop uses discrete ratings. The slider's starting position is not an answer until deliberate interaction, including an intentional zero. Results include per-answer feedback, a chart, priority areas including ties, a booking CTA and print/save action. The reflection score is the average rating multiplied by ten. Do not add clinical severity labels or claim diagnosis. Answers are temporary component state and are not submitted, emailed or saved.
 
@@ -121,7 +121,7 @@ No patient accounts, database, medical uploads, automatic clinical result delive
 - Texting was not active on December 30, 2026, but Diego asked for the "call or text" wording and `sms:` links now. Ask him whether texting works before any launch. Do not use the team photo on the site.
 - The TFI is copyrighted by Oregon Health & Science University. Dr. Melton has asked for permission. Keep the original reflection until written permission arrives.
 - Clinic email shown on the site is `vikkij@htsaudiology.com` (Diego, December 29, 2026). Do not bring back the former general address. Portrait names were confirmed by Diego. Team order is the staff’s own request: Vikki, Davin and Rebekah in the top row because they are in the office, then Rachel, Brandye and Jack. Keep three across down to 601px. Brandye’s photo arrived December 30, 2026. Jack, the clinic dog, uses the title and wording from the clinic's own flyer; do not call him a certified therapy dog unless the clinic confirms it.
-- Home visits are limited to the 81147 area as needed. Coverage: Medicare, Medicaid, VA Community Care Network; most commercial plans are out of network.
+- Home visits are limited to the 81147 area as needed. Coverage: Medicaid and the VA Community Care Network; most commercial plans are out of network. For Medicare the clinic is a nonparticipating provider (Dr. Melton, December 31, 2026): patients pay at the visit and Medicare reimburses them directly for covered services.
 - Never put patient records or completed questionnaires in this public repository.
 
 ## Design decisions to preserve
@@ -151,7 +151,7 @@ The bar has one fixed size and is `position:sticky`. It looks taller at the top 
 
 Write only `backdrop-filter`; the build adds the Safari prefix. A hand written `-webkit-` line placed after it makes the build drop the version Chrome needs.
 
-Dr. Melton approved the sudden hearing loss warning on December 29, 2026; it shows in the earwax card and on Book, word for word. On Book it sits under the calendar and the phone box; keep it, it is a safety note. He also suggested removing the $90 Medicare wording, which is gone. Confirm any new coverage or price wording with him before adding it. Diego confirmed on December 29, 2026 that the clinic is fine with the Google reviews being shown.
+Dr. Melton approved the sudden hearing loss warning on December 29, 2026; it shows in the earwax card and on Book, word for word. On Book it sits under the calendar and the phone box; keep it, it is a safety note. Confirm any new coverage or price wording with him before adding it. Diego confirmed on December 29, 2026 that the clinic is fine with the Google reviews being shown.
 
 ### Current heading and content sequence
 
@@ -161,7 +161,7 @@ Dr. Melton approved the sudden hearing loss warning on December 29, 2026; it sho
 | Home tinnitus title | First two lines retain 120ms desktop / 80ms phone offsets. Pause 160ms after the second line finishes, then reveal “we’re here to listen.” Supporting text, CTA, note and sculpture begin fading as this final line starts, not after it finishes |
 | Our People first title | “Real people.” then a 160ms pause after completion, then “Personal care.” The description, Dr. Melton's portrait and his bio fade upward 16px together after the heading |
 | Contact first title | “We’re here” then a 160ms pause after completion, then “to hear you.” Description, buttons, map and the next visit section reveal together after the heading |
-| Book first title | Existing primary mask remains; description, prices and calendar follow it |
+| Book first title | Existing primary mask remains; description, calendar and visits follow it |
 | Other titles | Hero, expertise, primary service cards introduction, location, closing CTA, care-page main titles, resources, privacy and accessibility remain static. Broader section reveals, scroll depth and pinned scenes were tried in December 2026 and rejected by Diego; do not reintroduce them |
 
 Diego rejected showing the subtitle or portrait before the title finishes (December 29, 2026). On Our People, Contact and Book, `.page-sequence` holds waiting content at 0.2% opacity instead of 0, so Lighthouse counts it as painted at first paint. The score therefore does not include the designed wait of about 2 seconds; with opacity 0, Contact scored about 18 points lower.
@@ -180,7 +180,7 @@ Above 800px, the map sits to the right of the opening contact copy. On smaller s
 
 The clinic's site and user-supplied copy are the main sources. `docs/credentials-and-service-sources.md` records qualifications and supported services; `docs/check-in-sources.md` records the reflection boundaries. Do not infer a new clinical service from another practice's marketing page alone.
 
-Robert Melton's published credentials include AuD from Auburn, CH-TM, TRT training and Lenire/Oto provider training. CH-TM must not be inflated into general ABA board certification. The generic ABA footer image links to the certificate program. ADA membership and general board certification were not confirmed. The user explicitly said to omit the Ida Institute tinnitus course badge because completion was unconfirmed. Whether Dr. Hurst currently sees patients also remains to be confirmed.
+Robert Melton's published credentials include AuD from Auburn, CH-TM, TRT training and Lenire/Oto provider training. CH-TM must not be inflated into general ABA board certification. The generic ABA footer image links to the certificate program. ADA membership and general board certification were not confirmed. The user explicitly said to omit the Ida Institute tinnitus course badge because completion was unconfirmed. Dr. Hurst does not see patients (Dr. Melton, December 31, 2026); her section on Our People is history only.
 
 Named provider portraits come from real practice materials. Generated consultation, care and reception scenes are illustrative, not actual staff or patients. The user removed the visible hero AI label; preserve provenance in the notice and source records instead. Do not fabricate staff identities, testimonials or medical outcomes. Keep the three distinct service-tab images. The home hero is Dr. Melton's real portrait (`robert-melton-portrait-*.webp`).
 
@@ -200,7 +200,7 @@ Authoritative shared values are in `src/lib/clinic.ts`:
 - Instagram: https://www.instagram.com/hts_audiology/
 - Exact Google Business Profile link: https://share.google/HoPhoRzbIrXpUcseP
 - Google display shows month and year only (Diego, December 31, 2026) and must be refreshed at least monthly. Published builds read the rating and count through `scripts/google-rating.mjs`, and `google-rating.yml` republishes every Monday. Both stay off until the repository secrets `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`, `GOOGLE_LOCATION` and the variable `GOOGLE_RATING=on` exist (`scripts/connect-google.mjs` stores them after Diego signs in); until then the saved numbers in `clinic.ts` show and need a manual update. Never commit data read from the Google API.
-- The home reviews section is a looping row of cards (`googleReviews`, `review-carousel.tsx`) with exact public Google wording, reviewer names and profile pictures. Diego chose names and pictures on December 29, 2026. Keep details about anyone's care out, show no counter, and remove a reviewer on request (entry plus `public/images/reviewers` picture). Dr. Melton should approve this before launch.
+- The home reviews section is a looping row of cards (`googleReviews`, `review-carousel.tsx`) with exact public Google wording, reviewer names and profile pictures. Diego chose names and pictures on December 29, 2026. Keep details about anyone's care out, show no counter, and remove a reviewer on request (entry plus `public/images/reviewers` picture). Dr. Melton approved this on December 31, 2026.
 - Complimentary screening: https://www.shoeboxonline.com/hursthearing/
 - Design credit: “Website by diegocaputo.com”. Final branding can be discussed later.
 
@@ -258,10 +258,10 @@ Keep these separate from already implemented features:
 - Confirm the clinic's scheduling/records software and supported integration before building online booking. Desired future features include real patient slot selection, automatic reservation, staff calendar access and the ability to block availability. Provider types, durations, new/existing patient rules, buffers, holidays, time zone, cancellation rules, reminders and staff permissions still need decisions.
 - Decide whether to keep the original reflection or implement licensed clinical TFI. Obtain the actual authorized blank instrument, scoring guide, approved wording, fictional sample results and applicable license before replacing it. Automatic result transmission is not implemented.
 - Obtain clinic-approved Notice of Privacy Practices and current intake forms with secure return instructions. Do not copy another clinic's policy or invent download links.
-- Confirm bios, staff roles, Dr. Hurst's current patient role, credentials/badge permissions, services, hearing-aid brands, patient ages, insurance/payment/financing details, access information, hours and geographic coverage.
+- Confirm bios, staff roles, credentials/badge permissions, services, hearing-aid brands, patient ages, insurance/payment/financing details, access information, hours and geographic coverage.
 - Obtain approved high-quality provider, staff and clinic photographs, real footage and original branding. Existing generated scenes are placeholders where approved real media is unavailable.
 - Have Dr. Melton review clinical wording and Spanish, especially tinnitus options, Lenire/Oto, cognition, reflection feedback and urgent symptoms.
-- Dr. Melton still needs to approve showing reviewer names and pictures before launch; patient written permission is the safe standard. No fabricated reviews.
+- Dr. Melton approved the Google reviews as shown on December 31, 2026. Remove a reviewer on request. No fabricated reviews.
 - Agree on domain/DNS/email access, final hosting, launch date, budget, maintenance ownership and search submission. Search-engine or web-filter categorization work is not done, and cannot guarantee indexing, safety ratings or access through every firewall.
 
 ## Working style and decision history

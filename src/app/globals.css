@@ -873,14 +873,13 @@ html[lang=es] .header-cta { position:relative; }
 }
 @media print { .phone-action-bar { display:none !important; } }
 
-/* Booking: the clinic's CounselEAR calendar first, visit prices beside it */
+/* Booking: the clinic's CounselEAR calendar first, the two visits beside it */
 .booking-visits h2,.scheduler h2 { font-size:calc(30px * var(--xl)); letter-spacing:-.03em; }
 .booking-visits p,.booking-visits li,.scheduler-heading p { color:var(--muted); }
 .booking-visits>p { margin-top:18px; }
 .visit-type { padding-block:26px; border-bottom:1px solid var(--line); }
 .visit-type-heading { display:flex; align-items:baseline; justify-content:space-between; gap:20px; }
 .visit-type-heading h3 { font-size:calc(20px * var(--xl)); font-weight:600; letter-spacing:-.02em; }
-.visit-type-heading strong { font-size:calc(24px * var(--xl)); font-weight:600; color:var(--teal); font-variant-numeric:tabular-nums; }
 .booking-visits .visit-type-length { font-size:13px; margin:2px 0 12px; }
 .visit-type ul { list-style:none; padding:0; margin:10px 0 0; display:grid; gap:8px; }
 .visit-type li { padding-left:16px; position:relative; }
@@ -1091,7 +1090,6 @@ body { padding-top:var(--header-gap); }
 .cost-note h3 { font-size:22px; font-weight:500; letter-spacing:-.025em; }
 .cost-note p { margin-top:8px; font-size:16px; line-height:1.8; color:var(--muted); }
 .cost-note .text-link { margin-top:10px; }
-.directory-prices { margin-left:26px; }
 .nearby-towns { max-width:760px; margin:-18px 0 44px; font-size:16px; line-height:1.8; color:var(--muted); }
 .credential-badge-aba span { max-width:150px; line-height:1.4; }
 @media (max-width:600px) {
@@ -1255,7 +1253,6 @@ body { padding-top:var(--header-gap); }
   .directory-grid section>div>* { grid-column:1/-1; justify-self:start; }
   .directory-grid section>div>h2 { grid-column:2; align-self:center; margin-bottom:0; }
   .directory-grid section>div>h2+p { margin-top:14px; }
-  .directory-grid .directory-prices { margin-left:0; }
   .mural-visit h2 { font-size:30px; }
   .visit-steps { margin-top:24px; }
   .mural-cta { --edge:110px; padding-block:calc(var(--edge) * 1.3) 48px; }
@@ -1315,7 +1312,7 @@ body { padding-top:var(--header-gap); }
   .service-page-frame .corner-leaves { left:-10px; bottom:-14px; width:77px; }
   .page-cta .corner-leaves { inset:-16px -8px auto auto; width:56px; }
 }
-/* Book: mountains beside the title. Phones stay plain so prices and booking come first. */
+/* Book: mountains beside the title. Phones stay plain so booking comes first. */
 .mural-art-peaks { width:clamp(260px,42vw,calc(700px * var(--xl))); }
 .mural-art-leaf { width:clamp(260px,38vw,calc(620px * var(--xl))); }
 /* Tinnitus check in: quiet lines behind the card */

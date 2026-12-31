@@ -10,7 +10,7 @@ The website is a complete static marketing build. Medical information and provid
 - Supply the practice-approved Notice of Privacy Practices and current intake forms, with secure return instructions. The website privacy page is distinct from this clinical notice.
 - Supply a scheduling provider and access/configuration before adding live availability. The current site’s Book Appointment link points to an internal `#bookappt` anchor, so no real scheduling integration could be carried over. The included day planner never claims to reserve a time.
 - The full Tinnitus Functional Index is copyrighted by OHSU. Obtain the necessary permission and clinician-approved form/results specification before implementing it. The shipped five-question reflection is original and intentionally does not use TFI branding, thresholds, or claims of validation.
-- Confirm whether Dr. Hurst currently sees patients before adding availability or appointment booking for her. Her profile describes the founding history already published by the practice.
+- Dr. Hurst does not see patients. Never add availability or booking for her. Her profile describes the founding history already published by the practice.
 - Replace the stationary still-image crossfade edit with approved filmed or AI-generated motion footage if the complete 4K patient journey described in the brief is required. Higgsfield was not connected for this build.
 - Confirm the final domain and switch off review indexing restrictions only at public launch.
 

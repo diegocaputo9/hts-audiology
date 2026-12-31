@@ -31,16 +31,16 @@ export const careButton = { hearing: 'Book a hearing exam', tinnitus: 'Book a ti
 /** Approved word for word by Dr. Melton, December 29, 2026. */
 export const suddenLossWarning = 'If your hearing dropped suddenly, over hours or a few days, don’t wait for an appointment and don’t assume it’s wax. Get medical care the same day.';
 
-// Prices match the clinic's CounselEAR page. Coverage wording is from Dr. Melton's answers, December 29, 2026.
+// No prices anywhere on the site: they are discussed in the office. Medicare wording follows Dr. Melton's message. Both December 31, 2026.
 export const visitTypes = [
-  { title: 'Hearing evaluation', price: '$160', summary: 'Let’s find out what you’re hearing, what you’re missing, and what will help. You’ll leave with clear answers and a plan. Bring someone you love to talk with.', details: [
-    'We are a Medicare and Medicaid provider and part of the VA Community Care Network.',
+  { title: 'Hearing evaluation', summary: 'Let’s find out what you’re hearing, what you’re missing, and what will help. You’ll leave with clear answers and a plan. Bring someone you love to talk with.', details: [
+    'With Medicare, you pay at your visit and Medicare reimburses you directly for covered services. We are a nonparticipating provider.',
+    'We are a Medicaid provider and part of the VA Community Care Network.',
     'Most commercial plans are out of network. We give you an itemized statement to submit for possible reimbursement.',
     'If more testing is needed, we discuss any added cost with you first.',
   ] },
-  { title: 'Hearing and tinnitus evaluation', price: '$250', summary: 'A comprehensive evaluation when ringing or other sounds are your main concern.', details: [
+  { title: 'Hearing and tinnitus evaluation', summary: 'A comprehensive evaluation when ringing or other sounds are your main concern.', details: [
     'Coverage depends on your insurance plan. Call us with any questions.',
-    'Any balance left after insurance adjustments is collected later.',
   ] },
 ] as const;
 
@@ -79,7 +79,7 @@ export const services = {
 
 export const faqs = [
   ['What can I expect at my first appointment?', 'You will discuss your hearing concerns and listening goals, have your hearing and ear health evaluated as appropriate, and review the findings with your provider. Bring a list of medications, any previous hearing tests, and your current hearing aids if you use them.'],
-  ['Do I need a referral?', 'Referral and coverage requirements depend on your insurance plan. We are a Medicare and Medicaid provider and part of the VA Community Care Network. For most commercial plans we are out of network and give you an itemized statement to submit for possible reimbursement. Call us with any questions.'],
+  ['Do I need a referral?', 'Referral and coverage requirements depend on your insurance plan. We see patients with Medicare as a nonparticipating provider, so you pay at your visit and Medicare reimburses you directly for covered services. We are a Medicaid provider and part of the VA Community Care Network. For most commercial plans we are out of network and give you an itemized statement to submit for possible reimbursement. Call us with any questions.'],
   ['Can you help with ringing in my ears?', 'Yes. Dr. Melton offers tinnitus evaluation and management, including sound therapy, hearing technology, and other options when appropriate. An appointment is the best way to explore what may suit your needs.'],
   ['Do you offer home visits or telehealth?', 'Yes. Telehealth is available for many services when clinically appropriate, and home visits can be arranged as needed in the 81147 area. Call the team to discuss which format suits you.'],
   ['Can I bring someone with me?', 'Yes, please do. A familiar voice can help during your hearing evaluation, and a partner, family member, friend, or caregiver can share useful observations and support you as you make decisions.'],

@@ -330,7 +330,7 @@ At 600px and below the landing page was tightened for one handed phone use (Dieg
 
 ### Booking page, December 2026
 
-`/book/` opens with the clinic's CounselEAR calendar right after the title, because online booking is the first choice (Diego, December 31, 2026). Call or text and then the sudden hearing loss warning sit under it, and visit prices are on the right (stacked last below 1000px). Never put a phone button above the calendar in the page. The calendar sits in a bordered panel with our heading, a Spanish note, a new tab link and a phone link. CounselEAR's 35px grey title bar is positioned out of view because it repeats our heading.
+`/book/` opens with the clinic's CounselEAR calendar right after the title, because online booking is the first choice (Diego, December 31, 2026). Call or text and then the sudden hearing loss warning sit under it, and the two visits, without prices, are on the right (stacked last below 1000px). Never put a phone button above the calendar in the page. The calendar sits in a bordered panel with our heading, a Spanish note, a new tab link and a phone link. CounselEAR's 35px grey title bar is positioned out of view because it repeats our heading.
 
 ### Mural artwork, December 30, 2026
 
@@ -375,7 +375,7 @@ Diego reviewed pictures of both pages and asked to publish them. The home closin
 - Hearing care: `MuralHeroEdge` paints the curved edge under the top photo. On Hearing care and Hearing and cognition, `MuralPatch` holds a line symbol beside each topic. Symbols are listed in `careIcons`, in the order of `service.items`.
 - Contact: Diego asked for a slightly smaller mountain drawing on December 30, 2026 (`.mural-landscape`, about 15% down). Phones keep the full width drawing.
 - Hearing and cognition: only `CornerLeaves`, two small leaves on a corner of the photo and of the closing box. Diego found the mirrored curve too close to Hearing care, rejected wide crossing ripples, passed on bolder ideas and asked for something more subtle. Keep it this quiet.
-- Book: `MuralHeading art="peaks"` is a round mountain window. It carries `heading-follow`, so it appears with the content after the title finishes. Phones leave it out so prices and booking come first.
+- Book: `MuralHeading art="peaks"` is a round mountain window. It carries `heading-follow`, so it appears with the content after the title finishes. Phones leave it out so booking comes first.
 - Tinnitus check in: `QuietBackdrop` runs behind the white card, tangled on the left and calm on the right. It is hidden at 900px and below and in print. Keep the card opaque.
 - Privacy, Terms and Accessibility: `MuralHeading art="leaf"`, a small corner only. Do not add more art to legal pages.
 - Home: `MuralTop` paints the curve and leaf above “Your next chapter sounds better.” only. The hero, Dr. Melton’s portrait and the rest of Home stay clean.

@@ -31,7 +31,7 @@ Home, Our people, Hearing, Tinnitus, Cognition, Patient resources, Contact, Book
 - Muted inline cinematic hero loop with pause/play controls, a poster, reduced-motion handling, and data-saver handling.
 - Actual provider photographs, edited for transparent backgrounds; original files retained in `docs/reference-assets/`.
 - Original five-question tinnitus reflection, browser-only calculation, answer validation, back navigation, reset, and printable results. **It is not the licensed, validated TFI.**
-- The booking page shows published visit prices and embeds the clinic’s CounselEAR request calendar. This website does not receive or store what visitors enter there.
+- The booking page describes the two visits and embeds the clinic’s CounselEAR request calendar. This website does not receive or store what visitors enter there.
 - Automatically loaded Google map and direct directions link, FAQs, SHOEBOX screening link, contact links, privacy and accessibility pages.
 
 ## Media

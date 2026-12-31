@@ -36,7 +36,7 @@ The test address is password protected through Protected URLs. SiteGround keeps 
 - **Booking.** Both sites now use the same CounselEAR request page. The new one embeds it at `/book/`.
 - **Privacy and texting.** The new notice includes the live policy’s SMS wording, and `/privacy-policy/` redirects to it. Texting terms are at `/terms-and-conditions/`; the carrier can only review them once they are on the clinic domain. The clinic should confirm with its texting provider. The live policy lists `info@htsaudiology.com`; the new site uses `vikkij@htsaudiology.com`.
 - **Contact form.** The live form sends from the page. The new one opens the visitor's email app.
-- **Prices and coverage.** The booking page repeats the CounselEAR prices. Change both together.
+- **Prices and coverage.** The site shows no prices (Dr. Melton, December 31, 2026). The two descriptions inside the CounselEAR calendar must match the Medicare wording on the site and carry no prices.
 - **Old addresses.** `/hearing-aids/` and `/landing/` are unfinished template pages. They redirect to matching new pages. `/services/` is now a real page.
 - **Old analytics.** The live site carries a retired Google Analytics tag. The new site has no analytics.
 - **People.** The live contact page names the patient care coordinator. The new site does not.
