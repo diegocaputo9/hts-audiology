@@ -62,7 +62,7 @@ export function Header() {
         <LocalizedElement as="button" ref={trigger} className="mobile-toggle icon-button" onClick={() => setMobile(!mobile)} aria-expanded={mobile} aria-controls="mobile-nav" aria-label={mobile ? 'Close navigation' : 'Open navigation'}>{mobile ? <X /> : <Menu />}</LocalizedElement>
       </div>
       <AnimatePresence>{mobile && <motion.nav id="mobile-nav" className="mobile-nav" aria-label={t('Mobile navigation')} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ type: 'tween', duration: motionTiming.press, ease: motionEase }}>
-        <LanguageSwitcher />
+        <LanguageSwitcher flags />
         {[['Home', '/'], ['Our people', '/about/'], ['Hearing', '/hearing/'], ['Tinnitus', '/tinnitus/'], ['Cognition', '/cognition/'], ['All services', '/services/'], ['Patient resources', '/resources/'], ['Contact', '/contact/']].map(([label, href]) => <Link onClick={() => setMobile(false)} key={href} href={href}><T>{label}</T><ArrowUpRight size={18} /></Link>)}
         <a href={clinic.phoneHref}><T>Call {clinic.phone}</T><ArrowUpRight size={18} /></a>
       </motion.nav>}</AnimatePresence>

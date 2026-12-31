@@ -5,6 +5,7 @@ import NextLink from 'next/link';
 import { usePathname } from 'next/navigation';
 import { translateText, type Language } from '@/lib/i18n/translate';
 import { homeTitle, pageNames } from '@/lib/page-names';
+import { LanguageFlag } from '@/components/language-flag';
 import { holdLayout } from '@/lib/steady-switch';
 
 export { translateText, type Language };
@@ -71,16 +72,16 @@ export function EmergencyText({ children }: { children: string }) {
 }
 /** For the few lines whose Spanish depends on who is being described. */
 export function Say({ en, es }: { en: string; es: string }) { return <>{useLanguage().language === 'es' ? es : en}</>; }
-export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
+export function LanguageSwitcher({ compact = false, flags = false }: { compact?: boolean; flags?: boolean }) {
   const { language, setLanguage } = useLanguage();
   return <div className={`language-switcher${compact ? ' is-compact-switcher' : ''}`} role="group" aria-label="Language / Idioma">
-    <button type="button" lang="en" aria-label={compact ? 'EN, English' : undefined} aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>{compact ? 'EN' : 'English'}</button>
+    <button type="button" lang="en" aria-label={compact ? 'EN, English' : undefined} aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>{flags && <LanguageFlag language="en" />}{compact ? 'EN' : 'English'}</button>
     <span aria-hidden="true">/</span>
-    <button type="button" lang="es" aria-label={compact ? 'ES, Español' : undefined} aria-pressed={language === 'es'} onClick={() => setLanguage('es')}>{compact ? 'ES' : 'Español'}</button>
+    <button type="button" lang="es" aria-label={compact ? 'ES, Español' : undefined} aria-pressed={language === 'es'} onClick={() => setLanguage('es')}>{flags && <LanguageFlag language="es" />}{compact ? 'ES' : 'Español'}</button>
   </div>;
 }
 
 export function HeaderLanguageToggle() {
   const { language, setLanguage } = useLanguage();
-  return <button type="button" className="header-language-toggle" lang={language === 'en' ? 'es' : 'en'} aria-label={language === 'en' ? 'ES, ver el sitio en español' : 'EN, view the website in English'} onClick={() => setLanguage(language === 'en' ? 'es' : 'en')}>{language === 'en' ? 'ES' : 'EN'}</button>;
+  return <button type="button" className="header-language-toggle" lang={language === 'en' ? 'es' : 'en'} aria-label={language === 'en' ? 'ES, ver el sitio en español' : 'EN, view the website in English'} onClick={() => setLanguage(language === 'en' ? 'es' : 'en')}><LanguageFlag language={language === 'en' ? 'es' : 'en'} />{language === 'en' ? 'ES' : 'EN'}</button>;
 }

@@ -383,3 +383,5 @@ Diego reviewed pictures of both pages and asked to publish them. The home closin
 ## Switching language (December 31, 2026)
 
 English sets the layout and Spanish fits into it. The page never jumps, the header keeps every control in the same spot, and the words change with a 220ms crossfade (none with reduced motion). Titles may be up to 11% smaller in Spanish and reading text up to 0.02em tighter; never go further, and keep important health text at its normal size if it does not fit. Prefer shortening the Spanish wording over squeezing it.
+
+The language button shows the Mexican flag with ES and the US flag with EN (Diego, December 31, 2026). Phones have the same flags in the menu. The letters always stay beside the flag, and the footer and page switchers stay plain text.
