@@ -18,7 +18,7 @@ Every push to `main` updates the GitHub review site. `.github/workflows/sitegrou
 
 Done December 28, 2026: `new.htsaudiology.com` created (covered by the existing wildcard certificate), an upload key imported in SSH Keys Manager, and four GitHub secrets set. SSH login was confirmed.
 
-The test address is password protected through Protected URLs. SiteGround keeps that outside the website folder, so uploads do not remove it. Publishing to `test` was turned on and the first upload succeeded. To stop it, delete the variable `SITEGROUND_TARGET`.
+The test address is password protected through Protected URLs. SiteGround keeps that outside the website folder, so uploads do not remove it. HTTPS Enforce was turned on for it on December 31, 2026, so the password is never sent over an open connection. Publishing to `test` was turned on and the first upload succeeded. To stop it, delete the variable `SITEGROUND_TARGET`.
 
 ## Launch day
 

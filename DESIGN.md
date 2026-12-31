@@ -379,3 +379,7 @@ Diego reviewed pictures of both pages and asked to publish them. The home closin
 - Tinnitus check in: `QuietBackdrop` runs behind the white card, tangled on the left and calm on the right. It is hidden at 900px and below and in print. Keep the card opaque.
 - Privacy, Terms and Accessibility: `MuralHeading art="leaf"`, a small corner only. Do not add more art to legal pages.
 - Home: `MuralTop` paints the curve and leaf above “Your next chapter sounds better.” only. The hero, Dr. Melton’s portrait and the rest of Home stay clean.
+
+## Switching language (December 31, 2026)
+
+English sets the layout and Spanish fits into it. The page never jumps, the header keeps every control in the same spot, and the words change with a 220ms crossfade (none with reduced motion). Titles may be up to 11% smaller in Spanish and reading text up to 0.02em tighter; never go further, and keep important health text at its normal size if it does not fit. Prefer shortening the Spanish wording over squeezing it.

@@ -1,0 +1,3 @@
+/** Each page's short name, used for tab titles and search results. */
+export const pageNames: Record<string, string> = { about:'Our people', hearing:'Hearing care', tinnitus:'Tinnitus care', cognition:'Hearing & cognition', services:'All services', 'terms-and-conditions':'Terms and conditions', resources:'Patient resources', contact:'Find our clinic', book:'Book your visit', privacy:'Privacy policy', accessibility:'Accessibility', assessment:'Private tinnitus check in' };
+export const homeTitle = { en: 'Hearing & Tinnitus Solutions | Dr. Robert Melton | Pagosa Springs', es: 'Audiólogo en Pagosa Springs | Dr. Robert Melton | Hearing & Tinnitus Solutions' };

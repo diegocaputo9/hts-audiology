@@ -1,7 +1,6 @@
 'use client';
 
-import { useLanguage } from '@/components/language';
-import { usePathname } from 'next/navigation';
+import { useLanguage, usePagePath } from '@/components/language';
 import { motionTiming } from '@/lib/motion';
 import { headingWasSeen, rememberHeading, subscribeHeadingMemory } from '@/lib/heading-memory';
 import { Children, isValidElement, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
@@ -11,7 +10,7 @@ export function MotionHeading({ as: Tag = 'h2', children, className = '', id, ca
   as?: 'h1' | 'h2'; children?: ReactNode; className?: string; id?: string; calm?: boolean; text?: string; pauseBeforeLast?: boolean; motionKey?: string; supportAt?: 'end' | 'last-phrase';
 }) {
   const { t } = useLanguage();
-  const path = usePathname();
+  const path = usePagePath();
   const heading = useRef<HTMLHeadingElement>(null);
   const lines: ReactNode[][] = [[]];
   if (text !== undefined) lines.splice(0, 1, ...t(text).split(/\n/).map(line => [line]));

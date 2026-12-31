@@ -1,10 +1,9 @@
 'use client';
-import { T, LocalizedElement, LanguageSwitcher, HeaderLanguageToggle, useLanguage } from '@/components/language';
+import { T, LocalizedElement, LanguageSwitcher, HeaderLanguageToggle, useLanguage, usePagePath } from '@/components/language';
 
 import { publicAsset } from '@/lib/public-asset';
 
 import { LocalizedLink as Link } from '@/components/language';
-import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { ArrowUpRight, ChevronDown, Menu, Phone, X } from 'lucide-react';
@@ -14,7 +13,7 @@ import { motionTiming, motionEase } from '@/lib/motion';
 
 export function Header() {
   const { t } = useLanguage();
-  const path = usePathname();
+  const path = usePagePath();
   const [scrolled, setScrolled] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [dropdown, setDropdown] = useState(false);
@@ -59,7 +58,7 @@ export function Header() {
           <Link className={`nav-link ${path === '/contact/' ? 'active' : ''}`} href="/contact/" aria-current={path === '/contact/' ? 'page' : undefined}><T>Contact</T></Link>
           <HeaderLanguageToggle />
         </LocalizedElement>
-        <Link href="/book/" className="button header-cta" aria-label="Book a visit"><span className="header-book-full"><T>Book a visit</T></span><span className="header-book-short">Cita</span><ArrowUpRight size={16} /></Link>
+        <Link href="/book/" className="button header-cta" aria-label="Book a visit"><span className="header-book-full">Book a visit</span><span className="header-book-short" aria-hidden="true">Pida su cita</span><ArrowUpRight size={16} /></Link>
         <LocalizedElement as="button" ref={trigger} className="mobile-toggle icon-button" onClick={() => setMobile(!mobile)} aria-expanded={mobile} aria-controls="mobile-nav" aria-label={mobile ? 'Close navigation' : 'Open navigation'}>{mobile ? <X /> : <Menu />}</LocalizedElement>
       </div>
       <AnimatePresence>{mobile && <motion.nav id="mobile-nav" className="mobile-nav" aria-label={t('Mobile navigation')} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ type: 'tween', duration: motionTiming.press, ease: motionEase }}>
@@ -74,7 +73,7 @@ export function Header() {
 
 /** iPhone only: Call and Book within thumb reach. On the home page it waits until the hero's own button has scrolled away. */
 function PhoneActionBar({ hidden }: { hidden: boolean }) {
-  const path = usePathname();
+  const path = usePagePath();
   const [pastHero, setPastHero] = useState(false);
   useEffect(() => {
     const heroCta = document.querySelector('.hero-content .button');
@@ -108,7 +107,7 @@ export function Footer() {
 }
 
 export function SiteMotion({ children }: { children: React.ReactNode }) {
-  const path = usePathname();
+  const path = usePagePath();
   const pendingPath = useRef<string | null>(null);
   const anchorTimer = useRef<number | undefined>(undefined);
   const prepareTop = useCallback(() => {

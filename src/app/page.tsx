@@ -12,9 +12,9 @@ import { ProviderStory } from '@/components/provider-story';
 import { GoogleHighlight } from '@/components/care-content';
 import { LiquidSound } from '@/components/liquid-sound';
 import type { Metadata } from 'next';
-import { pageUrl } from '@/lib/site';
+import { alternates } from '@/lib/site';
 
-export const metadata: Metadata = { alternates: { canonical: pageUrl('/') } };
+export const metadata: Metadata = { alternates: alternates('/') };
 
 export default function Home() {
   return <>

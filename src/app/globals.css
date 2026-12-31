@@ -616,15 +616,17 @@ html { scroll-padding-top:94px; }
 .header-language-toggle { min-width:44px; min-height:44px; padding:8px; color:var(--teal); font-size:13px; border:1px solid var(--line); border-radius:3px; }
 .desktop-nav { gap:clamp(12px,1.5vw,27px); }
 html[lang=es] .desktop-nav { gap:12px; }
+/* The Spanish words sit over the hidden English ones, so the button and the language switch beside it never move. */
 .header-book-short { display:none; }
+html[lang=es] .header-book-full { visibility:hidden; }
+html[lang=es] .header-book-short { display:inline; position:absolute; }
+html[lang=es] .header-cta { position:relative; }
 .footer-social-language { display:flex; align-items:center; gap:16px; }
 .footer-top .footer-spanish { margin-top:9px; color:#d9e5e4; font-size:13px; }
 .provider-language-note,.contact-language-note { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:18px; color:var(--teal); font-size:14px; }
 .contact-language-note { margin-top:12px; }
 @media(max-width:600px) {
   .footer-social-language { flex-direction:column; align-items:flex-start; gap:4px; }
-  html[lang=es] .header-book-full { display:none; }
-  html[lang=es] .header-book-short { display:inline; }
 }
 
 /* Glide reference: quiet line writing, with no moving photographs or layout shifts. */
@@ -1153,9 +1155,6 @@ body { padding-top:var(--header-gap); }
   .hero-actions .button { width:100%; min-height:54px; }
   .hero .google-reviews-link { justify-content:center; width:100%; margin-top:10px; }
 }
-/* The Spanish headline is longer: it wraps before it reaches his face. */
-@media (min-width:701px) { html[lang=es] .hero h1 { max-width:8.7em; font-size:clamp(2.4rem,4.6vw,calc(4.8rem * var(--xl))); } }
-@media (max-width:700px) { html[lang=es] .hero h1 { font-size:clamp(2rem,9.2vw,3rem); } }
 @media (prefers-reduced-transparency:reduce) { .hero-name { background:#fff; backdrop-filter:none; } .hero-call { background:#2b4047; backdrop-filter:none; } }
 @media print { .hero { color:var(--ink); background:none; } .hero-portrait { display:none; } .hero-frame { min-height:0; } }
 
@@ -1357,3 +1356,6 @@ body { padding-top:var(--header-gap); }
   .directory-grid section { display:block; }
   .mural-band { margin-top:0; padding:24px 0; background:none; }
 }
+
+/* Switching language: a short, soft crossfade. src/lib/steady-switch.ts keeps everything in place. */
+.is-switching-language::view-transition-old(root),.is-switching-language::view-transition-new(root) { animation-duration:.22s; }

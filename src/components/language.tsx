@@ -1,52 +1,47 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, Children, createElement, type ReactNode, type ComponentProps } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, Children, createElement, type ReactNode, type ComponentProps } from 'react';
 import NextLink from 'next/link';
 import { usePathname } from 'next/navigation';
-import spanish from '@/lib/i18n/es.json';
+import { translateText, type Language } from '@/lib/i18n/translate';
+import { homeTitle, pageNames } from '@/lib/page-names';
+import { holdLayout } from '@/lib/steady-switch';
 
-const dictionary: Record<string, string> = spanish;
-const lowerKeys = new Map(Object.keys(dictionary).map(key => [key.toLowerCase(), key]));
-export type Language = 'en' | 'es';
-export function translateText(text: string, language: Language): string {
-  if (language === 'en' || !/[A-Za-z]/.test(text)) return text;
-  const key = text.replace(/\s+/g, ' ').trim();
-  const found = dictionary[key] ?? dictionary[lowerKeys.get(key.toLowerCase()) || ''];
-  let result = found;
-  if (!result) {
-    const rating = key.match(/^(.*): (\d+) out of 10$/);
-    const value = key.match(/^(\d+) out of 10(?:, (.*))?$/);
-    const highest = key.match(/^Your highest rating was (\d+) out of 10, in (.+)\. Start by sharing what these areas have been like for you\.$/);
-    const google = key.match(/^View (\d+) Google reviews, rated ([\d.]+) out of 5, as of (.+) \(opens in a new tab\)$/);
-    if (rating) result = `${translateText(rating[1], language)}: ${rating[2]} de 10`;
-    else if (value) result = `${value[1]} de 10${value[2] ? `, ${translateText(value[2], language)}` : ''}`;
-    else if (highest) result = `Su valoración más alta fue ${highest[1]} de 10, en ${highest[2].split(', ').map(area => translateText(area, language)).join(', ')}. Comience por compartir cómo han sido estas áreas para usted.`;
-    else if (google) result = `Ver ${google[1]} reseñas de Google, con ${google[2]} de 5, a ${translateText(google[3], language)} (se abre en una pestaña nueva)`;
-    else if (/^(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|January|February|March|April|May|June|July|August|September|October|November|December)(,| )/.test(key)) {
-      const clean = key.replace(/, clinic closed$/, '').replace(/, past date$/, '');
-      const date = new Date(clean);
-      if (!Number.isNaN(date.getTime())) {
-        const monthOnly = /^(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$/.test(clean);
-        result = date.toLocaleDateString('es-US', monthOnly ? { month:'long', year:'numeric' } : { weekday:'long', month:'long', day:'numeric', ...( /\d{4}/.test(clean) ? { year:'numeric' as const } : {}) });
-        if (key.endsWith(', clinic closed')) result += ', clínica cerrada';
-        if (key.endsWith(', past date')) result += ', fecha pasada';
-      }
-    }
-  }
-  if (!result) return text;
-  if (/^[a-z]/.test(key) && lowerKeys.has(key.toLowerCase()) && !dictionary[key]) result = result[0].toLocaleLowerCase('es') + result.slice(1);
-  return `${/^\s/.test(text) ? ' ' : ''}${result}${/\s$/.test(text) ? ' ' : ''}`;
-}
+export { translateText, type Language };
+
 const LanguageContext = createContext({ language: 'en' as Language, setLanguage: (_: Language) => {}, t: (text: string) => text });
+/** Spanish pages live under /es/. The address decides the language, so links, refresh and search all agree. */
+const spanishPath = /^\/es(?=\/|$)/;
+/** The page's address without the language, the same in English and Spanish. */
+export const usePagePath = () => usePathname().replace(spanishPath, '') || '/';
+const inLanguage = (path: string, language: Language) => language === 'es' ? `/es${path}` : path;
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>('en');
-  const path = usePathname();
+  const language: Language = spanishPath.test(usePathname()) ? 'es' : 'en';
+  const path = usePagePath();
   const t = (text: string) => translateText(text, language);
+  const settle = useRef<(() => void) | null>(null);
+  // Changing the address in place keeps the page, its answers and anything typed. Nothing reloads.
+  const setLanguage = (next: Language) => {
+    if (next === language) return;
+    const change = () => new Promise<void>(done => {
+      const finish = holdLayout(next);
+      settle.current = () => { finish(); done(); };
+      const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
+      window.history.replaceState(null, '', `${base}${inLanguage(path, next)}${location.search}${location.hash}`);
+    });
+    // A short crossfade, so the words change softly instead of snapping.
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+      document.documentElement.classList.add('is-switching-language');
+      document.startViewTransition(change).finished.finally(() => document.documentElement.classList.remove('is-switching-language'));
+    } else void change();
+  };
+  useIsomorphicLayoutEffect(() => { settle.current?.(); settle.current = null; }, [language]);
   useEffect(() => {
     document.documentElement.lang = language;
     const slug = path.split('/').filter(Boolean).at(-1) || '';
-    const titles: Record<string, string> = { about:'Our people', hearing:'Hearing care', tinnitus:'Tinnitus care', cognition:'Hearing & cognition', resources:'Patient resources', contact:'Find our clinic', book:'Book your visit', privacy:'Privacy policy', services:'All services', 'terms-and-conditions':'Terms and conditions', accessibility:'Accessibility', assessment:'Private tinnitus check in' };
-    if (titles[slug]) document.title = `${t(titles[slug])} | Hearing & Tinnitus Solutions`;
+    document.title = slug ? (pageNames[slug] ? `${t(pageNames[slug])} | Hearing & Tinnitus Solutions` : document.title) : homeTitle[language];
   }, [language, path]);
   return <LanguageContext.Provider value={{ language, setLanguage, t }}>{children}</LanguageContext.Provider>;
 }
@@ -65,8 +60,9 @@ export function LocalizedElement({ as, ...props }: { as: string; children?: Reac
   return createElement(as, translateAttributes(props, t));
 }
 export function LocalizedLink(props: ComponentProps<typeof NextLink>) {
-  const { t } = useLanguage();
-  return <NextLink {...props} aria-label={props['aria-label'] ? t(props['aria-label']) : undefined} title={props.title ? t(props.title) : undefined} />;
+  const { t, language } = useLanguage();
+  const href = typeof props.href === 'string' && props.href.startsWith('/') ? inLanguage(props.href, language) : props.href;
+  return <NextLink {...props} href={href} aria-label={props['aria-label'] ? t(props['aria-label']) : undefined} title={props.title ? t(props.title) : undefined} />;
 }
 /** Translated text whose emergency numbers can be tapped to call. */
 export function EmergencyText({ children }: { children: string }) {
