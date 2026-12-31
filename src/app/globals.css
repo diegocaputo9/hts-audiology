@@ -887,7 +887,12 @@ html[lang=es] .desktop-nav { gap:12px; }
 .scheduler-heading p { margin-top:8px; }
 .scheduler-heading .scheduler-language { color:var(--ink); }
 /* CounselEAR's own 35px grey title bar repeats our heading, so it sits above the visible window. */
-.scheduler-window { overflow:hidden; border-block:1px solid var(--line); }
+.scheduler-window { overflow:hidden; border-bottom:1px solid var(--line); }
+/* The clinic's name and address as a plain title, in place of CounselEAR's location box. */
+.scheduler-clinic { padding:22px 28px 4px; border-top:1px solid var(--line); }
+.scheduler-clinic h3 { font-size:calc(20px * var(--xl)); font-weight:600; letter-spacing:-.02em; }
+.scheduler-clinic address { margin-top:6px; font-size:calc(15px * var(--xl)); font-style:normal; line-height:1.6; color:var(--muted); }
+.scheduler-clinic a { display:inline-block; padding-block:10px; margin-block:-10px; color:var(--teal); font-weight:600; font-variant-numeric:tabular-nums; }
 .scheduler-window iframe { display:block; width:100%; border:0; }
 .scheduler-footer { display:flex; flex-wrap:wrap; gap:12px 28px; padding:20px 28px 0; }
 .scheduler-footer .text-link { min-height:44px; margin-top:0; }
@@ -897,6 +902,7 @@ html[lang=es] .desktop-nav { gap:12px; }
   .booking-visits h2,.scheduler h2 { font-size:26px; }
   .scheduler { margin-inline:-12px; }
   .scheduler-heading { padding:22px 20px 18px; }
+  .scheduler-clinic { padding:20px 20px 4px; }
   .scheduler-footer,.scheduler .scheduler-note { padding-inline:20px; }
 }
 @media print { .scheduler { display:none; } }
