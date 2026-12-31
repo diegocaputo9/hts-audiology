@@ -30,7 +30,7 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
-          GOOGLE_LOCATION: ${{ vars.GOOGLE_LOCATION }}
+          GOOGLE_LOCATION: ${{ secrets.GOOGLE_LOCATION }}
       - name: Build
         run: NEXT_PUBLIC_SITE_URL="https://$DOMAIN" npm run build
         env:
