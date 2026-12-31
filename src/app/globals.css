@@ -1363,5 +1363,7 @@ body { padding-top:var(--header-gap); }
 
 /* Earwax removal: the two contact buttons under the title. */
 .earwax-actions { margin-top:0; }
-.earwax-guide p+p { margin-top:14px; }
+.earwax-guide p+p,.aid-guide p+p { margin-top:14px; }
+.aid-guide:has(+.hearing-technology) { padding-bottom:0; }
+.hearing-technology+.aid-guide { padding-top:0; }
 @media (max-width:600px) { .earwax-actions { grid-template-columns:1fr; } }

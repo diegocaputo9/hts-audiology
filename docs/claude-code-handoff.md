@@ -116,7 +116,7 @@ No patient accounts, database, medical uploads, automatic clinical result delive
 
 ### Search work, December 31, 2026
 
-`/earwax-removal/` (and `/es/`) is the first page made for one service people search for. It uses only wording the clinic already approved. Search descriptions in `page-info.ts` name the service and Pagosa Springs, and `layout.tsx` lists the services for search engines. Keep every new service page to approved facts, link it from All services, and add it to `publicPaths`. Do not make near copies of a page for nearby towns; Google treats those as spam.
+`/earwax-removal/` (and `/es/`) is the first page made for one service people search for. `/hearing-aids/` is the second (December 31, 2026): it holds the brands, styles, features and cost note, and Hearing care keeps only the two devices and a link, so the pages do not repeat each other. It uses only wording the clinic already approved. Search descriptions in `page-info.ts` name the service and Pagosa Springs, and `layout.tsx` lists the services for search engines. Keep every new service page to approved facts, link it from All services, and add it to `publicPaths`. Do not make near copies of a page for nearby towns; Google treats those as spam.
 
 Other search engines: after each live publish, `scripts/indexnow.mjs` compares the words on every page with the live site and announces only the changed ones to Bing, Yandex and the other IndexNow engines. DuckDuckGo and Yahoo draw mostly on Bing. Google does not take part and uses the sitemap. The key file in `public/` is public by design; keep it. `page-data.tsx` gives each page its name, language and place in the site for search engines.
 

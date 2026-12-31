@@ -163,7 +163,7 @@ function ServiceDisclosure({ service }: { service: Service }) {
       {service.id === 'ear-cleaning' && <SuddenLossNote />}
       <h3 className="service-list-heading"><T>Care options</T></h3>
       <ul className="service-options">{service.includes.map(item => <li key={item}><T>{item}</T></li>)}</ul>
-      {service.id === 'ear-cleaning' ? <Link className="text-link" href="/earwax-removal/"><T>About earwax removal</T> <ArrowUpRight size={16} /></Link> : /exams|treatment/.test(service.id) ? <Link className="text-link" href="/book/"><T>Request an appointment</T> <ArrowUpRight size={16} /></Link> : <Link className="text-link" href="/contact/"><T>{`Ask about ${service.title.toLowerCase()}`}</T> <ArrowUpRight size={16} /></Link>}
+      {service.id === 'hearing-aids' ? <Link className="text-link" href="/hearing-aids/"><T>About hearing aids</T> <ArrowUpRight size={16} /></Link> : service.id === 'ear-cleaning' ? <Link className="text-link" href="/earwax-removal/"><T>About earwax removal</T> <ArrowUpRight size={16} /></Link> : /exams|treatment/.test(service.id) ? <Link className="text-link" href="/book/"><T>Request an appointment</T> <ArrowUpRight size={16} /></Link> : <Link className="text-link" href="/contact/"><T>{`Ask about ${service.title.toLowerCase()}`}</T> <ArrowUpRight size={16} /></Link>}
     </div>
   </details>;
 }

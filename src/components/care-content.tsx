@@ -30,15 +30,18 @@ export function TinnitusGuide() {
   </>;
 }
 
-export function HearingTechnology() {
+/** Hearing care shows the two devices and a link. The hearing aids page (`full`) adds brands, styles, features and cost. */
+export function HearingTechnology({ full = false }: { full?: boolean }) {
   const { featured, brands, styles, options } = content.hearingAids;
   return <section className="hearing-technology section-space" id="hearing-technology" aria-labelledby="technology-heading"><div className="container">
     <Reveal className="section-intro" still><h2 id="technology-heading"><T>Technology that</T><br /><T>fits your life.</T></h2><p><T>As an independent practice, we recommend hearing aids around your hearing, your needs, and your preferences.</T></p></Reveal>
     <div className="featured-aids">{featured.map(aid => <article key={aid.name}><LocalizedElement as="img" src={publicAsset(aid.image)} alt={aid.alt} width="880" height="880" loading="lazy" /><div><p className="featured-style"><T>{aid.style}</T></p><h3>{aid.name}</h3><p><T>{aid.text}</T></p><a className="text-link" href={aid.href} target="_blank" rel="noopener noreferrer"><T>Product details from Oticon</T> <ArrowUpRight size={16} /></a></div></article>)}</div>
-    <div className="aid-details"><div><h3><T>Brands we work with</T></h3><ul className="plain-list">{brands.map(brand => <li key={brand}>{brand}</li>)}</ul></div><div><h3><T>Styles</T></h3><ul className="plain-list">{styles.map(item => <li key={item}><T>{item}</T></li>)}</ul></div><div><h3><T>Features to consider</T></h3><ul className="plain-list">{options.map(item => <li key={item}><T>{item}</T></li>)}</ul></div></div>
-    <p className="guide-note"><T>The right choice depends on your hearing loss, ear anatomy, and needs. We also service hearing aids purchased elsewhere.</T></p>
-    <div className="cost-note"><h3><T>Wondering about cost?</T></h3><p><T>We’ll go over your options and prices together before you decide.</T></p><Link className="text-link" href="/resources/#insurance"><T>How insurance works here</T> <ArrowUpRight size={16} /></Link></div>
-    <Link className="button" href="/book/"><T>Schedule a consultation</T><ArrowUpRight size={17} /></Link>
+    {full ? <>
+      <div className="aid-details"><div><h3><T>Brands we work with</T></h3><ul className="plain-list">{brands.map(brand => <li key={brand}>{brand}</li>)}</ul></div><div><h3><T>Styles</T></h3><ul className="plain-list">{styles.map(item => <li key={item}><T>{item}</T></li>)}</ul></div><div><h3><T>Features to consider</T></h3><ul className="plain-list">{options.map(item => <li key={item}><T>{item}</T></li>)}</ul></div></div>
+      <p className="guide-note"><T>The right choice depends on your hearing loss, ear anatomy, and needs. We also service hearing aids purchased elsewhere.</T></p>
+      <div className="cost-note"><h3><T>Wondering about cost?</T></h3><p><T>We’ll go over your options and prices together before you decide.</T></p><Link className="text-link" href="/resources/#insurance"><T>How insurance works here</T> <ArrowUpRight size={16} /></Link></div>
+    </> : <p className="guide-note"><T>The right choice depends on your hearing loss, ear anatomy, and needs. We also service hearing aids purchased elsewhere.</T></p>}
+    {full ? <Link className="button" href="/book/"><T>Schedule a consultation</T><ArrowUpRight size={17} /></Link> : <Link className="button" href="/hearing-aids/"><T>See hearing aid options</T><ArrowUpRight size={17} /></Link>}
   </div></section>;
 }
 
@@ -51,14 +54,35 @@ export function ServiceDirectory() {
     <div className="directory-grid">{content.directory.map((item, index) => { const Icon = serviceIcons[index]; return <section key={item.id} id={item.id}><MuralPatch tone={serviceTones[index]}><Icon size={26} /></MuralPatch><div><h2><T>{item.title}</T></h2><p><T>{item.text}</T></p>{item.list.length > 0 && <ul className="plain-list">{item.list.map(entry => <li key={entry}><T>{entry}</T></li>)}</ul>}{item.href ? <Link className="text-link" href={item.href}><T>{item.label}</T> <ArrowUpRight size={16} /></Link> : <a className="text-link" href={clinic.phoneHref}><Phone size={15} aria-hidden="true" /><T>Call to ask about this</T></a>}</div></section>; })}</div></div>;
 }
 
+/** Where the clinic is and when it is open, for pages about one service. */
+function ClinicVisit() {
+  return <section className="guide-split"><h2><T>Come see us in Pagosa.</T></h2><div><p>{clinic.name}<br />{clinic.address}<br />{clinic.city}</p><p><T>Monday to Thursday</T>: <T>8:30 to 12 & 1 to 4:30</T><br /><T>Friday</T>: <T>8 to 12</T></p><p><T>People drive in from all over, including</T> {nearbyTowns.slice(0, -1).join(', ')} <T>and</T> {nearbyTowns.at(-1)}.</p><a className="text-link" href={clinic.directions} target="_blank" rel="noopener noreferrer"><T>Get directions </T><ArrowUpRight size={16} /></a></div></section>;
+}
+
 /** Built only from wording the clinic already approved for its earwax card, directory and contact details. */
 export function EarwaxGuide() {
   return <div className="container tinnitus-guide earwax-guide">
     <section className="guide-split"><h2><T>When hearing feels muffled</T></h2><div><p><T>Sometimes hearing feels muffled simply because of wax buildup in the ear canal. Professional earwax removal is a quick, gentle way to help optimal sound come through more clearly.</T></p><p><T>If you notice muffled hearing or a blocked feeling, let the team check your ears and discuss whether wax removal is appropriate for you.</T></p><SuddenLossNote /></div></section>
     <section className="guide-split"><h2><T>What your visit may include</T></h2><ul className="plain-list">{['Ear canal examination', 'Removal of impacted wax', 'Lighted curette removal or irrigation', 'Preventive care for hearing aid users', 'Guidance on proper ear care'].map(item => <li key={item}><T>{item}</T></li>)}</ul></section>
-    <section className="guide-split"><h2><T>Do you wear hearing aids?</T></h2><div><p><T>We offer preventive ear care for hearing aid users, along with cleaning and repairs. We also service hearing aids purchased elsewhere.</T></p><Link className="text-link" href="/hearing/"><T>Hearing care</T> <ArrowUpRight size={16} /></Link></div></section>
-    <section className="guide-split"><h2><T>Come see us in Pagosa.</T></h2><div><p>{clinic.name}<br />{clinic.address}<br />{clinic.city}</p><p><T>Monday to Thursday</T>: <T>8:30 to 12 & 1 to 4:30</T><br /><T>Friday</T>: <T>8 to 12</T></p><p><T>People drive in from all over, including</T> {nearbyTowns.slice(0, -1).join(', ')} <T>and</T> {nearbyTowns.at(-1)}.</p><a className="text-link" href={clinic.directions} target="_blank" rel="noopener noreferrer"><T>Get directions </T><ArrowUpRight size={16} /></a></div></section>
+    <section className="guide-split"><h2><T>Do you wear hearing aids?</T></h2><div><p><T>We offer preventive ear care for hearing aid users, along with cleaning and repairs. We also service hearing aids purchased elsewhere.</T></p><Link className="text-link" href="/hearing-aids/"><T>About hearing aids</T> <ArrowUpRight size={16} /></Link></div></section>
+    <ClinicVisit />
   </div>;
+}
+
+/** Built only from wording the clinic already approved for Hearing care, its service cards and Patient resources. */
+export function HearingAidGuide() {
+  return <>
+    <div className="container tinnitus-guide aid-guide">
+      <section className="guide-split"><h2><T>Hearing aids that fit your everyday</T></h2><div><p><T>The right technology is personal. Hearing aids are selected and programmed around your hearing, comfort, listening environments, and goals, with ongoing adjustments and support.</T></p><p><T>Hearing aids are medical devices precisely programmed, based on your hearing test, for sound in a range of hearing environments. Dr. Melton and team will fit, verify, and fine tune your devices over time to keep them performing their best.</T></p></div></section>
+      <section className="guide-split"><h2><T>Care that continues after your fitting</T></h2><ul className="plain-list">{['Hearing aid selection and fitting', 'Programming and adjustments', 'Fitting verification', 'Follow up visits and fine tuning', 'Device cleaning and maintenance', 'Repair support across manufacturers', 'Service for devices purchased elsewhere', 'Auditory rehabilitation'].map(item => <li key={item}><T>{item}</T></li>)}</ul></section>
+    </div>
+    <HearingTechnology full />
+    <div className="container tinnitus-guide aid-guide">
+      <section className="guide-split"><h2><T>Hearing aid not working?</T></h2><div><p><T>Current patients may drop off hearing aids during business hours: Monday to Thursday 8:30 to 12 and 1 to 4:30, and Friday 8 to 12.</T></p><p><T>We also service hearing aids purchased elsewhere. Call us and we’ll help you with the next step.</T></p><a className="text-link" href={clinic.phoneHref}><Phone size={16} aria-hidden="true" /> <T>Call {clinic.phone}</T></a></div></section>
+      <section className="guide-split"><h2><T>Do you also have tinnitus?</T></h2><div><p><T>For people with hearing loss, well fitted hearing aids can improve access to everyday sound, support communication, and may reduce awareness of tinnitus.</T></p><Link className="text-link" href="/tinnitus/"><T>Tinnitus care</T> <ArrowUpRight size={16} /></Link></div></section>
+      <ClinicVisit />
+    </div>
+  </>;
 }
 
 export function TeamSection() {
