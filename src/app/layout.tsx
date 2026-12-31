@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   title: { default: homeTitle.en, template: '%s | Hearing & Tinnitus Solutions' },
   description: homeDescription,
   robots: { index: allowIndexing, follow: allowIndexing },
+  // Public proof of ownership for Bing Webmaster Tools. Removing it disconnects the site there.
+  verification: { other: { 'msvalidate.01': '45FDB09EDAC0E3F78EDC5A4164326DC9' } },
   icons: { icon: publicAsset('/icon.png'), apple: publicAsset('/apple-touch-icon.png') },
   ...shareCard('Hearing & Tinnitus Solutions'),
 };
