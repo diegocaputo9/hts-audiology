@@ -102,7 +102,7 @@ export function Footer() {
     </LocalizedElement>
     </div>
     <div className="footer-social-row"><div className="footer-social-language"><SocialLinks /><LanguageSwitcher compact /></div><GoogleReviews /></div>
-    <div className="footer-bottom"><span>© <T>{new Date().getFullYear()}</T> <T>Hearing & Tinnitus Solutions, P.C.</T></span><div><Link href="/privacy/"><T>Privacy policy</T></Link><Link href="/terms-and-conditions/"><T>Terms and conditions</T></Link><Link href="/accessibility/"><T>Accessibility</T></Link><Link href="/privacy/#website-content-credits"><T>Image credits</T></Link><a href="https://diegocaputo.com" target="_blank" rel="noopener noreferrer"><T>Website by diegocaputo.com</T></a></div></div>
+    <div className="footer-bottom"><span>© <T>{new Date().getFullYear()}</T> <T>Hearing & Tinnitus Solutions, P.C.</T> <T>Formerly Hurst Hearing.</T></span><div><Link href="/privacy/"><T>Privacy policy</T></Link><Link href="/terms-and-conditions/"><T>Terms and conditions</T></Link><Link href="/accessibility/"><T>Accessibility</T></Link><Link href="/privacy/#website-content-credits"><T>Image credits</T></Link><a href="https://diegocaputo.com" target="_blank" rel="noopener noreferrer"><T>Website by diegocaputo.com</T></a></div></div>
   </div></footer>;
 }
 

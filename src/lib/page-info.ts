@@ -9,13 +9,13 @@ const { assessment, ...contentPages } = pageNames;
 export const pageTitles: Record<string, string> = contentPages;
 /** Search result descriptions, reusing copy already on each page. */
 const pageDescriptions: Record<string, string> = {
-  about:'Meet Dr. Robert Melton, Doctor of Audiology in Pagosa Springs, Colorado. An independent practice, a listening ear, and a commitment to helping you feel more connected.',
+  about:'Meet Dr. Robert Melton, Doctor of Audiology in Pagosa Springs, Colorado, and the team at Hearing & Tinnitus Solutions, formerly Hurst Hearing.',
   hearing:services.hearing.intro, tinnitus:services.tinnitus.intro, cognition:services.cognition.intro,
   resources:'Helpful details, simple next steps, and answers to the questions we hear most.',
   services:'Hearing evaluations, hearing aids, tinnitus care, earwax removal, custom protection, Veterans care, and telehealth in Pagosa Springs, Colorado.',
   'terms-and-conditions':'Terms for text messages from Hearing and Tinnitus Solutions, P.C., including how to opt in, opt out, and get help.',
   contact:'Call, email, or visit Hearing & Tinnitus Solutions at 2343A Eagle Drive, Pagosa Springs, Colorado.',
-  book:'Pick a visit and an open day, then send your request to our team.',
+  book:'Request a hearing or tinnitus evaluation with Dr. Robert Melton in Pagosa Springs, Colorado. Pick a visit and an open day online, or call us.',
   privacy:'How this website handles information, how customer care messages work, and how to contact the practice about your privacy.',
   accessibility:'We want this website to be useful and approachable, however you browse.',
 };

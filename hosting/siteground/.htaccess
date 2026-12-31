@@ -14,6 +14,10 @@ RewriteRule ^\.well-known/ - [L]
 RewriteCond %{HTTP_HOST} ^www\.htsaudiology\.com$ [NC]
 RewriteRule ^(.*)$ https://htsaudiology.com/$1 [R=301,L]
 
+# The clinic's former name, in case that domain is ever pointed at this site.
+RewriteCond %{HTTP_HOST} ^(www\.)?hursthearing\.com$ [NC]
+RewriteRule ^(.*)$ https://htsaudiology.com/$1 [R=301,L]
+
 # Pages from the previous WordPress site.
 RewriteRule ^hearing-aids/?$ /hearing/ [R=301,L]
 RewriteRule ^(sms-terms|terms)/?$ /terms-and-conditions/ [R=301,L]

@@ -1,0 +1,10 @@
+# hursthearing.com, the clinic's former name. Every address goes permanently to the matching page on
+# htsaudiology.com, so visitors and Google both follow. Goes in the web folder of hursthearing.com.
+# Web pages only: leave that domain's DNS and email records alone.
+RewriteEngine On
+RewriteRule ^\.well-known/ - [L]
+RewriteRule ^(about|contact|services)(/.*)?$ https://htsaudiology.com/$1/ [R=301,L]
+RewriteRule ^hearing-aids(/.*)?$ https://htsaudiology.com/hearing/ [R=301,L]
+RewriteRule ^tinnitus(/.*)?$ https://htsaudiology.com/tinnitus/ [R=301,L]
+RewriteRule ^privacy-policy(/.*)?$ https://htsaudiology.com/privacy/ [R=301,L]
+RewriteRule ^ https://htsaudiology.com/ [R=301,L]
