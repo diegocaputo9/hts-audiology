@@ -330,7 +330,7 @@ At 600px and below the landing page was tightened for one handed phone use (Dieg
 
 ### Booking page, December 2026
 
-`/book/` replaces the day planner with visit prices on the left and the clinic's CounselEAR calendar on the right (stacked below 1000px, prices first). The calendar sits in a bordered panel with our heading, a Spanish note, a new tab link and a phone link. CounselEAR's 35px grey title bar is positioned out of view because it repeats our heading.
+`/book/` opens with the clinic's CounselEAR calendar right after the title, because online booking is the first choice (Diego, December 31, 2026). Call or text and then the sudden hearing loss warning sit under it, and visit prices are on the right (stacked last below 1000px). Never put a phone button above the calendar in the page. The calendar sits in a bordered panel with our heading, a Spanish note, a new tab link and a phone link. CounselEAR's 35px grey title bar is positioned out of view because it repeats our heading.
 
 ### Mural artwork, December 30, 2026
 
