@@ -382,7 +382,8 @@
   {
    "name": "Brandye Kiker",
    "role": "Billing & Insurance Specialist",
-   "image": null,
+   "image": "/images/team/brandye-kiker.webp",
+   "largeWidth": 1086,
    "bio": [
     "Brandye helps with benefit verification, claims, and billing questions, so patients have a clear understanding of their coverage and costs."
    ]

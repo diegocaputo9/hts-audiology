@@ -2,6 +2,8 @@
 
 Generated with the built-in image_gen tool. Three new editorial illustrations for the home Hearing, Tinnitus, and Cognition tabs. The hero images and slideshow are unchanged. The scenes do not depict actual appointments, patients, or testimonials.
 
+On December 30, 2026 Home switched to a consultation picture supplied by the clinic (`expertise-hearing-visit.webp`). The hearing entry below is the earlier one.
+
 The hearing scene uses public/images/robert-melton-cutout.webp as a reference for Dr. Melton's likeness. Provider identity is based on the existing practice portrait, not an invented staff member.
 
 ## hearing

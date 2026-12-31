@@ -45,7 +45,7 @@ export const services = {
   hearing: {
     title: 'Hearing', headline: 'More of the sounds.\nMore of your life.',
     intro: 'From the first conversation to a finely tuned hearing aid, your care starts with understanding how you hear and what you want to hear better.',
-    image: publicAsset('/images/consultation.webp'), imageSmall: publicAsset('/images/consultation-900.webp'), imageAlt: 'Illustrative hearing care consultation with an older patient',
+    image: publicAsset('/images/melton-desk.webp'), imageSmall: publicAsset('/images/melton-desk-900.webp'), imageAlt: 'Dr. Robert Melton at his desk in the clinic',
     items: [
       ['A clearer picture of your hearing', 'A comprehensive evaluation looks beyond a basic hearing check. Tone and speech testing, along with measures of ear health, help Dr. Melton understand your hearing and explain the next steps.'],
       ['Hearing aids that fit your everyday', 'The right technology is personal. Hearing aids are selected and programmed around your hearing, comfort, listening environments, and goals, with ongoing adjustments and support.'],
