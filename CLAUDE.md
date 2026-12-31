@@ -12,13 +12,13 @@ Inspect Git status and preserve unrelated work. Follow Diego's latest request ov
 
 Critical boundaries:
 
-- Static Next.js export; public review site is https://diegocaputo9.github.io/hts-audiology/.
+- Static Next.js export, live at https://htsaudiology.com/; review copy at https://diegocaputo9.github.io/hts-audiology/.
 - No backend or patient records here. Booking embeds the clinic’s own CounselEAR request page; never submit test requests. Contact prepares a visitor email-app draft.
 - The questionnaire is an original browser-only reflection, not the validated TFI.
 - English defaults; Spanish covers the whole site. Preserve input/answer state on language changes.
 - Preserve stationary photos, immediate hero text, selective heading masks, coordinated fades and navigation memory. The phone portrait scrolls normally; do not pin it.
 - Do not invent clinical services, certifications, staff identities, reviews or patient outcomes.
-- `main` pushes trigger live review-site deployment. Documentation handoff alone does not require publication.
+- `main` pushes change the live clinic website and the review site. Documentation handoff alone does not require publication.
 
 The next task must come from Diego; do not treat pending clinic decisions as authorization to implement them.
 

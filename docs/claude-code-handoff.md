@@ -16,7 +16,7 @@ The website is a functioning bilingual static marketing site for Hearing & Tinni
 | Branch | `main` |
 | Application baseline at handoff | `077df249908b37dc35af149f25a02751ac2e037e` |
 | Latest completed feature | Earlier tinnitus content reveal, upward Our People fade, contact map beside the introduction |
-| Production status | Public review build; existing clinic domain has not been replaced |
+| Production status | Live on https://htsaudiology.com since December 31, 2026 |
 
 Read `AGENTS.md`, this file, `PRODUCT.md`, and the most recent sections of `DESIGN.md` before editing. The latest user direction and shipped source take precedence over older design notes. Some README and launch-note passages still describe a private source repository or the earlier broad motion treatment; those passages are historical. The repository was made public at Diego's explicit request for GitHub Pages.
 
@@ -227,11 +227,11 @@ gh run watch RUN_ID --repo diegocaputo9/hts-audiology --exit-status --interval 5
 
 Read the actual workflow and remote before publishing. `RUN_ID` is a placeholder. Confirm success and inspect the live site before reporting an update live.
 
-This remains a review build: `src/lib/site.ts` keeps indexing off, in page metadata and `robots.txt`, unless `ALLOW_INDEXING=true`. A custom-domain launch must update canonical/share URLs, base-path settings as appropriate, indexing, and host configuration deliberately. `public/_headers` is intended for compatible hosts such as Cloudflare; GitHub Pages does not automatically enforce it. Keep actual hosting behavior distinct from source declarations.
+The review site stays hidden: `src/lib/site.ts` keeps indexing off, in page metadata and `robots.txt`, unless `ALLOW_INDEXING=true`. A custom-domain launch must update canonical/share URLs, base-path settings as appropriate, indexing, and host configuration deliberately. `public/_headers` is intended for compatible hosts such as Cloudflare; GitHub Pages does not automatically enforce it. Keep actual hosting behavior distinct from source declarations.
 
 ### SiteGround launch
 
-The clinic domain is hosted on SiteGround and still serves WordPress. Every push to `main` also publishes to the password protected test address https://new.htsaudiology.com (`SITEGROUND_TARGET` is `test`). Read `docs/siteground-launch.md` before any launch work, including how the current site differs (it has CounselEAR online appointment requests). Never set `SITEGROUND_TARGET` to `live` without Diego's explicit instruction.
+**Live on https://htsaudiology.com since December 31, 2026, at Diego's instruction.** `SITEGROUND_TARGET` is `live`: every push to `main` changes the clinic's public website and the review site together, so check before pushing. Read `docs/siteground-launch.md` for how to undo, where the old WordPress files are, and the open items (hursthearing.com redirect, texting).
 
 ## Verification to repeat after relevant changes
 
