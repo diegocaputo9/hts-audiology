@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { translateText, type Language } from './i18n/translate';
-import { pageNames } from './page-names';
+import { fullTitle, pageNames } from './page-names';
 import { alternates, shareCard } from './site';
 
 const { assessment, ...contentPages } = pageNames;
@@ -25,11 +25,11 @@ const pageDescriptions: Record<string, string> = {
 /** Search and sharing details for one page in one language. */
 export function describePage(slug: string, language: Language = 'en'): Metadata {
   const title = pageTitles[slug] || 'Page not found';
-  return { title: translateText(title, language), description: pageDescriptions[slug] && translateText(pageDescriptions[slug], language), alternates: alternates(`/${slug}/`, language), ...shareCard(title, pageDescriptions[slug], `/${slug}/`, language) };
+  return { title: { absolute: fullTitle(translateText(title, language)) }, description: pageDescriptions[slug] && translateText(pageDescriptions[slug], language), alternates: alternates(`/${slug}/`, language), ...shareCard(title, pageDescriptions[slug], `/${slug}/`, language) };
 }
 
 export function describeCheckIn(language: Language = 'en'): Metadata {
   const title = pageNames.assessment;
   const description = 'A private, original five question reflection on the past week. No signup, no saved answers, and a printable summary for your next visit.';
-  return { title: translateText(title, language), description: translateText(description, language), ...shareCard(title, description, '/assessment/', language), alternates: alternates('/assessment/', language) };
+  return { title: { absolute: fullTitle(translateText(title, language)) }, description: translateText(description, language), ...shareCard(title, description, '/assessment/', language), alternates: alternates('/assessment/', language) };
 }

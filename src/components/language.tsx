@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useLayoutEffect, useRef, Children
 import NextLink from 'next/link';
 import { usePathname } from 'next/navigation';
 import { translateText, type Language } from '@/lib/i18n/translate';
-import { homeTitle, pageNames } from '@/lib/page-names';
+import { fullTitle, homeTitle, pageNames } from '@/lib/page-names';
 import { LanguageFlag } from '@/components/language-flag';
 import { holdLayout } from '@/lib/steady-switch';
 
@@ -42,7 +42,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = language;
     const slug = path.split('/').filter(Boolean).at(-1) || '';
-    document.title = slug ? (pageNames[slug] ? `${t(pageNames[slug])} | Hearing & Tinnitus Solutions` : document.title) : homeTitle[language];
+    document.title = slug ? (pageNames[slug] ? fullTitle(t(pageNames[slug])) : document.title) : homeTitle[language];
   }, [language, path]);
   return <LanguageContext.Provider value={{ language, setLanguage, t }}>{children}</LanguageContext.Provider>;
 }
