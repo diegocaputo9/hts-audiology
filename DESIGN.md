@@ -192,7 +192,7 @@ The implemented assessment uses native radio inputs inside numbered labels, not 
 
 ### Navigation
 
-The desktop header starts with a (104px) minimum height and contracts to (78px); the logo width contracts from (230px) to (197px). This explicitly requested header treatment uses bounded width/min-height transitions of (.6s) with the shared easing. Links use a thin underline for hover and current page. The care dropdown is an outlined, softly elevated menu; it closes on outside interaction, blur, or Escape. Mobile links are stacked divider rows and the appointment action stays visible.
+The header bar keeps one size (78px on computers, 64px on phones) with a (205px) logo. White space above and below it makes it read as 104px at the top of the page and scrolls away naturally. It is solid white, never blurred, and its size is never animated. Links use a thin underline for hover and current page. The care dropdown is an outlined, softly elevated menu; it closes on outside interaction, blur, or Escape. Mobile links are stacked divider rows and the appointment action stays visible.
 
 ### Service Explorer
 
@@ -228,7 +228,7 @@ Native disclosure rows use dividers, semibold question text, and a plus SVG that
 
 ### Don't:
 - **Don't** introduce pill navigation.
-- **Don't** turn the bounded header contraction into a general convention for animating layout dimensions.
+- **Don't** animate the header's height or logo; it glitched when scrolling up.
 - **Don't** present illustrative scenes as real clinic staff or patient footage.
 
 ### Current Framing and Contact Dialog

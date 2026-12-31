@@ -18,29 +18,19 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [dropdown, setDropdown] = useState(false);
-  const headerRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const sentinel = document.getElementById('header-sentinel');
     if (!sentinel) return;
-    // Shrinks once the marker is fully gone and grows once it is fully back. In between nothing
-    // changes, so a small wobble of the finger cannot switch the header back and forth.
+    // Only the thin line under the bar depends on this. It shows once the marker is fully gone and
+    // hides once it is fully back, so a small wobble of the finger cannot switch it back and forth.
     const observer = new IntersectionObserver(entries => {
       const entry = entries[entries.length - 1];
       if (!entry.isIntersecting) setScrolled(true);
       else if (entry.intersectionRatio >= .99) setScrolled(false);
     }, { threshold: [0, .99] });
     observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, []);
-  useEffect(() => {
-    const header = headerRef.current;
-    if (!header) return;
-    const update = () => document.documentElement.style.setProperty('--site-header-height', `${header.getBoundingClientRect().height}px`);
-    const observer = new ResizeObserver(update);
-    observer.observe(header);
-    update();
     return () => observer.disconnect();
   }, []);
   useEffect(() => { setMobile(false); setDropdown(false); }, [path]);
@@ -53,9 +43,9 @@ export function Header() {
   }, []);
   return <>
     <div id="header-sentinel" aria-hidden="true" />
-    <header ref={headerRef} className={`site-header ${scrolled ? 'is-compact' : ''}`}>
+    <header className={`site-header ${scrolled ? 'is-compact' : ''}`}>
       <div className="header-inner">
-        <Link href="/" className="brand" aria-label="Hearing and Tinnitus Solutions home"><LocalizedElement as="img" src={publicAsset("/images/logo.webp")} srcSet={`${publicAsset("/images/logo-480.webp")} 480w, ${publicAsset("/images/logo.webp")} 960w`} sizes="(max-width:600px) 146px, (min-width:1800px) 345px, 230px" width="960" height="308" alt="Hearing & Tinnitus Solutions" /></Link>
+        <Link href="/" className="brand" aria-label="Hearing and Tinnitus Solutions home"><LocalizedElement as="img" src={publicAsset("/images/logo.webp")} srcSet={`${publicAsset("/images/logo-480.webp")} 480w, ${publicAsset("/images/logo.webp")} 960w`} sizes="(max-width:600px) 146px, (min-width:1800px) 308px, 205px" width="960" height="308" alt="Hearing & Tinnitus Solutions" /></Link>
         <LocalizedElement as="nav" className="desktop-nav" aria-label="Main navigation">
           <Link className={`nav-link ${path === '/' ? 'active' : ''}`} href="/" aria-current={path === '/' ? 'page' : undefined}><T>Home</T></Link>
           <Link className={`nav-link ${path === '/about/' ? 'active' : ''}`} href="/about/" aria-current={path === '/about/' ? 'page' : undefined}><T>Our people</T></Link>
@@ -122,7 +112,7 @@ export function SiteMotion({ children }: { children: React.ReactNode }) {
   const pendingPath = useRef<string | null>(null);
   const anchorTimer = useRef<number | undefined>(undefined);
   const prepareTop = useCallback(() => {
-    // Avoid scroll anchoring undoing the requested top position as the header expands.
+    // Avoid scroll anchoring undoing the requested top position after a new page loads.
     clearTimeout(anchorTimer.current);
     document.documentElement.classList.add('is-returning-top');
     anchorTimer.current = window.setTimeout(() => {
