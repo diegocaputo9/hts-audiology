@@ -1,0 +1,13 @@
+{
+  // Static site only: no Worker code runs, so every request is free.
+  // This is the hidden test copy. The clinic domain is not connected here.
+  "name": "hts-audiology",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../../out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

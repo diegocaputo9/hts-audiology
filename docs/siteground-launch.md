@@ -4,6 +4,8 @@
 
 The old WordPress files were moved, not deleted, to `htsaudiology.com/wordpress-old-2026-12-31`, beside `public_html` and not reachable from the web. The database was not touched.
 
+A move to free Cloudflare hosting is being prepared; see `docs/cloudflare-move.md`.
+
 Still open:
 
 - **hursthearing.com** is a separate SiteGround site that Diego has no access to. It still shows the former clinic's pages with a notice. When access arrives, back it up, move its WordPress files aside and put `hosting/hursthearing/.htaccess` in its web folder. Leave its DNS and email alone.
