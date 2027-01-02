@@ -913,6 +913,7 @@ html[lang=es] .header-cta { position:relative; }
   .scheduler-clinic { padding:20px 20px 4px; }
   .scheduler-footer,.scheduler .scheduler-note { padding-inline:20px; }
 }
+.scheduler-note a { display:inline-block; padding-block:12px; margin-block:-12px; color:var(--teal); font-weight:600; text-decoration:underline; text-underline-offset:3px; }
 @media print { .scheduler { display:none; } }
 
 /* Content from Dr. Melton's December 2026 answers: tinnitus guide, hearing aids, services, team, terms */
@@ -1059,9 +1060,10 @@ body { padding-top:var(--header-gap); }
   .reflection-bars li,.reflection-next li,.visit-type { break-inside:avoid; }
 }
 
-.sudden-loss-note,.service-disclosure-content .sudden-loss-note { display:flex; align-items:flex-start; gap:12px; max-width:760px; margin:18px 0; padding:16px 18px; border-left:3px solid #a8562a; border-radius:3px; background:#fbf4ef; color:var(--ink); font-size:15px; line-height:1.65; }
-.sudden-loss-note svg { flex:none; margin-top:2px; color:#a8562a; }
-.booking-main .sudden-loss-note { max-width:none; margin:0; }
+/* A safety note in plain type: what to notice, then what to do. No card, tint, symbol or side line. */
+.sudden-loss-note,.tinnitus-guide .sudden-loss-note,.service-disclosure-content .sudden-loss-note { max-width:620px; margin:30px 0; color:var(--ink); font-size:calc(17px * var(--xl)); line-height:1.65; text-wrap:pretty; }
+.sudden-loss-note strong { display:block; margin-top:6px; font-size:calc(22px * var(--xl)); font-weight:600; line-height:1.3; letter-spacing:-.025em; text-wrap:balance; }
+.booking-main .sudden-loss-note { margin:36px 28px 0; }
 
 /* Booking list from the clinic's review, December 30, 2026 */
 .call-or-text { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:18px 40px; margin-block:24px; padding:24px 28px; border:1px solid var(--line); border-radius:6px; background:linear-gradient(120deg,var(--mist),#fff); box-shadow:inset 0 1px 0 #fff; }
@@ -1100,7 +1102,8 @@ body { padding-top:var(--header-gap); }
 .credential-badge-aba span { max-width:150px; line-height:1.4; }
 @media (max-width:600px) {
   .call-or-text { padding:20px; }
-  .booking-main :is(.call-or-text,.sudden-loss-note) { margin-inline:-12px; }
+  .booking-main .call-or-text { margin-inline:-12px; }
+  .booking-main .sudden-loss-note { margin:30px 8px 0; }
   .call-or-text>div { width:100%; }
   .call-or-text .button { flex:1; min-width:0; }
   .scheduler-next { padding-inline:20px; }
@@ -1342,7 +1345,7 @@ body { padding-top:var(--header-gap); }
 @media (min-width:1800px) {
   :root :is(.header-language-toggle,.portrait-caption span,.language-switcher,.provider-credentials,.provider-credentials strong,.service-image span,.tinnitus-copy small,.sound-control,.google-review-caption,.google-review-caption small,.review-track footer small,.hours,.hours small,.footer-top .footer-brand span,.footer-top .footer-spanish,.credential-badge,.footer-bottom,.breadcrumb,.research-note,.visit-type-length,.scheduler-note) { font-size:calc(13px * var(--xl)); }
   :root :is(.hero-name span,.google-verified-mark,.provider-language-note,.contact-language-note,.service-disclosure-content .text-link,.map-directions,.guide-note,.featured-style,.page-cta p) { font-size:calc(14px * var(--xl)); }
-  :root :is(.service-list-heading,.service-options,.sudden-loss-note,.review-track footer a,.team-role,.resource-links span,.call-or-text .button,.hero .google-review-caption,.scheduler-reviews .google-review-caption) { font-size:calc(15px * var(--xl)); }
+  :root :is(.service-list-heading,.service-options,.review-track footer a,.team-role,.resource-links span,.call-or-text .button,.hero .google-review-caption,.scheduler-reviews .google-review-caption) { font-size:calc(15px * var(--xl)); }
   :root :is(.portrait-caption strong,.hero-name strong,.review-track header strong,.review-track blockquote,.resource-links strong,.cost-note p,.nearby-towns,.call-or-text p,.scheduler-next p,.hero .google-review-score strong,.legal-content blockquote) { font-size:calc(16.5px * var(--xl)); }
   :root .google-highlight .google-review-score strong { font-size:calc(44px * var(--xl)); }
   .service-panel-copy>p { max-width:calc(410px * var(--xl)); }
@@ -1351,7 +1354,7 @@ body { padding-top:var(--header-gap); }
   .research-note,.history,.legal-content { max-width:calc(780px * var(--xl)); }
   .guide-lead { max-width:calc(680px * var(--xl)); }
   .cost-note { max-width:calc(620px * var(--xl)); }
-  .nearby-towns,.sudden-loss-note,.service-disclosure-content .sudden-loss-note { max-width:calc(760px * var(--xl)); }
+  .nearby-towns { max-width:calc(760px * var(--xl)); }
   .credential-badge-aba img { width:calc(128px * var(--xl)); }
   .credential-badge-aba span { max-width:calc(150px * var(--xl)); }
   .featured-aids img { height:calc(340px * var(--xl)); }

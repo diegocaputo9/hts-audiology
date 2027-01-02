@@ -1,8 +1,9 @@
 'use client';
-import { T, LocalizedElement, useLanguage } from '@/components/language';
+import { T, LocalizedElement, LocalizedLink as Link, useLanguage } from '@/components/language';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { clinic, visitTypes } from '@/lib/clinic';
+import { isMonthEnding } from '@/lib/month-end.mjs';
 import { CallOrText } from './call-or-text';
 import { PrintHeader } from './print-header';
 import { GoogleReviews } from './social-proof';
@@ -15,6 +16,9 @@ export function BookingScheduler() {
   // choosing a visit moves focus into the frame, so the window opens up then. It also scrolls inside.
   const frame = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
+  // Checked on each visit, so the tip comes and goes by itself every month (Diego, January 2, 2027).
+  const [monthEnding, setMonthEnding] = useState(false);
+  useEffect(() => setMonthEnding(isMonthEnding()), []);
   // CounselEAR's first box is its location step. The clinic has one location, so the box does nothing and
   // is kept out of view (Diego, December 31, 2026). `cut` is its height with the space around it: its title
   // takes a second line on narrow phones. CounselEAR reports each finished step. After the visit comes the
@@ -50,13 +54,13 @@ export function BookingScheduler() {
   return <div className="booking-grid"><PrintHeader title="Your visit" />
     <div className="booking-main">
     <section id="request" className="scheduler" aria-labelledby="scheduler-title">
-      <div className="scheduler-heading"><div className="scheduler-reviews"><GoogleReviews /></div><h2 id="scheduler-title"><T>Request your appointment</T></h2><p><T>Choose a visit, then a day marked available. Your request goes directly to the clinic.</T></p><p><T>If this month shows no available days, use the arrow beside the month to see the next one, or call us.</T></p>
+      <div className="scheduler-heading"><div className="scheduler-reviews"><GoogleReviews /></div><h2 id="scheduler-title"><T>Request your appointment</T></h2><p><T>Choose a visit, then a day marked available. Your request goes directly to the clinic.</T></p>{monthEnding && <p><T>If this month shows no available days, use the arrow beside the month to see the next one, or call us.</T></p>}
         {language === 'es' && <p className="scheduler-language">El calendario de la clínica está en inglés. Si prefiere ayuda en español, llámenos.</p>}</div>
       <div className="scheduler-clinic"><h3>{clinic.name}</h3><address>{clinic.address}<br />{clinic.city}<br /><a href={clinic.phoneHref}>{clinic.phone}</a></address></div>
       <div ref={frame} className="scheduler-window" data-open={open} data-masked={masked} style={{ '--cut': `${masked ? cut : 0}px` } as CSSProperties}><LocalizedElement as="iframe" title="Appointment request calendar from CounselEAR" src={clinic.schedulerEmbed} referrerPolicy="no-referrer" /></div>
       <div className="scheduler-next"><h3><T>What happens next</T></h3><p><T>This is a request. We’ll contact you to confirm your time.</T></p></div>
       <div className="scheduler-footer"><a className="text-link" href={clinic.scheduler} target="_blank" rel="noopener noreferrer"><T>Open the calendar in a new tab</T> <ArrowUpRight size={16} aria-hidden="true" /></a></div>
-      <p className="scheduler-note"><T>The calendar is provided by CounselEAR, the clinic’s scheduling service. This website does not receive or store what you enter there. Times are Mountain Time.</T></p>
+      <p className="scheduler-note"><T>Calendar by CounselEAR, the clinic’s scheduling service. Times are Mountain Time.</T> <Link href="/privacy/"><T>Privacy policy</T></Link></p>
     </section>
     <CallOrText />
     <SuddenLossNote />

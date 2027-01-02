@@ -385,3 +385,11 @@ Diego reviewed pictures of both pages and asked to publish them. The home closin
 English sets the layout and Spanish fits into it. The page never jumps, the header keeps every control in the same spot, and the words change with a 220ms crossfade (none with reduced motion). Titles may be up to 11% smaller in Spanish and reading text up to 0.02em tighter; never go further, and keep important health text at its normal size if it does not fit. Prefer shortening the Spanish wording over squeezing it.
 
 The language button shows the Mexican flag with ES and the US flag with EN (Diego, December 31, 2026). Phones have the same flags in the menu. The letters always stay beside the flag, and the footer and page switchers stay plain text.
+
+## Safety note, January 2, 2027
+
+The sudden hearing loss warning (Book and the earwax sections) is plain type on the page: the sign at 17px, then the action on its own line at 22px semibold. Diego rejected the earlier tinted card with a warning symbol and a dark line on its left because it reads as default AI design. Do not use that pattern anywhere on the site: no colored side lines and no tinted alert cards with a matching icon. The words stay exactly as Dr. Melton approved them.
+
+## Book page wording, January 2, 2027
+
+The title has no line under it; the calendar card already gives the instruction. The tip about a month with no available days shows by itself only in the last ten days of each month, on clinic time (`src/lib/month-end.mjs`), with no publishing needed. Under the calendar, one short line names CounselEAR and Mountain Time and links to the privacy policy, which holds the full explanation.
