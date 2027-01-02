@@ -23,6 +23,10 @@ RewriteRule ^(sms-terms|terms)/?$ /terms-and-conditions/ [R=301,L]
 RewriteRule ^landing/?$ / [R=301,L]
 RewriteRule ^privacy-policy/?$ /privacy/ [R=301,L]
 RewriteRule ^index\.php$ / [R=301,L]
+
+# The icon search engines remember from the WordPress site, and the address browsers try by default.
+RewriteRule ^wp-content/uploads/.*favicon.*\.(png|ico|webp)$ /icon.png [R=301,L,NC]
+RewriteRule ^favicon\.ico$ /icon.png [L]
 </IfModule>
 
 <IfModule mod_headers.c>
