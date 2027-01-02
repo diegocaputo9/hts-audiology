@@ -393,3 +393,5 @@ The sudden hearing loss warning (Book and the earwax sections) is plain type on 
 ## Book page wording, January 2, 2027
 
 The title has no line under it; the calendar card already gives the instruction. The tip about a month with no available days shows by itself only in the last ten days of each month, on clinic time (`src/lib/month-end.mjs`), with no publishing needed. Under the calendar, one short line names CounselEAR and Mountain Time and links to the privacy policy, which holds the full explanation.
+
+On phones (600px and below) in English, the two visit descriptions are hidden and only the free hearing screening follows the warning, because the calendar above already describes both visits. Spanish keeps them, since the calendar is in English. Tablets, computers and print keep them too.

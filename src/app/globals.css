@@ -914,6 +914,10 @@ html[lang=es] .header-cta { position:relative; }
   .scheduler-footer,.scheduler .scheduler-note { padding-inline:20px; }
 }
 .scheduler-note a { display:inline-block; padding-block:12px; margin-block:-12px; color:var(--teal); font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+@media screen and (max-width:600px) {
+  .booking-visits[data-language="en"]>:not(.not-ready) { display:none; }
+  .booking-visits[data-language="en"] .not-ready { margin:0 -12px; padding-inline:20px; }
+}
 @media print { .scheduler { display:none; } }
 
 /* Content from Dr. Melton's December 2026 answers: tinnitus guide, hearing aids, services, team, terms */

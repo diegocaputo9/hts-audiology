@@ -65,7 +65,8 @@ export function BookingScheduler() {
     <CallOrText />
     <SuddenLossNote />
     </div>
-    <section className="booking-visits" aria-labelledby="visit-types">
+    {/* On English phones only the free screening shows: the calendar above already describes both visits. It is in English, so Spanish keeps them (Diego, January 2, 2027). */}
+    <section className="booking-visits" data-language={language} aria-labelledby="visit-types">
       <h2 id="visit-types"><T>Two ways to start.</T></h2>
       {visitTypes.map(visit => <article className="visit-type" key={visit.title}>
         <div className="visit-type-heading"><h3><T>{visit.title}</T></h3></div>
