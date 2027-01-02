@@ -290,6 +290,12 @@ button:disabled { cursor:not-allowed; }
 .visit-email:hover span { text-decoration:underline; }
 .map-panel-live { display:flex; flex-direction:column; background:var(--mist); }
 .map-panel-live iframe { display:block; width:100%; flex:1; height:390px; min-height:390px; }
+/* The address waits behind the map, so the space is never empty while Google answers. */
+.map-waiting { position:absolute; inset:0 0 54px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:20px; text-align:center; font-size:15px; line-height:1.5; color:var(--ink); }
+.map-waiting svg { color:var(--teal); }
+.map-panel-live iframe { position:relative; transition:opacity 700ms var(--ease); }
+.map-panel-live[data-map="loading"] iframe { opacity:0; }
+.map-panel-live .map-directions { position:relative; }
 .map-directions { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 20px; font-size:14px; font-weight:600; background:#edf3ef; }
 
 .service-details-section { border-top:1px solid var(--line); }
